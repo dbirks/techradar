@@ -27,3 +27,7 @@ Tech Radar: https://www.thoughtworks.com/en-us/radar/platforms/victorialogs
 **Assessment:** Trial (November 2026, Volume 35)
 
 <!-- Assessments above are Thoughtworks' ratings, not the presenter's independent verdict. -->
+
+## Working material
+
+- [Research notes and five-minute lightning talk outline](NOTES.md)
