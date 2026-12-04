@@ -283,9 +283,11 @@
       var dx = 0.7071, dz = -0.7071, nx = 0.7071, nz = 0.7071;
       var lines = [-1.2, 0, 1.2].map(function (o, k) {
         var pos = new Float32Array(N * 2 * 3), idx = [];
+        // each ribbon's base drops far enough to line up with the front ribbon's base in the default view, so no gap shows between them
+        var yb = -(1.2 - o) * 0.7071;
         for (var i = 0; i < N; i++) {
           var a = -LEN / 2 + i * LEN / (N - 1), x = a * dx + o * nx, z = a * dz + o * nz;
-          pos.set([x, 0, z], i * 6); pos.set([x, 1, z], i * 6 + 3);
+          pos.set([x, yb, z], i * 6); pos.set([x, 1, z], i * 6 + 3);
           if (i < N - 1) { var j = i * 2; idx.push(j, j + 2, j + 1, j + 1, j + 2, j + 3); }
         }
         var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
