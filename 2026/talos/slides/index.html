@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#14100D;--t:#E7B79F;--l:#C9805F;--r:#9A5940;--ink:#050302;--acc:#A9C7A0;--tx:#F3ECE6;--dim:#A8988C;--line:#3A2E27;--code:#E9D5C8}
-html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #stage{position:fixed;left:50%;top:50%;width:960px;height:540px;transform-origin:0 0}
 .slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'IBM Plex Mono',ui-monospace,monospace}
 .slide[hidden]{display:none}
@@ -406,7 +406,7 @@ talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
 </div>
 <script>
 {
-  // Arrow keys, Space, PageUp/PageDown (clickers), Home/End. Click advances. F: full screen. P: next palette.
+  // Arrow keys, Space, PageUp/PageDown (clickers), Home/End. Tap or click advances; the left quarter goes back. F: full screen. P: next palette.
   // Drag a 3D scene to rotate it. The URL hash keeps the slide number (#3).
   const PALS = [
     { css: { bg: '#14100D', t: '#E7B79F', l: '#C9805F', r: '#9A5940', ink: '#050302', acc: '#A9C7A0', tx: '#F3ECE6', dim: '#A8988C', line: '#3A2E27', code: '#E9D5C8' } },
@@ -547,12 +547,16 @@ talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
     else if (e.key === 'p' || e.key === 'P') setPal((pi + 1) % PALS.length);
     else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
   });
-  stage.addEventListener('click', (e) => {
-    if (e.target.closest('canvas')) return;
-    const sub = e.target.closest('#subtitle'); if (sub) { si = (si + 1) % SUBS.length; sub.textContent = SUBS[si]; return; }
-    const pk = e.target.closest('[data-act]'); if (pk) { st = +pk.dataset.act; apply(); return; }
+  // Tap to advance (tap the left quarter to go back). A drag on a 3D figure rotates it instead.
+  let tap = null;
+  stage.addEventListener('pointerdown', (e) => { tap = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+  stage.addEventListener('pointerup', (e) => {
+    if (!tap) return;
+    const moved = Math.hypot(e.clientX - tap.x, e.clientY - tap.y), quick = performance.now() - tap.t < 400; tap = null;
+    if (moved > 10 || !quick || e.button > 0) return;
+    if (((e) => { const sub = e.target.closest('#subtitle'); if (sub) { si = (si + 1) % SUBS.length; sub.textContent = SUBS[si]; return true; } const pk = e.target.closest('[data-act]'); if (pk) { st = +pk.dataset.act; apply(); return true; } return false; })(e)) return;
     if (e.clientX < innerWidth * 0.25) prev(); else next();
-  });
+  }, true);
   addEventListener('resize', fit);
   setPal(pi); fit();
   show((parseInt(location.hash.slice(1), 10) || 1) - 1);
