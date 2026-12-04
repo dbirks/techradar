@@ -1,15 +1,15 @@
 # VictoriaMetrics deck: look and feel
 
-Status: the direction is decided (December 2026) and can still be iterated on. Explorations are on the [design canvas](https://claude.ai/artifact/PJvPuebquYA6ax97x8PZtk); it's private until shared. This folder is working material and is not published to Pages.
+Status: the direction is decided (December 2026) and can still be iterated on. Explorations are on the [design canvas](https://claude.ai/artifact/PJvPuebquYA6ax97x8PZtk); it's private until shared. This folder is working material and is not published to Pages. The presentable deck is in [`../slides/`](../slides/).
 
 ## The look: "Iso Floor, clean ink"
 
 - **Background:** plain dark plum, `#120A1F`. Never a full-slide pattern.
 - **Figures:** live 3D in an isometric camera. Faces are light lavender and are lit in three flat bands (top `#C9B6FF` → sides darker). Every edge gets a near-black ink line (`#07030D`, about 1.5 px). There is no pixelation and no dithering.
 - **Ground:** a floor of dots at integer grid positions. The dots fade gradually with distance from the scene centre and appear only on the ground plane. Fixed geometry uses whole-unit footprints, so the base corners sit on dots.
-- **Accent:** orange `#FF9F45`. Use it only for "the thing that just happened": a merge, a key number, or the VictoriaMetrics label next to Prometheus. Samples are white cubes.
+- **Accent:** orange `#FF9F45`. Use it only when it marks something meaningful (for example "time-series data", the route-template fix, or a radar ring). If it highlights nothing, do not use it. Samples are white cubes. Other figures stay on the purple gradient; no blue.
 - **Type:** IBM Plex Mono throughout.
-  - Kicker: 12 px, uppercase, tracked 0.08 em, `#9C8FB8`.
+  - Kicker (title slide only): 12 px, uppercase, tracked 0.08 em, `#9C8FB8`. No kickers, page numbers or "drag to rotate" hints on other slides.
   - Title slide headline: 56/64.
   - Slide headings: 32/40, weight 600.
   - Body: 13–15 px.
@@ -24,7 +24,7 @@ The renderer is one dependency-free script on top of three.js r150 (the UMD buil
 
 ```js
 const h = VMRender.mount(canvas, {
-  scene: 'title' | 'cardinality' | 'storage' | 'pipeline',
+  scene: 'series' | 'scrape' | 'memory' | 'graph' | 'title' | 'cardinality' | 'storage' | 'pipeline',
   style: 'clean',            // chosen look; 'fine' | 'halftone' | 'ps1' kept as alternates
   zoom: 6.2,                 // orthographic half-height in world units
   center: [0.74, 0.6],       // where the scene target lands in the frame (0..1)

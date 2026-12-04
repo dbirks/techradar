@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VictoriaMetrics · Winter 2026 Tech Radar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #120A1F; overflow: hidden; }
+#stage { position: fixed; left: 50%; top: 50%; width: 960px; height: 540px; transform-origin: 0 0; }
+.slide[hidden] { display: none; }
+
+body{margin:0}
+
+</style>
+<script src="three.min.js"></script>
+<script src="vmrender.js"></script>
+</head>
+<body>
+<div id="stage">
+<section class="slide" data-title="01 title" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <canvas class="cv" width="960" height="540" style="position: absolute; left: 0; top: 0; width: 960px; height: 540px"></canvas>
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 12px; line-height: 16px; font-weight: 400; color: #9C8FB8; letter-spacing: 0.08em; text-transform: uppercase">Winter 2026 · Tech Radar</div>
+  <div style="position: absolute; left: 48px; top: 176px; font-size: 56px; line-height: 64px; font-weight: 600; color: #EDE7FB">VictoriaMetrics</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 272px; width: 400px">
+    <span style="font-size: 15px; line-height: 24px; color: #EDE7FB; font-weight: 400">A Prometheus-compatible time-series database</span>
+    <span style="font-size: 12px; line-height: 16px; color: #9C8FB8; font-weight: 400">Thoughtworks Radar: Adopt · 5 min</span>
+  </div>
+  <div style="position: absolute; left: 530px; top: 340px; font-size: 13px; line-height: 20px; font-weight: 500; color: #EDE7FB; width: 400px; text-align: center">process_resident_memory_bytes</div>
+  <div style="position: absolute; left: 530px; top: 362px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; width: 400px; text-align: center">one series per pod</div>
+</div>
+</section>
+<section class="slide" data-title="02 signals" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">Three things you can watch</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 128px; width: 272px; height: 288px">
+    <div style="margin: -17px -21px 4px; background: #C9B6FF; color: #120A1F; text-align: center; font-size: 13px; line-height: 35px; padding-top: 3px; font-weight: 600; letter-spacing: 0.08em">METRICS</div>
+    <div style="height: 128px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11px; line-height: 16px"><svg aria-hidden="true" width="232" height="96" viewBox="0 0 232 96"><polyline points="2.0,92.0 17.2,83.2 32.4,92.0 47.6,83.2 62.8,92.0 78.0,83.2 93.2,92.0 108.4,83.2 123.6,83.2 138.8,92.0 154.0,83.2 169.2,12.8 184.4,4.0 199.6,12.8 214.8,4.0 230.0,12.8" fill="none" stroke="#C9B6FF" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Numbers measured over time: requests, memory, orders.</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 344px; top: 128px; width: 272px; height: 288px">
+    <div style="margin: -17px -21px 4px; background: #C9B6FF; color: #120A1F; text-align: center; font-size: 13px; line-height: 35px; padding-top: 3px; font-weight: 600; letter-spacing: 0.08em">LOGS</div>
+    <div style="height: 128px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11px; line-height: 16px"><div style="white-space: nowrap; color: #9C8FB8">12:04:31 INFO  checkout started</div><div style="white-space: nowrap; color: #9C8FB8">12:04:32 WARN  payment retry=1</div><div style="white-space: nowrap; color: #EDE7FB">12:04:33 ERROR payment declined</div><div style="white-space: nowrap; color: #9C8FB8">12:04:33 INFO  order 8812 failed</div></div>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Timestamped records of events: what happened, and when.</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 640px; top: 128px; width: 272px; height: 288px">
+    <div style="margin: -17px -21px 4px; background: #C9B6FF; color: #120A1F; text-align: center; font-size: 13px; line-height: 35px; padding-top: 3px; font-weight: 600; letter-spacing: 0.08em">TRACES</div>
+    <div style="height: 128px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11px; line-height: 16px"><div style="display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 8px"><span style="color: #9C8FB8">checkout</span><div style="height: 14px; margin-left: 0%; width: 100%; background: #C9B6FF; border: 2px solid #07030D; box-sizing: border-box"></div></div><div style="display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 8px"><span style="color: #9C8FB8">payments</span><div style="height: 14px; margin-left: 12%; width: 70%; background: #C9B6FF; border: 2px solid #07030D; box-sizing: border-box"></div></div><div style="display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 8px"><span style="color: #9C8FB8">fraud</span><div style="height: 14px; margin-left: 18%; width: 38%; background: #C9B6FF; border: 2px solid #07030D; box-sizing: border-box"></div></div><div style="display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 8px"><span style="color: #9C8FB8">db.query</span><div style="height: 14px; margin-left: 60%; width: 18%; background: #C9B6FF; border: 2px solid #07030D; box-sizing: border-box"></div></div></div>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">How long each step of one request takes, across services and inside your code.</span>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="03 out of the box vs custom" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 48px; width: 420px; gap: 8px; height: 376px">
+    <div style="margin: -17px -21px 4px; background: #C9B6FF; color: #120A1F; text-align: center; font-size: 13px; line-height: 35px; padding-top: 3px; font-weight: 600; letter-spacing: 0.08em">OUT OF THE BOX</div>
+    <div style="border: 1px solid #2E2045; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 16px; color: #EDE7FB">http_requests_total</span><span style="font-size: 11px; line-height: 16px; color: #9C8FB8">requests per second, by status code</span><div style="display: grid; grid-template-columns: 84px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">code="200"</span><div style="height: 10px; width: 150px; background: #C9B6FF"></div><span>1,204/s</span></div><div style="display: grid; grid-template-columns: 84px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">code="404"</span><div style="height: 10px; width: 30px; background: #C9B6FF"></div><span>12/s</span></div><div style="display: grid; grid-template-columns: 84px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">code="500"</span><div style="height: 10px; width: 18px; background: #C9B6FF"></div><span>3/s</span></div></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <div style="border: 1px solid #2E2045; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 16px; color: #EDE7FB">process_resident_<br>memory_bytes</span><span style="font-size: 11px; line-height: 16px; color: #9C8FB8">memory</span><svg aria-hidden="true" width="160" height="20" viewBox="0 0 160 20"><polyline points="2.0,16.0 16.2,14.0 30.4,14.0 44.5,12.0 58.7,12.0 72.9,10.0 87.1,10.0 101.3,8.0 115.5,8.0 129.6,6.0 143.8,6.0 158.0,4.0" fill="none" stroke="#C9B6FF" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    <div style="border: 1px solid #2E2045; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 16px; color: #EDE7FB">process_cpu_<br>seconds_total</span><span style="font-size: 11px; line-height: 16px; color: #9C8FB8">CPU</span><svg aria-hidden="true" width="160" height="20" viewBox="0 0 160 20"><polyline points="2.0,16.0 16.2,11.2 30.4,13.6 44.5,8.8 58.7,11.2 72.9,6.4 87.1,8.8 101.3,4.0 115.5,8.8 129.6,6.4 143.8,11.2 158.0,8.8" fill="none" stroke="#C9B6FF" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 492px; top: 48px; width: 420px; gap: 8px; height: 376px">
+    <div style="margin: -17px -21px 4px; background: #C9B6FF; color: #120A1F; text-align: center; font-size: 13px; line-height: 35px; padding-top: 3px; font-weight: 600; letter-spacing: 0.08em">CUSTOM TO YOUR APP</div>
+    <div style="border: 1px solid #2E2045; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 16px; color: #EDE7FB">payments_total</span><span style="font-size: 11px; line-height: 16px; color: #9C8FB8">payments per second, by status</span><div style="display: grid; grid-template-columns: 136px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">status="succeeded"</span><div style="height: 10px; width: 150px; background: #C9B6FF"></div><span>212/s</span></div><div style="display: grid; grid-template-columns: 136px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">status="failed"</span><div style="height: 10px; width: 37px; background: #C9B6FF"></div><span>4/s</span></div></div>
+    <div style="border: 1px solid #2E2045; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 16px; color: #EDE7FB">orders_processed_total</span><span style="font-size: 11px; line-height: 16px; color: #9C8FB8">orders per second, by channel</span><div style="display: grid; grid-template-columns: 136px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">channel="web"</span><div style="height: 10px; width: 150px; background: #C9B6FF"></div><span>140/s</span></div><div style="display: grid; grid-template-columns: 136px 150px 1fr; align-items: center; gap: 8px; font-size: 11px; line-height: 16px"><span style="color: #9C8FB8">channel="mobile"</span><div style="height: 10px; width: 128px; background: #C9B6FF"></div><span>88/s</span></div></div>
+    <div style="border: 1px solid #2E2045; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 16px; color: #EDE7FB">checkout_queue_depth</span><span style="font-size: 11px; line-height: 16px; color: #9C8FB8">orders waiting</span><svg aria-hidden="true" width="360" height="20" viewBox="0 0 360 20"><polyline points="2.0,16.0 34.4,14.0 66.7,10.0 99.1,12.0 131.5,6.0 163.8,8.0 196.2,12.0 228.5,14.0 260.9,10.0 293.3,4.0 325.6,8.0 358.0,12.0" fill="none" stroke="#C9B6FF" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 456px; width: 864px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; font-size: 13px; line-height: 20px"><span><b style="color: #C9B6FF">counter</b>: only goes up (requests, orders)</span><span><b style="color: #C9B6FF">gauge</b>: goes up and down (memory, queue depth)</span></div>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="04 anatomy" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">Anatomy of a metric</div>
+  <div style="position: absolute; left: 48px; top: 160px; font-size: 22px; line-height: 32px; font-weight: 500; color: #EDE7FB"><span style="color: #EDE7FB">http_requests_total</span><span style="color: #9C8FB8">{</span><span style="color: #C9B6FF">route="/checkout"</span><span style="color: #9C8FB8">, </span><span style="color: #C9B6FF">status="500"</span><span style="color: #9C8FB8">}</span> <span style="color: #EDE7FB">4821</span></div>
+  <svg aria-hidden="true" width="960" height="220" viewBox="0 0 960 220" style="position: absolute; left: 0; top: 0"><path d="M 50 196 v 8 H 297 v -8" fill="none" stroke="#EDE7FB" stroke-width="2"/><path d="M 314 196 v 8 H 534 v -8" fill="none" stroke="#C9B6FF" stroke-width="2"/><path d="M 565 196 v 8 H 719 v -8" fill="none" stroke="#C9B6FF" stroke-width="2"/><path d="M 750 196 v 8 H 798 v -8" fill="none" stroke="#EDE7FB" stroke-width="2"/></svg>
+  <div style="position: absolute; left: 113px; top: 212px; font-size: 12px; line-height: 16px; font-weight: 400; color: #EDE7FB; width: 120px; text-align: center">metric name</div>
+  <div style="position: absolute; left: 364px; top: 212px; font-size: 12px; line-height: 16px; font-weight: 400; color: #C9B6FF; width: 120px; text-align: center">label</div>
+  <div style="position: absolute; left: 582px; top: 212px; font-size: 12px; line-height: 16px; font-weight: 400; color: #C9B6FF; width: 120px; text-align: center">label</div>
+  <div style="position: absolute; left: 714px; top: 212px; font-size: 12px; line-height: 16px; font-weight: 400; color: #EDE7FB; width: 120px; text-align: center">value</div>
+  <div style="position: absolute; left: 48px; top: 256px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; letter-spacing: 0.08em">ONE SERIES, SCRAPED EVERY 15s</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 280px; width: 220px">
+    <div style="display: grid; grid-template-columns: 96px 64px; row-gap: 4px; font-size: 12px; line-height: 16px"><span style="color: #9C8FB8">time</span><span style="color: #9C8FB8">value</span><span>12:00:00</span><span>4790</span><span>12:00:15</span><span>4802</span><span>12:00:30</span><span>4815</span><span>12:00:45</span><span>4821</span></div>
+  </div>
+  <svg aria-hidden="true" width="320" height="120" viewBox="0 0 320 120" style="position: absolute; left: 296px; top: 288px"><polyline points="10,100 110,72 210,40 310,12" fill="none" stroke="#C9B6FF" stroke-width="2"/><circle cx="10" cy="100" r="5" fill="#C9B6FF" stroke="#07030D" stroke-width="2"/><circle cx="110" cy="72" r="5" fill="#C9B6FF" stroke="#07030D" stroke-width="2"/><circle cx="210" cy="40" r="5" fill="#C9B6FF" stroke="#07030D" stroke-width="2"/><circle cx="310" cy="12" r="5" fill="#C9B6FF" stroke="#07030D" stroke-width="2"/></svg>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 648px; top: 280px; width: 264px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Name + labels = one <b>series</b>.</span>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Each scrape adds one sample: (time, value).</span>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">A list of those is <b style="color: #FF9F45">time-series data</b>.</span>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="05 Prometheus" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <canvas class="cv" width="960" height="540" style="position: absolute; left: 0; top: 0; width: 960px; height: 540px"></canvas>
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">Prometheus</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 400px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Prometheus <b>pulls</b> (scrapes) the <b>/metrics</b> endpoint of each app every 15–60s. It stores the samples.</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 492px; top: 400px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Grafana queries Prometheus in PromQL to show dashboards to users.</span>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="06 cardinality" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">Cardinality</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 104px; width: 864px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400"><b>Cardinality</b>: the number of unique series.</span>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Each new label value makes a new series.</span>
+  </div>
+  <div style="position: absolute; left: 48px; top: 200px; width: 336px; box-sizing: border-box; border: 2px solid #5E5078; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #EDE7FB">pod=&quot;checkout-7f9c4-x2kq&quot;</div>
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C8FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 400px; top: 206px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div style="position: absolute; left: 440px; top: 200px; width: 296px; box-sizing: border-box; border: 2px solid #C9B6FF; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #C9B6FF">remove</div>
+  <div style="position: absolute; left: 752px; top: 210px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; width: 160px">changes on every deploy</div>
+  <div style="position: absolute; left: 48px; top: 248px; width: 336px; box-sizing: border-box; border: 2px solid #5E5078; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #EDE7FB">request_id=&quot;b3f19c2e&quot;</div>
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C8FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 400px; top: 254px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div style="position: absolute; left: 440px; top: 248px; width: 296px; box-sizing: border-box; border: 2px solid #C9B6FF; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #C9B6FF">remove</div>
+  <div style="position: absolute; left: 752px; top: 258px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; width: 160px">one series per request</div>
+  <div style="position: absolute; left: 48px; top: 296px; width: 336px; box-sizing: border-box; border: 2px solid #5E5078; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #EDE7FB">session_id=&quot;s-81f2a0&quot;</div>
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C8FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 400px; top: 302px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div style="position: absolute; left: 440px; top: 296px; width: 296px; box-sizing: border-box; border: 2px solid #C9B6FF; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #C9B6FF">remove</div>
+  <div style="position: absolute; left: 752px; top: 306px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; width: 160px">one series per session</div>
+  <div style="position: absolute; left: 48px; top: 344px; width: 336px; box-sizing: border-box; border: 2px solid #5E5078; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #EDE7FB">client_ip=&quot;203.0.113.7&quot;</div>
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C8FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 400px; top: 350px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div style="position: absolute; left: 440px; top: 344px; width: 296px; box-sizing: border-box; border: 2px solid #C9B6FF; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #C9B6FF">remove</div>
+  <div style="position: absolute; left: 752px; top: 354px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; width: 160px">one series per client</div>
+  <div style="position: absolute; left: 48px; top: 392px; width: 336px; box-sizing: border-box; border: 2px solid #5E5078; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #EDE7FB">path=&quot;/users/123/orders&quot;</div>
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C8FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 400px; top: 398px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div style="position: absolute; left: 440px; top: 392px; width: 296px; box-sizing: border-box; border: 2px solid #FF9F45; padding: 6px 12px; font-size: 13px; line-height: 20px; color: #FF9F45">route=&quot;/users/{id}/orders&quot;</div>
+  <div style="position: absolute; left: 752px; top: 402px; font-size: 11px; line-height: 16px; font-weight: 400; color: #9C8FB8; width: 160px">use the route template</div>
+  <div style="position: absolute; left: 48px; top: 456px; font-size: 14px; line-height: 24px; font-weight: 400; color: #EDE7FB">Put IDs and raw paths in logs and traces instead.</div>
+</div>
+</section>
+<section class="slide" data-title="07 where the newest data lives" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <canvas class="cv" width="960" height="540" style="position: absolute; left: 0; top: 0; width: 960px; height: 540px"></canvas>
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">Where the newest data lives</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 384px; width: 420px">
+    <span style="font-size: 14px; line-height: 24px; color: #EDE7FB; font-weight: 400"><b>Prometheus</b></span>
+    <span style="font-size: 12px; line-height: 18px; color: #C9BEE3; font-weight: 400">Keeps every series from the last 1–3 hours in process memory. Writes a block to disk every 2 hours.</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 492px; top: 384px; width: 420px">
+    <span style="font-size: 14px; line-height: 24px; color: #EDE7FB; font-weight: 400"><b>VictoriaMetrics</b></span>
+    <span style="font-size: 12px; line-height: 18px; color: #C9BEE3; font-weight: 400">Writes compressed parts to disk every few seconds. Hot data stays in the OS file cache: still RAM, but the kernel can reclaim it.</span>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="08 if you know Prometheus" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <canvas class="cv" width="960" height="540" style="position: absolute; left: 0; top: 0; width: 960px; height: 540px"></canvas>
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">Same pieces, new names</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 128px; width: 456px">
+    <div style="display: grid; grid-template-columns: 96px 96px 1fr; column-gap: 12px; row-gap: 10px; font-size: 12px; line-height: 16px">
+      <span></span><span style="color: #9C8FB8; letter-spacing: 0.08em; font-size: 11px">PROMETHEUS</span><span style="color: #C9B6FF; letter-spacing: 0.08em; font-size: 11px">VICTORIAMETRICS</span>
+      <span style="color: #9C8FB8">scrape</span><span style="color: #9C8FB8">Prometheus</span><span style="color: #EDE7FB">vmagent, same scrape config</span>
+      <span style="color: #9C8FB8">store</span><span style="color: #9C8FB8">Prometheus</span><span style="color: #EDE7FB">VictoriaMetrics</span>
+      <span style="color: #9C8FB8">query</span><span style="color: #9C8FB8">PromQL</span><span style="color: #EDE7FB">MetricsQL (runs PromQL)</span>
+      <span style="color: #9C8FB8">alert rules</span><span style="color: #9C8FB8">Prometheus</span><span style="color: #EDE7FB">vmalert, same Alertmanager</span>
+      <span style="color: #9C8FB8">dashboards</span><span style="color: #9C8FB8">Grafana</span><span style="color: #EDE7FB">Grafana, same data source type</span>
+      <span style="color: #9C8FB8">apps</span><span style="color: #9C8FB8">/metrics</span><span style="color: #EDE7FB">unchanged</span>
+    </div>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="09 what Thoughtworks says" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">What Thoughtworks says</div>
+  <div style="position: absolute; left: 48px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #2E2045; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">HOLD</div>
+  <div style="position: absolute; left: 264px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #2E2045; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">ASSESS</div>
+  <div style="position: absolute; left: 480px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #2E2045; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">TRIAL</div>
+  <div style="position: absolute; left: 696px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #C9B6FF; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">ADOPT</div>
+  <div style="position: absolute; left: 577px; top: 161px; width: 14px; height: 14px; border-radius: 7px; background: #9C8FB8; border: 2px solid #07030D"></div>
+  <div style="position: absolute; left: 484px; top: 180px; font-size: 12px; line-height: 16px; font-weight: 600; color: #9C8FB8; width: 200px; text-align: center">Oct 2022</div>
+  <div style="position: absolute; left: 793px; top: 161px; width: 14px; height: 14px; border-radius: 7px; background: #FF9F45; border: 2px solid #07030D"></div>
+  <div style="position: absolute; left: 700px; top: 180px; font-size: 12px; line-height: 16px; font-weight: 600; color: #FF9F45; width: 200px; text-align: center">Nov 2026</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 232px; width: 420px">
+    <span style="font-size: 14px; line-height: 22px; color: #EDE7FB; font-weight: 400">“A reliable choice for organizations operating large-scale, self-managed observability platforms.”</span>
+    <span style="font-size: 11px; line-height: 16px; color: #9C8FB8; font-weight: 400">Thoughtworks Technology Radar, Vol. 35</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 492px; top: 232px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">One project: <b>5M samples/s</b>, 20–30 labels per metric.</span>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Their reasons: it handles the high-volume, high-cardinality metrics that strain Prometheus; it runs as a single node or as a cluster; and it stays compatible with Prometheus APIs, remote write, and OpenTelemetry.</span>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="10 VictoriaMetrics or Mimir" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">VictoriaMetrics or Mimir?</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 128px; width: 864px">
+    <div style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); column-gap: 16px; row-gap: 10px; font-size: 12px; line-height: 16px">
+      <span></span><span style="color: #9C8FB8; letter-spacing: 0.08em; font-size: 11px">PROMETHEUS</span><span style="color: #C9B6FF; letter-spacing: 0.08em; font-size: 11px">VICTORIAMETRICS</span><span style="color: #C9B6FF; letter-spacing: 0.08em; font-size: 11px">MIMIR</span>
+      <span style="color: #9C8FB8">scrape</span><span>built in</span><span>vmagent</span><span>Prometheus or Alloy</span>
+      <span style="color: #9C8FB8">receive writes</span><span>built in</span><span>vminsert</span><span>distributor</span>
+      <span style="color: #9C8FB8">recent data</span><span>head (memory)</span><span>vmstorage</span><span>ingester (memory)</span>
+      <span style="color: #9C8FB8">long-term data</span><span>local disk</span><span>vmstorage (disk)</span><span>object storage (S3, GCS)</span>
+      <span style="color: #9C8FB8">queries</span><span>built in</span><span>vmselect</span><span>querier</span>
+      <span style="color: #9C8FB8">alert rules</span><span>built in</span><span>vmalert</span><span>ruler</span>
+    </div>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 368px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400"><b>VictoriaMetrics</b>: its own storage engine. Less memory per series. Local disks. One binary to start.</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 492px; top: 368px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400"><b>Mimir</b>: the Prometheus storage engine on many ingesters. Each series is in memory on 3 ingesters by default. Old blocks go to object storage.</span>
+  </div>
+</div>
+</section>
+<section class="slide" data-title="11 in closing" hidden>
+<div style="position: relative; width: 960px; height: 540px; overflow: hidden; background-color: #120A1F; color: #EDE7FB; font-family: 'IBM Plex Mono', monospace">
+  <div style="position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; color: #EDE7FB">In closing</div>
+  <div style="position: absolute; left: 48px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #2E2045; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">HOLD</div>
+  <div style="position: absolute; left: 264px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #2E2045; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">ASSESS</div>
+  <div style="position: absolute; left: 480px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #2E2045; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">TRIAL</div>
+  <div style="position: absolute; left: 696px; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid #C9B6FF; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: #9C8FB8">ADOPT</div>
+  <div style="position: absolute; left: 577px; top: 161px; width: 14px; height: 14px; border-radius: 7px; background: #FF9F45; border: 2px solid #07030D"></div>
+  <div style="position: absolute; left: 484px; top: 180px; font-size: 12px; line-height: 16px; font-weight: 600; color: #FF9F45; width: 200px; text-align: center">Me: Trial</div>
+  <div style="position: absolute; left: 793px; top: 161px; width: 14px; height: 14px; border-radius: 7px; background: #9C8FB8; border: 2px solid #07030D"></div>
+  <div style="position: absolute; left: 700px; top: 180px; font-size: 12px; line-height: 16px; font-weight: 600; color: #9C8FB8; width: 200px; text-align: center">Thoughtworks: Adopt</div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 48px; top: 248px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">If one Prometheus server handles your series today, keep it.</span>
+  </div>
+  <div style="position: absolute; box-sizing: border-box; background: #120A1F; border: 3px solid #C9B6FF; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; left: 492px; top: 248px; width: 420px">
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">Trial VictoriaMetrics when memory, retention, or the one-server limit starts to hurt.</span>
+    <span style="font-size: 13px; line-height: 20px; color: #EDE7FB; font-weight: 400">It takes remote write, speaks PromQL, and plugs into Grafana, so you can run it next to Prometheus first.</span>
+  </div>
+</div>
+</section>
+</div>
+<script>
+// Arrow keys, Space, PageUp/PageDown (clickers), Home/End. F toggles full screen.
+// Drag a 3D scene to rotate it. The URL hash keeps the slide number (#3).
+const OPTS = [
+{ key: 'deck-01-title.dc.html', scene: 'series', style: 'clean', thick: 1.5, zoom: 7.8, center: [0.75, 0.48], target: [0, 1, 0] },
+null,
+null,
+null,
+{ key: 'deck-05-prometheus.dc.html', scene: 'scrape', style: 'clean', thick: 1.5, zoom: 7.4, center: [0.5, 0.5], target: [0, 0.8, 0] },
+null,
+{ key: 'deck-07-storage.dc.html', scene: 'memory', style: 'clean', thick: 1.5, zoom: 6.6, center: [0.5, 0.46], target: [0, 1.2, 0] },
+{ key: 'deck-08-mapping.dc.html', scene: 'graph', style: 'clean', thick: 1.5, zoom: 10.6, center: [0.75, 0.52], target: [0, 0.6, 0], graph: {"nodes": {"pa": {"x": -7.5, "z": 0.5, "w": 1, "d": 1, "h": 1, "m": "blue", "label": "app"}, "pp": {"x": -4.0, "z": -4.0, "w": 2, "d": 2, "h": 1.6, "m": "body", "label": "Prometheus"}, "pg": {"x": 0.875, "z": -8.0, "w": 0.25, "d": 2, "h": 1.8, "m": "deep", "label": "Grafana", "panel": true}, "va": {"x": -1.5, "z": 6.5, "w": 1, "d": 1, "h": 1, "m": "blue", "label": "app"}, "vg": {"x": 1.0, "z": 4.0, "w": 1, "d": 1, "h": 1, "m": "deep", "label": "vmagent \u00b7 scrapes"}, "vm": {"x": 3.0, "z": 1.0, "w": 2, "d": 2, "h": 1.6, "m": "body", "label": "VictoriaMetrics"}, "vgf": {"x": 6.875, "z": -2.0, "w": 0.25, "d": 2, "h": 1.8, "m": "deep", "label": "Grafana", "panel": true}}, "flows": [{"a": "pa", "b": "pp", "every": 0.6}, {"a": "pp", "b": "pg", "every": 0.9, "y": 1.0}, {"a": "va", "b": "vg", "every": 0.6}, {"a": "vg", "b": "vm", "every": 0.6}, {"a": "vm", "b": "vgf", "every": 0.9, "y": 1.0}]} },
+null,
+null,
+null
+];
+const slides = [...document.querySelectorAll('.slide')];
+const stage = document.getElementById('stage');
+let cur = -1, handle = null, scale = 1;
+function fit() {
+  scale = Math.min(innerWidth / 960, innerHeight / 540);
+  stage.style.transform = `scale(${scale}) translate(-50%, -50%)`;
+  if (handle) handle.set({ renderScale: scale });
+}
+function show(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  if (i === cur) return;
+  if (handle) { handle.dispose(); handle = null; }
+  if (cur >= 0) slides[cur].hidden = true;
+  cur = i; const s = slides[i]; s.hidden = false;
+  const o = OPTS[i], cv = s.querySelector('canvas.cv');
+  if (o && cv) {
+    const fresh = cv.cloneNode(false); cv.replaceWith(fresh);
+    handle = window.VMRender.mount(fresh, Object.assign({}, o, { renderScale: scale }));
+  }
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+});
+addEventListener('resize', fit);
+fit();
+show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

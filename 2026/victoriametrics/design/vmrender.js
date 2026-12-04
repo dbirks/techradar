@@ -58,7 +58,7 @@
       };
       return m;
     }
-    var M = { body: mat(0xc9b6ff), accent: mat(0xff9f45), white: mat(0xffffff), deep: mat(0x9d82e6), blue: mat(0x8fb4ff) };
+    var M = { body: mat(0xc9b6ff), accent: mat(0xff9f45), white: mat(0xffffff), deep: mat(0x9d82e6), blue: mat(0x6c52b8) };
 
     // fading 3D dot floor (layer 1: excluded from the normal/edge pass, no depth writes)
     var R = 17, pts = [];
@@ -72,8 +72,23 @@
     }));
     dots.layers.set(1); dots.renderOrder = 10; dots.position.y = -0.001; scene.add(dots);
 
-    var root = new T.Group(); scene.add(root);
-    var api = { T: T, root: root, M: M, state: function (s) { if (opts.onState) opts.onState(s); } };
+    var root = new T.Group(); scene.add(root); var labelScene = new T.Scene();
+    var api = { T: T, root: root, M: M, opts: opts, state: function (s) { if (opts.onState) opts.onState(s); } };
+    api.label = function (text, x, y, z, lo) {
+      lo = lo || {}; var fs = 28, cv = document.createElement('canvas'), cx = cv.getContext('2d');
+      var tex = new T.CanvasTexture(cv), sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
+      function draw() {
+        var font = (lo.weight || 600) + ' ' + fs + 'px "IBM Plex Mono", ui-monospace, monospace';
+        cx.font = font; var w = Math.ceil(cx.measureText(text).width) + 16, h = Math.ceil(fs * 1.5);
+        cv.width = w; cv.height = h; cx.font = font; cx.textBaseline = 'middle'; cx.textAlign = 'center';
+        cx.lineJoin = 'round'; cx.lineWidth = 8; cx.strokeStyle = '#120A1F'; cx.strokeText(text, w / 2, h / 2);
+        cx.fillStyle = lo.color || '#EDE7FB'; cx.fillText(text, w / 2, h / 2); tex.needsUpdate = true;
+        var ppu = (canvas.clientHeight || canvas.height) / (2 * opts.zoom), k = (lo.size || 12) / fs;
+        sp.scale.set(w * k / ppu, h * k / ppu, 1);
+      }
+      draw(); if (document.fonts && document.fonts.load) document.fonts.load('600 28px "IBM Plex Mono"').then(draw, function () {});
+      sp.center.set(0.5, 0); sp.position.set(x, y, z); labelScene.add(sp); return sp;
+    };
     var update = (SCENES[opts.scene] || SCENES.pipeline)(api);
 
     var normalMat = new T.MeshNormalMaterial();
@@ -87,7 +102,7 @@
     var az = saved ? saved.az : Math.PI / 4, el = saved ? saved.el : Math.atan(1 / Math.SQRT2), drag = null;
     function saveView() { views[vkey] = { az: az, el: el }; try { if (window.sessionStorage) sessionStorage.setItem('vmview:' + vkey, JSON.stringify(views[vkey])); } catch (err) {} }
     function size() {
-      var dpr = Math.min(2, window.devicePixelRatio || 1), sc = SCALE[opts.style] || 1;
+      var dpr = Math.min(opts.renderScale ? 4 : 2, (window.devicePixelRatio || 1) * (opts.renderScale || 1)), sc = SCALE[opts.style] || 1;
       var cw = canvas.clientWidth || canvas.width, ch = canvas.clientHeight || canvas.height;
       W = Math.max(2, Math.round(cw * dpr / sc)); H = Math.max(2, Math.round(ch * dpr / sc));
       renderer.setSize(W, H, false);
@@ -124,17 +139,18 @@
       raf = requestAnimationFrame(tick);
       if (!visible) { last = now; return; }
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
-      update(dt, (now - t0) / 1000);
+      update(dt, Math.max(0, (now - t0) / 1000));
       placeCam();
       renderer.setRenderTarget(rtC); renderer.render(scene, cam);
       cam.layers.disable(1); scene.overrideMaterial = normalMat; scene.background = null; renderer.setClearColor(0x000000, 1);
       renderer.setRenderTarget(rtN); renderer.render(scene, cam);
       scene.overrideMaterial = null; scene.background = BG; cam.layers.enable(1);
       renderer.setRenderTarget(null); renderer.render(qScene, qCam);
+      if (labelScene.children.length) { renderer.autoClear = false; renderer.render(labelScene, cam); renderer.autoClear = true; }
     }
     raf = requestAnimationFrame(tick);
     return {
-      set: function (o) { var resize = (o.style && o.style !== opts.style); Object.assign(opts, o); if (resize) size(); else { u.thick.value = opts.thick * (Math.min(2, window.devicePixelRatio || 1) / (SCALE[opts.style] || 1)); } },
+      set: function (o) { var resize = (o.style && o.style !== opts.style) || (o.renderScale && o.renderScale !== opts.renderScale); Object.assign(opts, o); if (resize) size(); else { u.thick.value = opts.thick * (Math.min(opts.renderScale ? 4 : 2, (window.devicePixelRatio || 1) * (opts.renderScale || 1)) / (SCALE[opts.style] || 1)); } },
       dispose: function () { cancelAnimationFrame(raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); renderer.dispose(); }
     };
   }
@@ -224,6 +240,142 @@
         }
         right(dt, t);
       };
+    },
+    graph: function (api) {
+      var T = api.T, root = api.root, g = api.opts.graph || { nodes: {}, flows: [] }, N = {};
+      Object.keys(g.nodes).forEach(function (id) {
+        var n = g.nodes[id], w = n.w || 1, d = n.d || 1, h = n.h || 1, cx = n.x + w / 2, cz = n.z + d / 2;
+        var me = boxMesh(api, w, h, d, api.M[n.m || 'body']); me.position.set(cx, h / 2, cz); root.add(me);
+        var bars = [];
+        if (n.panel) for (var b = 0; b < 5; b++) { var bm = boxMesh(api, 0.14, 1, 0.34, api.M.white); bm.position.set(n.x + w + 0.07, 0.5, n.z + 0.4 + b * (d - 0.8) / 4); root.add(bm); bars.push(bm); }
+        if (n.label) api.label(n.label, cx, h + (n.ly != null ? n.ly : 0.3 + Math.max(w, d) * 0.4), cz, { color: n.lc, size: n.ls });
+        N[id] = { c: new T.Vector3(cx, Math.min(h, 1) * 0.45, cz), r: Math.max(w, d) / 2, bars: bars };
+      });
+      (g.labels || []).forEach(function (l) { api.label(l.text, l.x, l.y || 0.2, l.z, { color: l.color, size: l.size, weight: l.weight }); });
+      var pk = [], timers = (g.flows || []).map(function (f) { return Math.random() * (f.every || 0.5); });
+      var geo = new T.BoxGeometry(1, 1, 1);
+      return function (dt, t) {
+        (g.flows || []).forEach(function (f, i) {
+          timers[i] -= dt;
+          if (timers[i] <= 0) {
+            timers[i] = (f.every || 0.5) * (0.7 + Math.random() * 0.6);
+            var A = N[f.a], B = N[f.b]; if (!A || !B) return;
+            var m = new T.Mesh(geo, api.M[f.m || 'white']); var s = f.size || 0.28; m.scale.setScalar(s);
+            var jit = (Math.random() - 0.5) * (f.spread || 0);
+            m.position.copy(A.c); m.position.y = f.y || 0.4; m.position.z += jit;
+            m.userData = { to: B.c.clone().setY(f.y || 0.4).add(new T.Vector3(0, 0, jit * 0.3)), v: f.v || 3.2, r: B.r, back: f.back ? { from: B, to: A, m: f.back.m || 'white', size: f.back.size || 0.28, y: f.y || 0.4 } : null };
+            root.add(m); pk.push(m);
+          }
+        });
+        for (var i = pk.length - 1; i >= 0; i--) {
+          var p = pk[i], dvec = p.userData.to.clone().sub(p.position), dist = dvec.length();
+          if (dist < p.userData.r + 0.1) {
+            var bk = p.userData.back; root.remove(p); pk.splice(i, 1);
+            if (bk) { var r2 = new T.Mesh(geo, api.M[bk.m]); r2.scale.setScalar(bk.size); r2.position.copy(bk.from.c).setY(bk.y); r2.userData = { to: bk.to.c.clone().setY(bk.y), v: p.userData.v, r: bk.to.r, back: null }; root.add(r2); pk.push(r2); }
+            continue; }
+          p.position.add(dvec.multiplyScalar(Math.min(1, p.userData.v * dt / dist)));
+        }
+        Object.keys(N).forEach(function (id) { N[id].bars.forEach(function (bm, j) { var h = 0.35 + 0.9 * (0.5 + 0.5 * Math.sin(t * 1.6 + j * 1.1)); bm.scale.y = h; bm.position.y = 0.2 + h / 2; }); });
+      };
+    },
+    series: function (api) {
+      var T = api.T, root = api.root, N = 44, LEN = 8.4, mats = [api.M.body, api.M.deep, api.M.blue];
+      var dx = 0.7071, dz = -0.7071, nx = 0.7071, nz = 0.7071;
+      var lines = [-1.2, 0, 1.2].map(function (o, k) {
+        var pos = new Float32Array(N * 2 * 3), idx = [];
+        for (var i = 0; i < N; i++) {
+          var a = -LEN / 2 + i * LEN / (N - 1), x = a * dx + o * nx, z = a * dz + o * nz;
+          pos.set([x, 0, z], i * 6); pos.set([x, 1, z], i * 6 + 3);
+          if (i < N - 1) { var j = i * 2; idx.push(j, j + 2, j + 1, j + 1, j + 2, j + 3); }
+        }
+        var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+        var m = mats[k].clone(); m.side = T.DoubleSide; m.onBeforeCompile = mats[k].onBeforeCompile;
+        root.add(new T.Mesh(g, m));
+        var ea = LEN / 2 + 0.4; api.label('pod="api-' + k + '"', ea * dx + o * nx, 0.6 + (2 - k) * 0.8, ea * dz + o * nz, { size: 11, color: '#C9BEE3', weight: 400 });
+        return { g: g, ph: k * 1.7, base: 0.6 + (2 - k) * 0.8 };
+      });
+      return function (dt, t) {
+        lines.forEach(function (L) {
+          var p = L.g.attributes.position;
+          for (var i = 0; i < N; i++) {
+            var u = i * 0.16 + t * 0.9 + L.ph;
+            p.setY(i * 2 + 1, L.base + 0.22 * Math.sin(u) + 0.1 * Math.sin(u * 2.7 + 1.3) + 0.06 * Math.sin(u * 7.1));
+          }
+          p.needsUpdate = true; L.g.computeBoundingSphere();
+        });
+      };
+    },
+    scrape: function (api) {
+      var T = api.T, root = api.root;
+      function P(t, s) { return new T.Vector3(t + s, 0, s - t); }
+      function add(w, h, d, m, c) { var me = boxMesh(api, w, h, d, m); me.position.set(c.x, h / 2, c.z); root.add(me); return me; }
+      var pc = P(0, 0); add(2, 2, 2, api.M.body, pc); api.label('Prometheus', pc.x, 2.8, pc.z);
+      var apps = [-2.2, 0, 2.2].map(function (sv) { var c = P(-5.5, sv); add(1, 1.2, 1, api.M.blue, c); return c; });
+      api.label('your apps \u00b7 /metrics', apps[0].x, 2.1, apps[0].z, { size: 11 });
+      var gc = P(5, 0); var gp = add(0.25, 2.4, 3, api.M.deep, gc); api.label('Grafana', gc.x, 3.3, gc.z);
+      var bars = []; for (var b = 0; b < 5; b++) { var bm = boxMesh(api, 0.14, 1, 0.34, api.M.white); bm.position.set(gc.x + 0.2, 0.5, gc.z - 1.1 + b * 0.55); root.add(bm); bars.push(bm); }
+      var arm = new T.Mesh(new T.BoxGeometry(0.3, 0.3, 1), api.M.deep); root.add(arm);
+      var hand = boxMesh(api, 0.5, 0.26, 0.5, api.M.body); root.add(hand);
+      var f1 = boxMesh(api, 0.1, 0.36, 0.1, api.M.body), f2 = boxMesh(api, 0.1, 0.36, 0.1, api.M.body); root.add(f1); root.add(f2);
+      var blk = boxMesh(api, 0.32, 0.32, 0.32, api.M.white); root.add(blk);
+      var base = new T.Vector3(pc.x, 1.6, pc.z), CYC = 2.4, qs = [], qt = 0;
+      var qGeo = new T.BoxGeometry(0.22, 0.22, 0.22);
+      function ease(k) { return k * k * (3 - 2 * k); }
+      return function (dt, t) {
+        var n = Math.floor(t / CYC), ph = (t % CYC) / CYC, app = apps[((n % 3) + 3) % 3];
+        var tgt = new T.Vector3(app.x, 1.75, app.z), ext;
+        if (ph < 0.3) ext = ease(ph / 0.3); else if (ph < 0.42) ext = 1; else if (ph < 0.75) ext = 1 - ease((ph - 0.42) / 0.33); else ext = 0;
+        var tip = base.clone().lerp(tgt, Math.max(0.02, ext * 0.98)), len = base.distanceTo(tip);
+        arm.position.copy(base).lerp(tip, 0.5); arm.lookAt(tip); arm.scale.set(1, 1, Math.max(0.01, len)); arm.visible = ext > 0.02;
+        hand.position.copy(tip); hand.visible = arm.visible;
+        var grip = ph < 0.3 ? 0.16 : (ph < 0.42 ? 0.16 - 0.1 * ((ph - 0.3) / 0.12) : 0.06);
+        var dir = tgt.clone().sub(base).normalize(), side = new T.Vector3(-dir.z, 0, dir.x);
+        f1.position.copy(tip).addScaledVector(side, grip).y -= 0.22; f2.position.copy(tip).addScaledVector(side, -grip).y -= 0.22; f1.visible = f2.visible = hand.visible;
+        if (ph < 0.3) { blk.visible = true; blk.scale.setScalar(1); blk.position.set(app.x, 1.36, app.z); }
+        else if (ph < 0.75) { blk.visible = true; blk.position.copy(tip).y -= 0.32; }
+        else { var k = Math.min(1, (ph - 0.75) / 0.12); blk.scale.setScalar(Math.max(0.01, 1 - k)); blk.position.copy(base).y -= 0.2; blk.visible = k < 1; }
+        qt -= dt;
+        if (qt <= 0) { qt = 0.8; var q = new T.Mesh(qGeo, api.M.white); q.position.set(pc.x + 0.9, 1.3, pc.z); q.userData = { to: new T.Vector3(gc.x - 0.3, 1.3, gc.z) }; root.add(q); qs.push(q); }
+        for (var i = qs.length - 1; i >= 0; i--) {
+          var qq = qs[i], d = qq.userData.to.clone().sub(qq.position), L = d.length();
+          if (L < 0.1) { root.remove(qq); qs.splice(i, 1); continue; }
+          qq.position.add(d.multiplyScalar(Math.min(1, 3 * dt / L)));
+        }
+        bars.forEach(function (bm, j) { var h = 0.35 + 0.9 * (0.5 + 0.5 * Math.sin(t * 1.4 + j * 1.1)); bm.scale.y = h; bm.position.y = 0.3 + h / 2; });
+      };
+    },
+    memory: function (api) {
+      var T = api.T, root = api.root;
+      function P(t, s) { return new T.Vector3(t + s, 0, s - t); }
+      function lane(cx, opt) {
+        var c = P(cx, 0), MEMY = 2.6, W = 2.6;
+        var tray = boxMesh(api, W, 0.2, W, api.M.deep); tray.position.set(c.x, MEMY, c.z); root.add(tray);
+        var disk = boxMesh(api, W + 0.6, 0.25, W + 0.6, api.M.deep); disk.position.set(c.x, 0.125, c.z); root.add(disk);
+        api.label(opt.memLabel, c.x, MEMY + 1.9, c.z, { size: 11 }); api.label(opt.diskLabel, c.x + 0.9, 0.3, c.z + 2.6, { size: 11 });
+        var fill = boxMesh(api, W - 0.3, 1, W - 0.3, api.M.body); fill.position.set(c.x, MEMY + 0.1, c.z); fill.scale.y = 0.001; root.add(fill);
+        var stack = [], drops = [], rain = [], tFill = 0, tr = 0;
+        return function (dt) {
+          tr -= dt;
+          if (tr <= 0) { tr = 0.07; var s = boxMesh(api, 0.18, 0.18, 0.18, api.M.white); s.position.set(c.x + (Math.random() - 0.5) * (W - 0.6), MEMY + 2.2, c.z + (Math.random() - 0.5) * (W - 0.6)); root.add(s); rain.push(s); }
+          for (var i = rain.length - 1; i >= 0; i--) { var r = rain[i]; r.position.y -= dt * 6; if (r.position.y < MEMY + 0.1 + fill.scale.y) { root.remove(r); rain.splice(i, 1); } }
+          tFill += dt; var k = Math.min(1, tFill / opt.fillTime), h = k * opt.maxH;
+          fill.scale.y = Math.max(0.001, h); fill.position.y = MEMY + 0.1 + h / 2;
+          if (k >= 1) {
+            tFill = 0; var b = boxMesh(api, W - 0.3, opt.maxH, W - 0.3, api.M.body); b.position.copy(fill.position); root.add(b); drops.push(b);
+            fill.scale.y = 0.001;
+          }
+          var top = 0.25; stack.forEach(function (sb) { top = Math.max(top, sb.position.y + sb.userData.h / 2 + 0.1); });
+          for (var j = drops.length - 1; j >= 0; j--) {
+            var d = drops[j], ty = top + opt.partH / 2; d.position.y -= dt * 5;
+            var sc = Math.max(opt.partH / opt.maxH, d.scale.y - dt * 2); d.scale.y = sc;
+            if (d.position.y <= ty) { d.position.y = ty; d.scale.y = opt.partH / opt.maxH; d.userData.h = opt.partH; stack.push(d); drops.splice(j, 1); }
+          }
+          if (stack.length >= opt.maxStack) { stack.forEach(function (sb) { root.remove(sb); }); stack.length = 0; }
+        };
+      }
+      var L = lane(-3.6, { fillTime: 6.5, maxH: 1.3, partH: 0.6, maxStack: 4, memLabel: 'memory: last 1\u20133h', diskLabel: 'disk: block every 2h' });
+      var R = lane(3.6, { fillTime: 0.7, maxH: 0.26, partH: 0.24, maxStack: 6, memLabel: 'memory: a few seconds', diskLabel: 'disk + OS file cache' });
+      return function (dt, t) { L(dt); R(dt); };
     },
     pipeline: function (api) {
       var T = api.T, root = api.root;
