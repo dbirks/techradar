@@ -345,7 +345,7 @@ talosctl gen config homelab \
 
 <span class="yc"># once for each machine</span>
 talosctl apply-config \
-  -n NODE_IP -f worker.yaml
+  -n 10.0.0.130 -f worker.yaml
 
 <span class="yc"># once, first control plane node</span>
 talosctl bootstrap -n 10.0.0.123
@@ -375,7 +375,7 @@ talosctl kubeconfig -n 10.0.0.123</pre>
 <!-- 11 upgrades -->
 <section class="slide" data-title="11 upgrades" hidden>
   <h2 class="h">Upgrades: point to a new image</h2>
-  <div class="box" style="left:48px;top:112px;width:864px;padding:10px 16px"><pre style="font-size:13px;line-height:20px">talosctl upgrade -n NODE_IP --image factory.talos.dev/metal-installer/&lt;schematic-id&gt;:<span class="acc">v1.14.7</span></pre></div>
+  <div class="box" style="left:48px;top:112px;width:864px;padding:10px 16px"><pre style="font-size:13px;line-height:20px">talosctl upgrade -n 10.0.0.130 --image factory.talos.dev/metal-installer/&lt;schematic-id&gt;:<span class="acc">v1.14.7</span></pre></div>
   <div class="f" data-s="1" style="position:absolute;left:48px;top:184px;width:864px">
     <div class="strip"><span class="st">cordon</span><i data-ic="right" class="sm"></i><span class="st">drain</span><i data-ic="right" class="sm"></i><span class="st">write the new image</span><i data-ic="right" class="sm"></i><span class="st">reboot</span><i data-ic="right" class="sm"></i><span class="st">health check</span><i data-ic="right" class="sm"></i><span class="st">uncordon</span></div>
     <div style="margin-top:10px;font-size:13px;line-height:21px"><code>talosctl upgrade</code> does all of these steps. If the new image does not boot, the node boots the old image again.</div>
