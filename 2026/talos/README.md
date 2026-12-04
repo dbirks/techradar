@@ -18,5 +18,5 @@ Talos Linux is an open-source, minimal, immutable, API-managed Linux distributio
 
 - [Research notes and five-minute lightning talk outline](NOTES.md)
 - [Animation storyboard and design-agent handoff](VISUALS.md)
-
-Research only; slides have not been built or published.
+- [Slide storyboard v2](STORYBOARD.md)
+- [Draft slides](slides/index.html): first draft, not yet deployed. Once merged to main it publishes at https://dbirks.github.io/techradar/2026/talos/

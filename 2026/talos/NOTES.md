@@ -183,4 +183,122 @@ Primary references (version selector where needed):
 - https://www.yardi.com/talos-linux-native-hypervisor-edge-container-support/
 - https://www.yardi.com/news/press-releases/sidero-labs-launches-talos-linux-ai-talos-cupar-sovereign-ai-private-infrastructure/
 
-Recheck latest versions, commercial terms, support matrix, and CLI commands before slides; no live demo required. Detailed API mechanics draw on standard Kubernetes concepts; release-specific Talos commands not executed. See VISUALS.md for design guidance.
+Recheck latest versions, commercial terms, support matrix, and CLI commands before slides; no live demo required. Detailed API mechanics draw on standard Kubernetes concepts; release-specific Talos commands not executed. See VISUALS.md for design guidance and STORYBOARD.md for the current slide plan.
+
+## Image Factory, GPUs, install and upgrades (second research pass, 2026-12-03)
+
+Added alongside STORYBOARD.md and the draft deck in `slides/`. Commands use placeholders. The extension versions were read from the factory API for v1.14.6.
+
+### Q&A prep
+
+- **"Is there a hidden Linux userland?"** Not really. The root is a read-only SquashFS with almost nothing in it: no shell, no GNU utilities, no systemd. `machined` (Go) is PID 1 and runs a fixed service list. Talos services run under containerd's `system` namespace, separate from pods in `k8s.io`. Extensions add files and, for things like Tailscale, extension services. For a real shell, run a privileged debug pod (`kubectl debug node/<name>`). Confirm the Talos guidance on debug pods and pod security.
+- **"Where's Cilium?"** It's a Kubernetes workload, not an extension. Set the CNI to none (and optionally disable kube-proxy) in the machine config before bootstrapping, then install Cilium with Helm, the Cilium CLI, or inline manifests in the machine config. Sidero has a guide for it.
+
+  ```yaml
+  cluster:
+    network:
+      cni:
+        name: none
+    proxy:
+      disabled: true   # only if Cilium replaces kube-proxy
+  ```
+
+- **"Does the factory install the GPU Operator?"** No. The factory handles the host (kernel modules + container toolkit). The GPU Operator is a separate `helm install` with its driver and toolkit components turned off. You can also install just NVIDIA's device plugin chart.
+- **"Acquisition?"** Yardi bought Sidero Labs (announced September 2026). Talos stays MPL-2.0. Thoughtworks says to watch the new owner.
+- **"What about Omni?"** It's Sidero's fleet manager, source-available under BSL 1.1, with a free Hobby tier.
+
+### Image Factory in depth
+
+- **What it is:** a service that builds customised Talos artifacts. You describe customisations in a **schematic** (YAML), apply it to a Talos version to get a **model**, and download the assets over HTTP, PXE or a container registry.
+- **Schematic fields:** `systemExtensions` (official extensions), `extraKernelArgs`, `meta` (initial META values), and `overlay` (board or platform overlays, for example SBCs). SecureBoot variants also exist.
+- **Content-addressed IDs:** the ID is derived from the schematic's content, so the same YAML always produces the same ID. The factory doesn't list schematics, so you can't discover someone else's without its contents. The empty "vanilla" schematic has ID `376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba`.
+- **URL patterns:**
+  - ISO: `https://factory.talos.dev/image/<id>/<version>/metal-<arch>.iso`
+  - Disk image: `https://factory.talos.dev/image/<id>/<version>/<platform>-<arch>.raw.xz`
+  - PXE: `https://pxe.factory.talos.dev/pxe/<id>/<version>/metal-<arch>`
+  - Installer: `factory.talos.dev/metal-installer/<id>:<version>` (the architecture is detected automatically)
+- **Restrictions:** installer images carry only system extensions. Kernel args and META apply only to disk, ISO and PXE assets. Not every extension exists for every Talos version.
+- **From 1.14:** installer images come from the Image Factory. For a machine without customisations, use the vanilla schematic.
+- **Finding a node's schematic:** `talosctl get extensions` lists a virtual `schematic` extension whose version is the ID.
+- **Security:** the factory verifies signatures on its sources and signs what it serves.
+- **Self-hosting** is possible for air-gapped sites. It needs two private OCI registries, a public read-only registry for installers, and an ECDSA signing key.
+- **Talking point:** the schematic file goes in Git next to the cluster config, which makes the whole OS reproducible.
+
+### NVIDIA on Talos in depth
+
+The extension catalog for v1.14.6 (from the factory API, 2026-12-03):
+
+| Extension | Version |
+|---|---|
+| `nonfree-kmod-nvidia-lts` | 580.196.07-v1.14.6 |
+| `nonfree-kmod-nvidia-production` | 595.112.07-v1.14.6 |
+| `nvidia-open-gpu-kernel-modules-lts` | 580.196.07-v1.14.6 |
+| `nvidia-open-gpu-kernel-modules-production` | 595.112.07-v1.14.6 |
+| `nvidia-container-toolkit-lts` | 580.196.07-v1.19.1 |
+| `nvidia-container-toolkit-production` | 595.112.07-v1.19.1 |
+| `nvidia-fabricmanager-lts` / `-production` | 580.196.07 / 595.112.07 (for NVSwitch systems) |
+| `nvidia-gdrdrv-device` | v2.5.2 |
+
+AMD has `amdgpu`, `amd-npu` and `amd-ucode`.
+
+**Steps** (Talos v1.14 proprietary-driver guide):
+1. Build a schematic with the kernel-module extension and the matching container toolkit. Driver versions must match, so use both LTS or both production.
+2. Install or upgrade the node with that schematic's installer.
+3. Apply a patch with `KernelModuleConfig` documents for `nvidia`, `nvidia_uvm`, `nvidia_drm` and `nvidia_modeset` (`talosctl patch mc --patch gpu-worker-patch.yaml`).
+4. Verify with `talosctl read /proc/modules`, `talosctl get extensions` and `talosctl read /proc/driver/nvidia/version`.
+5. Install the NVIDIA GPU Operator (v26.3.1 or later) with the driver and toolkit disabled:
+
+```bash
+kubectl create ns gpu-operator
+kubectl label --overwrite ns gpu-operator pod-security.kubernetes.io/enforce=privileged
+helm repo add nvidia https://helm.ngc.nvidia.com/nvidia && helm repo update
+helm upgrade --wait --install -n gpu-operator gpu-operator nvidia/gpu-operator \
+  --set driver.enabled=false \
+  --set toolkit.enabled=false \
+  --set hostPaths.driverInstallDir=/usr/local
+```
+
+6. Run a test pod with `runtimeClassName: nvidia` and `nvidia-smi`.
+
+**Caveats:**
+- The NVIDIA EULA applies to the proprietary driver.
+- Drivers are tied to a specific Talos release, so they move with Talos upgrades.
+- DGX Spark (GB10) needs the `arm64.nobti` kernel argument.
+- The open modules guide is separate. Check which to recommend for which GPU generations.
+
+### Install flow in depth
+
+1. Generate the config: `talosctl gen config <name> https://<cp-endpoint>:6443 --install-image factory.talos.dev/metal-installer/<id>:<version>`, plus any `--config-patch` files. This also writes `talosconfig` (client credentials).
+2. Boot the factory ISO, PXE or disk image with the *same* schematic. Off an ISO, Talos runs in RAM as an installer.
+3. Maintenance mode: the API is reachable only with `--insecure`, kubelet and etcd aren't running, and networking comes from DHCP. Useful commands: `talosctl -n <ip> disks --insecure`, and `version --insecure`.
+4. `talosctl apply-config --insecure -n <ip> -f controlplane.yaml` (or `worker.yaml`). The config is validated, so a wrong `install.disk` is rejected up front. There's also a `--cert-fingerprint` option to pin the maintenance-mode certificate.
+5. The node pulls the installer, writes the system disk and reboots into the installed OS.
+6. Run `talosctl bootstrap -n <first-cp>` once to initialise etcd, then `talosctl kubeconfig`.
+7. Optional: embed the config in the ISO to skip the push. A local demo is possible with `talosctl cluster create` (Docker or QEMU).
+
+### Upgrades in depth
+
+- **OS:** `talosctl upgrade --nodes <ip> --image factory.talos.dev/metal-installer/<id>:<version>`. Add `--wait` to follow progress and `--debug` for kernel logs.
+- **Sequence:** cordon and drain (use a `preStop` hook for graceful shutdown), stop services and unmount, verify the disk and write the new image, set a one-time boot, reboot. Once the new version is verified, the boot change becomes permanent and the node uncordons.
+- **Rollback:** the previous kernel and image are kept. If the new version fails to boot it reverts automatically, and `talosctl rollback` is the manual option.
+- **Reboot speed:** kexec by default, which skips firmware. With SecureBoot, every reboot goes through firmware.
+- **Path:** only adjacent minor upgrades are tested; step through the latest patch of each minor. Use a `talosctl` that matches the cluster version. Upgrade control-plane nodes one at a time, and don't upgrade every node at once.
+- **Kubernetes:** a separate step, `talosctl --nodes <cp> upgrade-k8s --to <version> [--dry-run]`. It pre-pulls images, updates components in order, and warns about deprecated APIs. With Omni, Kubernetes upgrades are done from the Omni UI.
+- **Changing extensions:** upgrade to the same version with a new schematic ID.
+- **Recommended order** (from homelab guides): new factory image → Talos OS → `talosctl` client → Kubernetes.
+- **Version note for 1.14.7:** if you use the `multipath-tools` extension, migrate the `multipathd` `ExtensionServiceConfig` to an `EtcFileConfig` before upgrading.
+
+### Evidence and claims to verify
+
+| Claim | Source | Caveat |
+|---|---|---|
+| Trial, Nov 2026, Vol. 35 | Thoughtworks Radar | |
+| Fewer than 50 binaries | Sidero product page | Vendor claim, so labelled "Sidero says" on the slide |
+| EKS $0.10/hr standard, $0.60/hr extended | AWS EKS pricing page | Control-plane fee only; nodes are extra |
+| Talos 1.14 supports Kubernetes 1.33–1.37; 1.15 due ~2026-12-27 | Talos v1.14 support matrix | Dates marked TBD on the page |
+| Blackwell is open-modules only; NVIDIA recommends open for Turing+ | NVIDIA driver README / developer blog | Confirmed |
+| NVIDIA extension names and versions | factory.talos.dev API, v1.14.6 | Re-check against the version you demo |
+| GPU Operator v26.3.1+, with driver and toolkit disabled | Talos v1.14 NVIDIA guide | That guide covers non-free; check the open-modules guide matches |
+| Cilium: CNI `none` + Helm, optionally no kube-proxy | Sidero "Deploying Cilium" guide | |
+| `kubectl debug node` as the shell escape hatch | General Kubernetes | Test on Talos (pod security, privileged profile) |
+| Tailscale, btrfs, zfs, gvisor and other extensions exist | Factory UI (David saw them) | Spot-check names at demo time |
