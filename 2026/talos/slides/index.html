@@ -281,7 +281,7 @@ spec:
     <li><code>kubeadm init</code> or <code>kubeadm join</code>, with tokens</li><li>install a CNI (Flannel, Cilium)</li><li>manage certificates and kubeconfigs</li><li>SSH in when something breaks</li></ul></div>
   <div class="box col f" data-s="3" style="left:640px;top:128px;width:272px;height:312px"><h3>Upgrade it</h3><ul>
     <li><code>apt-mark unhold</code>, upgrade kubeadm</li><li><code>kubeadm upgrade plan</code>, then <code>apply</code></li><li>drain the node</li><li>upgrade kubelet and containerd <span class="acc">at the same time</span></li><li>new kernel: rebuild the GPU driver</li><li>reboot, uncordon, go to the next node</li></ul></div>
-  <div class="f" data-s="4" style="position:absolute;left:48px;top:460px;width:820px;font-size:18px;line-height:28px;font-weight:600">Do this on every node. <span class="acc">Config drifts easily.</span></div>
+  <div class="f" data-s="4" style="position:absolute;left:48px;top:460px;width:820px;font-size:18px;line-height:28px;font-weight:600">And then do this on every node. <span class="acc">Config drifts easily.</span></div>
 </section>
 
 <!-- 07 talos -->
