@@ -73,7 +73,7 @@
     dots.layers.set(1); dots.renderOrder = 10; dots.position.y = -0.001; scene.add(dots);
 
     var root = new T.Group(); scene.add(root); var labelScene = new T.Scene();
-    var api = { T: T, root: root, M: M, opts: opts, state: function (s) { if (opts.onState) opts.onState(s); } };
+    var api = { T: T, root: root, M: M, opts: opts, dots: dots, state: function (s) { if (opts.onState) opts.onState(s); } };
     api.label = function (text, x, y, z, lo) {
       lo = lo || {}; var fs = 28, cv = document.createElement('canvas'), cx = cv.getContext('2d');
       var tex = new T.CanvasTexture(cv), sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
@@ -281,6 +281,13 @@
     series: function (api) {
       var T = api.T, root = api.root, N = 44, LEN = 8.4, mats = [api.M.body, api.M.deep, api.M.blue];
       var dx = 0.7071, dz = -0.7071, nx = 0.7071, nz = 0.7071;
+      // the ribbon bases go below the floor, so drop the floor dots inside the chart's footprint: they would draw over it
+      var dp = api.dots.geometry.attributes.position, keep = [];
+      for (var q = 0; q < dp.count; q++) {
+        var px = dp.getX(q), pz = dp.getZ(q), along = px * dx + pz * dz, across = px * nx + pz * nz;
+        if (Math.abs(along) > LEN / 2 + 0.1 || Math.abs(across) > 1.3) keep.push(px, 0, pz);
+      }
+      api.dots.geometry.setAttribute('position', new T.Float32BufferAttribute(keep, 3));
       var lines = [-1.2, 0, 1.2].map(function (o, k) {
         var pos = new Float32Array(N * 2 * 3), idx = [];
         // each ribbon's base drops far enough to line up with the front ribbon's base in the default view, so no gap shows between them
