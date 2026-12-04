@@ -334,12 +334,12 @@ machine:
     image: factory.talos.dev/metal-installer/&lt;schematic-id&gt;:v1.14.7
 cluster:
   controlPlane:
-    endpoint: https://CP_IP:6443</pre>
+    endpoint: https://10.0.0.123:6443</pre>
   </div>
   <div class="box" style="left:624px;top:128px;width:288px;padding:12px 14px">
 <pre style="font-size:10.5px;line-height:16px"><span class="yc"># once for each cluster</span>
 talosctl gen config homelab \
-  https://CP_IP:6443
+  https://10.0.0.123:6443
 <span class="yc"># writes controlplane.yaml,
 # worker.yaml and talosconfig</span>
 
@@ -348,8 +348,8 @@ talosctl apply-config \
   -n NODE_IP -f worker.yaml
 
 <span class="yc"># once, first control plane node</span>
-talosctl bootstrap -n CP_IP
-talosctl kubeconfig -n CP_IP</pre>
+talosctl bootstrap -n 10.0.0.123
+talosctl kubeconfig -n 10.0.0.123</pre>
   </div>
   <div class="sm dim" style="position:absolute;left:48px;top:372px;width:560px;line-height:18px">The full file also has certificates and tokens.<br>From Talos 1.14, most changes apply with no reboot. You can add patches with <code style="white-space:nowrap">--config-patch @gpu.yaml</code>.</div>
 </section>
@@ -383,8 +383,8 @@ talosctl kubeconfig -n CP_IP</pre>
   </div>
   <div class="box f" data-s="2" style="left:48px;top:332px;width:520px;padding:10px 16px">
     <div class="cap" style="margin-bottom:4px">KUBERNETES UPGRADES ARE A SEPARATE STEP</div>
-<pre style="font-size:12px;line-height:18px">talosctl -n CP_IP upgrade-k8s --to 1.37.1 --dry-run
-talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
+<pre style="font-size:12px;line-height:18px">talosctl -n 10.0.0.123 upgrade-k8s --to 1.37.1 --dry-run
+talosctl -n 10.0.0.123 upgrade-k8s --to 1.37.1</pre>
   </div>
   <div class="box a f" data-s="3" style="left:48px;top:440px;width:864px;padding:10px 18px"><b>No lockstep dance.</b> The kernel, containerd, kubelet and GPU driver ship together as one tested image.</div>
 </section>
