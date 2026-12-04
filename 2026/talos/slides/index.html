@@ -248,7 +248,26 @@ volumes:
   - name: uploads
     persistentVolumeClaim:
       claimName: uploads</pre></div>
-<div class="only" data-only="6"><div class="sm dim" style="margin-bottom:8px">No YAML. Kubernetes does this already:</div><div style="font-size:12.5px;line-height:20px">The kubelet restarts a container that stops.<br><br>The ReplicaSet controller replaces a deleted pod.<br><br>The scheduler moves pods off a node that fails.</div></div>
+<div class="only" data-only="6"><div class="sm dim" style="margin-bottom:4px">deployment.yaml (the same file)</div><pre class="y dimmed" data-hl="5 14" style="font-size:11px;line-height:15px">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 3 # keep 3 running
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      restartPolicy: Always # the default
+      containers:
+        - name: shop
+          image: ghcr.io/acme/shop:3f9c2e1
+          ports:
+            - containerPort: 3000</pre></div>
   </div>
 </section>
 
@@ -482,7 +501,11 @@ talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
     if (/^-?\d+(\.\d+)?$/.test(t) || /^(true|false)$/.test(t)) return esc(v.replace(t, '')) + '<span class="yn">' + esc(t) + '</span>';
     return '<span class="ys">' + esc(v) + '</span>';
   }
-  document.querySelectorAll('pre.y').forEach((p) => { p.innerHTML = p.textContent.split('\n').map(hlLine).join('\n'); });
+  document.querySelectorAll('pre.y').forEach((p) => {
+    // data-hl="5 14": line numbers (from 0) to highlight; the other lines dim when the pre has class dimmed
+    const hl = (p.dataset.hl || '').split(' ').filter(Boolean).map(Number);
+    p.innerHTML = p.textContent.split('\n').map((l, i) => hl.length ? '<span class="ln' + (hl.includes(i) ? ' hl' : '') + '">' + hlLine(l) + '</span>' : hlLine(l)).join('\n');
+  });
 
   // Compose file: each line lists the steps (slide 5) that use it
   const COMPOSE = [
