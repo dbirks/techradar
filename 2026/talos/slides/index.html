@@ -3,124 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talos Linux — Tech Radar 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Talos Linux · Winter 2026 Tech Radar</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#14100D;--t:#E7B79F;--l:#C9805F;--r:#9A5940;--ink:#050302;--acc:#A9C7A0;--at:#C4DDBC;--al:#A9C7A0;--ar:#7E9C76;--tx:#F3ECE6;--dim:#A8988C;--box:#E7B79F;--dot:#C9805F;--code:#E9D5C8;--wt:#FFFFFF;--wl:#D9D4CF;--wr:#ADA69F}
-html,body{margin:0;height:100%;background:#000;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:50% 50%}
-.slide{position:absolute;inset:0;background:var(--bg);display:none;font-family:'IBM Plex Mono',ui-monospace,monospace;color:var(--tx);overflow:hidden;cursor:default}
-.slide.on{display:block}
+:root{--bg:#14100D;--t:#E7B79F;--l:#C9805F;--r:#9A5940;--ink:#050302;--acc:#A9C7A0;--tx:#F3ECE6;--dim:#A8988C;--line:#3A2E27;--code:#E9D5C8}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+#stage{position:fixed;left:50%;top:50%;width:960px;height:540px;transform-origin:0 0}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.slide[hidden]{display:none}
 .slide *{box-sizing:border-box}
-.k{position:absolute;left:48px;top:40px;font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
-.h{position:absolute;left:48px;top:64px;width:864px;font-size:28px;line-height:36px;font-weight:600;margin:0}
-.box{position:absolute;background:var(--bg);border:3px solid var(--box);padding:14px 18px;font-size:13px;line-height:20px}
-.box.acc{border-color:var(--acc)}
+canvas.cv{position:absolute;left:0;top:0;width:960px;height:540px}
+.h{position:absolute;left:48px;top:48px;width:864px;margin:0;font-size:32px;line-height:40px;font-weight:600}
+.h.s{font-size:26px;line-height:34px}
+.box{position:absolute;background:var(--bg);border:3px solid var(--t);padding:14px 18px;font-size:13px;line-height:20px}
+.box.a{border-color:var(--acc)}
 .box b{font-weight:600}
-.dim{color:var(--dim)} .acc{color:var(--acc)} .sm{font-size:11px;line-height:16px}
-pre,code{font-family:inherit}
-pre{margin:0;font-size:11.5px;line-height:16px;color:var(--code);white-space:pre}
-code{color:var(--code)}
-.lbl{position:absolute;font-size:12px;line-height:16px;color:var(--dim)}
-.f{opacity:0;transition:opacity .35s ease}
-.f.in{opacity:1}
-svg.fig{position:absolute;left:0;top:0;width:960px;height:540px;pointer-events:none}
-.bx polygon{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
-.ft{fill:var(--t)} .fl{fill:var(--l)} .fr{fill:var(--r)}
-.bx.a .ft{fill:var(--at)} .bx.a .fl{fill:var(--al)} .bx.a .fr{fill:var(--ar)}
-.bx.w .ft{fill:var(--wt)} .bx.w .fl{fill:var(--wl)} .bx.w .fr{fill:var(--wr)}
-.bx.g polygon{fill:var(--bg);stroke:var(--dim);stroke-dasharray:3 3}
-.dt{fill:var(--dot)}
-.wire{stroke:var(--t);stroke-width:1.5;fill:none;stroke-dasharray:3 9;stroke-linecap:round}
-.f.in .wire,.wire.live{animation:flow .9s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-12}}
-.drop.in,.f.in .drop{animation:drop .6s cubic-bezier(.3,1.4,.6,1) both}
-@keyframes drop{from{transform:translateY(-28px);opacity:0}to{transform:none;opacity:1}}
-.loopdrop{animation:loopdrop 3.2s ease-in-out infinite}
-@keyframes loopdrop{0%{transform:translateY(-36px);opacity:0}18%{transform:none;opacity:1}80%{transform:none;opacity:1}100%{transform:none;opacity:0}}
-.hud{position:fixed;bottom:10px;font:11px 'IBM Plex Mono',monospace;color:#7a7068;z-index:5;user-select:none}
-#num{right:14px} #pal{left:14px;cursor:pointer}
-.x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--acc);color:var(--dim)}
-.chip{display:inline-block;border:1.5px solid var(--l);padding:1px 7px;margin:0 4px 6px 0;font-size:11px;line-height:16px}
-.chip.a{border-color:var(--acc);color:var(--acc)}
-table{border-collapse:collapse}
+.dim{color:var(--dim)} .acc{color:var(--acc)} .sm{font-size:11px;line-height:16px} .cap{font-size:11px;line-height:16px;letter-spacing:.08em;color:var(--dim)}
+pre{margin:0;font-family:inherit;font-size:11.5px;line-height:16px;color:var(--code);white-space:pre}
+code{font-family:inherit;color:var(--code)}
+.yk{color:var(--t)} .yp{color:var(--dim)} .yc{color:var(--dim);font-style:italic} .yn{color:var(--acc)} .ys{color:var(--tx)}
+.f{opacity:0;transition:opacity .3s ease} .f.in{opacity:1}
+.ic{width:22px;height:22px;fill:none;stroke:var(--dim);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.ic.sm{width:16px;height:16px;stroke-width:2.5}
+.dots{position:absolute;right:48px;bottom:22px;display:flex;gap:8px}
+.dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--dim);transition:background .2s,border-color .2s}
+.dots span.on{background:var(--t);border-color:var(--t)}
 /* slide 3 */
-.obj{border:2px solid var(--t);padding:5px 10px;margin-bottom:8px;font-size:12px;line-height:16px;background:var(--bg)}
-.obj.pod{border-style:dashed;border-color:var(--dim)}
-.obj.pod.run{border-style:solid;border-color:var(--t)}
-.obj.new{border-color:var(--acc)}
-.actor{position:absolute;left:316px;width:264px;font-size:12px;line-height:16px;padding:5px 10px;border-left:3px solid var(--l);color:var(--dim);transition:color .3s,border-color .3s}
+.actor{position:absolute;left:316px;width:264px;padding:4px 10px;border-left:3px solid var(--line);font-size:12px;line-height:16px;color:var(--dim);transition:color .25s,border-color .25s}
 .actor b{color:var(--tx);font-weight:600}
-.actor.hot{border-left-color:var(--acc);color:var(--tx)}
-.actor.hot b{color:var(--acc)}
-.env{position:absolute;left:206px;top:196px;opacity:0}
-.env.go{animation:env 1.1s ease-in-out forwards}
-@keyframes env{0%{opacity:0;transform:translate(0,0) scale(.8)}20%{opacity:1}80%{opacity:1;transform:translate(118px,-6px) scale(1)}100%{opacity:0;transform:translate(130px,-6px) scale(.6)}}
+.actor.hot{border-left-color:var(--acc);color:var(--tx)} .actor.hot b{color:var(--acc)}
+.obj{border:2px solid var(--t);padding:5px 10px;margin-bottom:8px;font-size:12px;line-height:16px;background:var(--bg)}
+.obj.pod{border-style:dashed;border-color:var(--dim)} .obj.pod.run{border-style:solid;border-color:var(--t)} .obj.new{border-color:var(--acc)}
+.obj.gone{opacity:.4;text-decoration:line-through;text-decoration-color:var(--dim)}
+.env{position:absolute;left:228px;top:176px;opacity:0}
+.env.go{animation:env 1s ease-in-out forwards}
+@keyframes env{0%{opacity:0;transform:translateX(0) scale(.8)}20%{opacity:1}80%{opacity:1;transform:translateX(86px) scale(1)}100%{opacity:0;transform:translateX(96px) scale(.6)}}
 /* slide 5 */
-.map{position:absolute;left:48px;top:120px;width:560px}
-.map .row{display:grid;grid-template-columns:262px 24px 1fr;align-items:center;min-height:46px;border-bottom:1px solid #ffffff14;padding:3px 8px;cursor:pointer;transition:background .25s}
-.map .row code{font-size:11.5px;line-height:16px}
-.map .row .to{color:var(--dim)}
-.map .row .k8{font-size:13px;font-weight:600}
-.map .row .k8 span{font-weight:400;font-size:11px;color:var(--dim)}
-.map .row.act{background:#ffffff0d;box-shadow:inset 3px 0 0 var(--acc)}
-.map .row.act .k8{color:var(--acc)}
-.panel{position:absolute;left:628px;top:120px;width:284px;height:360px;border:3px solid var(--box);padding:12px 14px;background:var(--bg)}
-.panel .ttl{font-size:11px;line-height:16px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
-.panel pre{font-size:11px;line-height:15px}
-.only{display:none}.only.in{display:block}
+.ln{transition:opacity .25s}
+.dimmed .ln{opacity:.28} .dimmed .ln.hl{opacity:1}
+.ln.hl{background:#ffffff0f;box-shadow:inset 2px 0 0 var(--acc)}
+.pick{display:flex;align-items:center;gap:8px;padding:7px 10px;border:2px solid var(--line);margin-bottom:8px;font-size:12.5px;line-height:16px;font-weight:600;cursor:pointer;color:var(--dim);transition:all .2s}
+.pick.act{border-color:var(--acc);color:var(--tx)}
+.pick.act .ic{stroke:var(--acc)}
+.only{display:none} .only.in{display:block}
 /* slide 6 */
 .col h3{margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600}
-.col ul{margin:0;padding:0 0 0 16px;font-size:12px;line-height:18px}
-.col li{margin-bottom:5px}
+.col ul{margin:0;padding:0 0 0 16px;font-size:12.5px;line-height:18px} .col li{margin-bottom:6px}
+/* slide 7 */
+.x{position:relative;color:var(--tx);display:inline-block}
+.x::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--dim);opacity:.75}
 /* slide 8 */
-.tbl{position:absolute;left:48px;top:120px;width:864px;font-size:13px}
-.tbl td{padding:5px 12px;border-bottom:1px solid #ffffff14;line-height:18px}
-.tbl td:first-child{color:var(--dim);width:340px}
-.tbl th{text-align:left;padding:4px 12px;font-size:11px;letter-spacing:.08em;color:var(--dim);font-weight:400;text-transform:uppercase}
-.tbl td:last-child code{color:var(--t)}
-.big{font-size:64px;line-height:72px;font-weight:600}
+.tbl{position:absolute;left:48px;top:120px;width:864px;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:4px 12px;font-size:11px;letter-spacing:.08em;color:var(--dim);font-weight:400}
+.tbl td{padding:6px 12px;border-bottom:1px solid var(--line);line-height:18px}
+.tbl td:first-child{width:360px;color:var(--dim)} .tbl td:last-child code{color:var(--t)}
+.chip{display:inline-block;border:2px solid var(--l);padding:2px 8px;margin:0 6px 8px 0;font-size:12px;line-height:16px}
+.chip.g{border-color:var(--acc);color:var(--acc)}
+.strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.strip span.st{border:2px solid var(--t);padding:3px 8px}
+.ring{position:absolute;top:150px;width:208px;height:40px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.mk{position:absolute;width:14px;height:14px;border-radius:7px;border:2px solid var(--ink)}
 .sub{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="three.min.js"></script>
+<script src="talosrender.js"></script>
 </head>
 <body>
 <div id="stage">
 
-<!-- 01 TITLE -->
-<section class="slide" data-title="Title">
-  <svg class="fig" id="sc-title"></svg>
-  <div class="k">Tech Radar 2026 · Trial</div>
-  <div style="position:absolute;left:48px;top:168px;font-size:56px;line-height:64px;font-weight:600">Talos Linux</div>
-  <div class="box" style="left:48px;top:256px;width:400px">
-    <div class="sub" id="subtitle" title="click for another subtitle" style="font-size:15px;line-height:24px">Kubernetes as an appliance</div>
-    <div class="dim sm" style="margin-top:4px">Lightning talk · 5 min</div>
+<!-- 01 title -->
+<section class="slide" data-title="01 title" hidden>
+  <canvas class="cv" width="960" height="540"></canvas>
+  <div class="cap" style="position:absolute;left:48px;top:48px">WINTER 2026 · TECH RADAR</div>
+  <div style="position:absolute;left:48px;top:176px;font-size:56px;line-height:64px;font-weight:600">Talos Linux</div>
+  <div class="box" style="left:48px;top:272px;width:400px;display:flex;flex-direction:column;gap:6px">
+    <span class="sub" id="subtitle" title="Click for another subtitle" style="font-size:15px;line-height:24px">Kubernetes as an appliance</span>
+    <span class="dim" style="font-size:12px;line-height:16px">Thoughtworks Radar: Trial · 5 min</span>
   </div>
 </section>
 
-<!-- 02 ONE API -->
-<section class="slide" data-title="One API">
-  <svg class="fig" id="sc-api"></svg>
-  <div class="k">What is Kubernetes?</div>
-  <h2 class="h">One API to run containers<br>across many machines</h2>
-  <div class="lbl f" data-s="1" style="left:96px;top:420px">your laptop</div>
-  <div class="lbl" style="left:532px;top:150px">Kubernetes API</div>
-  <div class="lbl" style="left:720px;top:480px">nodes = any Linux machines</div>
+<!-- 02 one API -->
+<section class="slide" data-title="02 one API" hidden>
+  <canvas class="cv" width="960" height="540"></canvas>
+  <h2 class="h">One API runs containers<br>on many machines</h2>
+  <div class="box" style="left:48px;top:432px;width:400px">You send requests to one API. The API tells each machine what to run.</div>
 </section>
 
-<!-- 03 DECLARE / RECONCILE -->
-<section class="slide" data-title="Reconcile">
-  <div class="k">How it works</div>
-  <h2 class="h" style="font-size:24px;line-height:32px">You declare what you want.<br>Kubernetes makes it so — and keeps it so.</h2>
-  <div class="box" style="left:48px;top:148px;width:248px;padding:10px 12px">
-    <div class="dim sm" style="margin-bottom:4px">web.yaml (trimmed)</div>
-<pre>apiVersion: apps/v1
+<!-- 03 reconcile -->
+<section class="slide" data-title="03 reconcile" hidden>
+  <h2 class="h s">You declare what you want.<br>Kubernetes makes it so and keeps it so.</h2>
+  <div class="box" style="left:48px;top:140px;width:248px;padding:10px 12px">
+    <div class="sm dim" style="margin-bottom:4px">web.yaml (short form)</div>
+<pre class="y">apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web
 spec:
-  replicas: <span class="acc">3</span>
+  replicas: 3
   template:
     spec:
       containers:
@@ -128,113 +108,104 @@ spec:
           image: acme/web:1.4</pre>
   </div>
   <svg class="env" id="env" width="40" height="28" viewBox="0 0 40 28"><rect x="1.5" y="1.5" width="37" height="25" fill="var(--t)" stroke="var(--ink)" stroke-width="1.5"/><path d="M1.5 1.5 L20 16 L38.5 1.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>
-  <div class="box" style="left:316px;top:148px;width:264px;padding:8px 12px">
-    <b>Kubernetes API server</b>
-    <div class="dim sm">the only door · stores everything in <span style="color:var(--tx)">etcd</span></div>
-  </div>
-  <div class="actor" data-hot="1" style="top:222px"><b>kubectl apply</b><br>sends the Deployment</div>
-  <div class="actor" data-hot="2" style="top:268px"><b>Deployment controller</b><br>Deployment → new ReplicaSet</div>
-  <div class="actor" data-hot="3" style="top:314px"><b>ReplicaSet controller</b><br>ReplicaSet → 3 new Pods</div>
-  <div class="actor" data-hot="4" style="top:360px"><b>Scheduler</b><br>Pod with no node → picks one</div>
-  <div class="actor" data-hot="5" style="top:406px"><b>kubelet</b> (on that node)<br>its Pod → containerd → running</div>
-  <div class="actor" data-hot="7" style="top:452px"><b>ReplicaSet controller</b><br>2 of 3 left? → 1 new Pod</div>
-  <div style="position:absolute;left:612px;top:148px;width:300px">
-    <div class="dim sm" style="margin-bottom:6px">OBJECTS IN THE API</div>
+  <div class="box" style="left:316px;top:140px;width:264px;padding:8px 12px"><b>Kubernetes API server</b><div class="sm dim">The only way in. Stores all objects in etcd.</div></div>
+  <div class="actor" data-hot="1" style="top:214px"><b>kubectl apply</b><br>sends the Deployment</div>
+  <div class="actor" data-hot="2" style="top:258px"><b>Deployment controller</b><br>writes a ReplicaSet</div>
+  <div class="actor" data-hot="3" style="top:302px"><b>ReplicaSet controller</b><br>writes 3 Pods</div>
+  <div class="actor" data-hot="4" style="top:346px"><b>Scheduler</b><br>gives each Pod a node</div>
+  <div class="actor" data-hot="5" style="top:390px"><b>kubelet</b> (on that node)<br>starts the containers</div>
+  <div class="actor" data-hot="7" style="top:434px"><b>ReplicaSet controller</b><br>sees 2 of 3, writes 1 Pod</div>
+  <div style="position:absolute;left:612px;top:140px;width:300px">
+    <div class="cap" style="margin-bottom:6px">OBJECTS IN THE API</div>
     <div class="obj f" data-s="1">Deployment <b>web</b> <span class="dim">replicas: 3</span></div>
     <div class="obj f" data-s="2">ReplicaSet <b>web-7d9f</b> <span class="dim">replicas: 3</span></div>
-    <div class="obj pod f" data-s="3" data-run="5" data-x="7">Pod web-7d9f-<b>a2k</b> <span class="dim">node:</span> <span data-node="node-1">—</span></div>
-    <div class="obj pod f" data-s="3" data-run="5">Pod web-7d9f-<b>q4m</b> <span class="dim">node:</span> <span data-node="node-3">—</span></div>
-    <div class="obj pod f" data-s="3" data-run="5">Pod web-7d9f-<b>z9t</b> <span class="dim">node:</span> <span data-node="node-2">—</span></div>
-    <div class="obj pod new f" data-s="7">Pod web-7d9f-<b>h6c</b> <span class="dim">node:</span> node-2 · <span class="acc">new</span></div>
-    <div class="f sm" data-s="6" style="margin-top:6px">desired <b>3</b> · ready <b class="acc">3</b> <span class="dim">— and it keeps checking</span></div>
+    <div class="obj pod f" data-s="3" data-run="5" data-gone="7">Pod web-7d9f-<b>a2k</b> <span class="dim">node:</span> <span data-node="node-1">–</span></div>
+    <div class="obj pod f" data-s="3" data-run="5">Pod web-7d9f-<b>q4m</b> <span class="dim">node:</span> <span data-node="node-3">–</span></div>
+    <div class="obj pod f" data-s="3" data-run="5">Pod web-7d9f-<b>z9t</b> <span class="dim">node:</span> <span data-node="node-2">–</span></div>
+    <div class="obj pod new f" data-s="7">Pod web-7d9f-<b>h6c</b> <span class="dim">node:</span> node-2 <span class="acc">new</span></div>
+    <div class="f sm" data-s="6" style="margin-top:6px">wanted: <b>3</b> · ready: <b class="acc">3</b></div>
   </div>
-  <div class="box f" data-s="5" style="left:48px;top:388px;width:248px;padding:10px 12px;font-size:12px;line-height:17px">Each controller watches one kind of object, compares desired with actual, and writes the next object back to the API. <span class="acc">Nobody calls anybody directly.</span></div>
+  <div class="box f" data-s="6" style="left:48px;top:372px;width:248px;padding:10px 12px;font-size:12px;line-height:17px">Each controller watches one type of object. It compares the wanted state with the actual state. Then it writes the next object to the API.</div>
 </section>
 
-<!-- 04 WHY NOT COMPOSE -->
-<section class="slide" data-title="Why so complex">
-  <div class="k">Why go that complex?</div>
-  <h2 class="h">Why not just SSH + Docker Compose?</h2>
-  <svg class="fig" id="sc-pipe"></svg>
-  <div class="box" style="left:48px;top:132px;width:200px;padding:8px 12px"><b>repo</b><br><span class="dim sm">your code + Dockerfile</span></div>
-  <div class="box" style="left:48px;top:212px;width:200px;padding:8px 12px"><b>GitHub Actions</b><br><span class="dim sm">docker build + push</span></div>
-  <div class="box" style="left:48px;top:292px;width:200px;padding:8px 12px"><b>registry</b><br><span class="dim sm">ghcr.io/acme/shop:3f9c2e1</span></div>
-  <div class="box" style="left:48px;top:372px;width:200px;padding:8px 12px"><b>one VM</b><br><span class="dim sm">ssh → docker compose up -d</span></div>
-  <div class="lbl" style="left:140px;top:188px">↓</div><div class="lbl" style="left:140px;top:268px">↓</div><div class="lbl" style="left:140px;top:348px">↓</div>
-  <div class="box" style="left:500px;top:132px;width:412px;min-height:300px">
-    <div class="dim sm" style="margin-bottom:8px">BUT WHAT IF YOU NEED…</div>
-    <div class="f" data-s="1" style="margin-bottom:10px">→ 2+ copies, and a deploy with no downtime?</div>
-    <div class="f" data-s="2" style="margin-bottom:10px">→ a second app on the same box?<br><span class="dim sm">another nginx-proxy route, more port juggling</span></div>
-    <div class="f" data-s="3" style="margin-bottom:10px">→ the box dies at 3 a.m.?</div>
-    <div class="f" data-s="4" style="margin-bottom:10px">→ a second box?</div>
-    <div class="f" data-s="5" style="margin-bottom:10px">→ secrets that aren't a <code>.env</code> on disk?</div>
-    <div class="f" data-s="6">→ TLS + routing for every app?</div>
+<!-- 04 why not compose -->
+<section class="slide" data-title="04 why not compose" hidden>
+  <h2 class="h">Why not SSH and Docker Compose?</h2>
+  <div style="position:absolute;left:48px;top:128px;width:216px;display:flex;flex-direction:column;align-items:center;gap:4px">
+    <div class="box" style="position:static;width:216px;padding:8px 12px"><b>Git repository</b><br><span class="sm dim">your code and a Dockerfile</span></div>
+    <i data-ic="down"></i>
+    <div class="box" style="position:static;width:216px;padding:8px 12px"><b>GitHub Actions</b><br><span class="sm dim">docker build, docker push</span></div>
+    <i data-ic="down"></i>
+    <div class="box" style="position:static;width:216px;padding:8px 12px"><b>Container registry</b><br><span class="sm dim">ghcr.io/acme/shop:3f9c2e1</span></div>
+    <i data-ic="down"></i>
+    <div class="box" style="position:static;width:216px;padding:8px 12px"><b>One server</b><br><span class="sm dim">ssh, docker compose up</span></div>
   </div>
-  <div class="f acc" data-s="6" style="position:absolute;left:500px;top:456px;width:412px;font-size:13px">…you start building an orchestrator. That's Kubernetes.</div>
+  <div class="box" style="left:296px;top:128px;width:616px;min-height:300px;font-size:14px;line-height:22px">
+    <div class="cap" style="margin-bottom:10px">WHAT IF YOU NEED:</div>
+    <div class="f" data-s="1" style="margin-bottom:12px">2 or more copies, and deploys with no downtime?</div>
+    <div class="f" data-s="2" style="margin-bottom:12px">a second app on the same server?<br><span class="sm dim">another nginx-proxy route, more port changes</span></div>
+    <div class="f" data-s="3" style="margin-bottom:12px">the server stops at 3 a.m.?</div>
+    <div class="f" data-s="4" style="margin-bottom:12px">a second server?</div>
+    <div class="f" data-s="5" style="margin-bottom:12px">secrets that are not in a <code>.env</code> file on disk?</div>
+    <div class="f" data-s="6">TLS and routing for each app?</div>
+  </div>
+  <div class="f" data-s="6" style="position:absolute;left:296px;top:452px;width:616px;font-size:15px;line-height:24px">Then you start to build an orchestrator. <span class="acc">Kubernetes is that orchestrator.</span></div>
 </section>
 
-<!-- 05 COMPOSE -> K8S -->
-<section class="slide" data-title="Compose → Kubernetes">
-  <div class="k">Same app, two dialects</div>
-  <h2 class="h" style="font-size:24px;line-height:32px">Everything in your Compose file has a Kubernetes object</h2>
-  <div class="map">
-    <div class="row" data-act="1"><code>image: + deploy.replicas: 3</code><span class="to">→</span><span class="k8">Deployment <span>pods + rollouts</span></span></div>
-    <div class="row" data-act="2"><code>services: shop:</code><span class="to">→</span><span class="k8">Service <span>stable name + IP</span></span></div>
-    <div class="row" data-act="3"><code>VIRTUAL_HOST=shop.example.com</code><span class="to">→</span><span class="k8">Ingress <span>or Gateway API</span></span></div>
-    <div class="row" data-act="4"><code>environment: / .env</code><span class="to">→</span><span class="k8">Secret · ConfigMap</span></div>
-    <div class="row" data-act="5"><code>volumes: uploads:</code><span class="to">→</span><span class="k8">PersistentVolumeClaim</span></div>
-    <div class="row" data-act="6"><code>restart: unless-stopped</code><span class="to">→</span><span class="k8">built in <span>kubelet + controllers</span></span></div>
+<!-- 05 compose to kubernetes -->
+<section class="slide" data-title="05 compose to kubernetes" hidden>
+  <h2 class="h s">Each part of a Compose file<br>has a Kubernetes object</h2>
+  <div class="box" id="compose" style="left:48px;top:132px;width:330px;height:368px;padding:10px 12px">
+    <div class="sm dim" style="margin-bottom:4px">docker-compose.yml</div>
+    <pre id="composePre" style="font-size:11px;line-height:15px"></pre>
   </div>
-  <div class="panel">
-<div class="only" data-only="0"><div class="ttl">docker-compose.yml</div><pre>services:
-  shop:
-    image: ghcr.io/acme/shop:3f9c2e1
-    deploy:
-      replicas: 3
-    environment:
-      VIRTUAL_HOST: shop.example.com
-      DATABASE_URL: ${DATABASE_URL}
-    volumes:
-      - uploads:/app/uploads
-    restart: unless-stopped
-  nginx-proxy:
-    image: nginxproxy/nginx-proxy
-    ports: ["80:80", "443:443"]
-    volumes:
-      - /var/run/docker.sock:/tmp/docker.sock:ro
-volumes:
-  uploads:</pre></div>
-<div class="only" data-only="1"><div class="ttl">deployment.yaml</div><pre>apiVersion: apps/v1
+  <div style="position:absolute;left:394px;top:132px;width:200px">
+    <div class="pick" data-act="1"><i data-ic="right" class="sm"></i>Deployment</div>
+    <div class="pick" data-act="2"><i data-ic="right" class="sm"></i>Service</div>
+    <div class="pick" data-act="3"><i data-ic="right" class="sm"></i>Ingress</div>
+    <div class="pick" data-act="4"><i data-ic="right" class="sm"></i>Secret</div>
+    <div class="pick" data-act="5"><i data-ic="right" class="sm"></i>PersistentVolumeClaim</div>
+    <div class="pick" data-act="6"><i data-ic="right" class="sm"></i>Restarts</div>
+  </div>
+  <div class="box" style="left:610px;top:132px;width:302px;height:368px;padding:10px 12px">
+<div class="only" data-only="0"><div class="sm dim" style="margin-bottom:6px">Kubernetes</div><div class="sm dim" style="line-height:18px">Click through the list.<br>Each step shows the Compose lines and the Kubernetes object that does the same job.</div></div>
+<div class="only" data-only="1"><div class="sm dim" style="margin-bottom:4px">deployment.yaml</div><pre class="y" style="font-size:11px;line-height:15px">apiVersion: apps/v1
 kind: Deployment
-metadata: { name: shop }
+metadata:
+  name: shop
 spec:
   replicas: 3
   selector:
-    matchLabels: { app: shop }
+    matchLabels:
+      app: shop
   template:
     metadata:
-      labels: { app: shop }
+      labels:
+        app: shop
     spec:
       containers:
         - name: shop
           image: ghcr.io/acme/shop:3f9c2e1
-          ports: [{ containerPort: 3000 }]</pre></div>
-<div class="only" data-only="2"><div class="ttl">service.yaml</div><pre>apiVersion: v1
+          ports:
+            - containerPort: 3000</pre></div>
+<div class="only" data-only="2"><div class="sm dim" style="margin-bottom:4px">service.yaml</div><pre class="y" style="font-size:11px;line-height:15px">apiVersion: v1
 kind: Service
-metadata: { name: shop }
+metadata:
+  name: shop
 spec:
-  selector: { app: shop }
+  selector:
+    app: shop
   ports:
     - port: 80
       targetPort: 3000
 
-# other pods just call:
-#   http://shop
-# full name:
+# Other pods call http://shop
+# Full name:
 #   shop.default.svc.cluster.local</pre></div>
-<div class="only" data-only="3"><div class="ttl">ingress.yaml</div><pre>apiVersion: networking.k8s.io/v1
+<div class="only" data-only="3"><div class="sm dim" style="margin-bottom:4px">ingress.yaml</div><pre class="y" style="font-size:11px;line-height:15px">apiVersion: networking.k8s.io/v1
 kind: Ingress
-metadata: { name: shop }
+metadata:
+  name: shop
 spec:
   rules:
     - host: shop.example.com
@@ -245,361 +216,347 @@ spec:
             backend:
               service:
                 name: shop
-                port: { number: 80 }</pre></div>
-<div class="only" data-only="4"><div class="ttl">secret.yaml</div><pre>apiVersion: v1
+                port:
+                  number: 80</pre>
+<div style="border-top:2px dashed var(--dim);margin:8px 0 6px"></div>
+<div class="sm dim" style="margin-bottom:2px">The ingress controller writes (simplified):</div>
+<pre style="font-size:11px;line-height:15px">server {
+  server_name shop.example.com;
+  location / { proxy_pass http://shop; }
+}</pre></div>
+<div class="only" data-only="4"><div class="sm dim" style="margin-bottom:4px">secret.yaml</div><pre class="y" style="font-size:11px;line-height:15px">apiVersion: v1
 kind: Secret
-metadata: { name: shop-env }
+metadata:
+  name: shop-env
 stringData:
   DATABASE_URL: postgres://…
----
-# in the Deployment's container:
+
+# In the Deployment's container:
 envFrom:
-  - secretRef: { name: shop-env }</pre></div>
-<div class="only" data-only="5"><div class="ttl">pvc.yaml</div><pre>apiVersion: v1
+  - secretRef:
+      name: shop-env</pre></div>
+<div class="only" data-only="5"><div class="sm dim" style="margin-bottom:4px">pvc.yaml</div><pre class="y" style="font-size:11px;line-height:15px">apiVersion: v1
 kind: PersistentVolumeClaim
-metadata: { name: uploads }
+metadata:
+  name: uploads
 spec:
   accessModes: [ReadWriteOnce]
   resources:
-    requests: { storage: 10Gi }
----
-# in the pod spec:
+    requests:
+      storage: 10Gi
+
+# In the pod spec:
 volumes:
   - name: uploads
     persistentVolumeClaim:
       claimName: uploads</pre></div>
-<div class="only" data-only="6"><div class="ttl">restart policy</div><pre>restart: unless-stopped
-
-→ no YAML needed:
-
-  kubelet restarts crashed
-  containers
-
-  ReplicaSet replaces
-  deleted pods
-
-  Scheduler re-places pods
-  from a dead node</pre></div>
-  </div>
-  <div class="dim sm" style="position:absolute;left:48px;top:440px;width:560px">The community ingress-nginx controller was retired in March 2026. The Ingress API remains; Gateway API is the newer path.</div>
-</section>
-
-<!-- 06 NODES -->
-<section class="slide" data-title="Nodes">
-  <div class="k">The other side</div>
-  <h2 class="h" style="font-size:24px;line-height:32px">Great for app developers.<br>Now be the person running the nodes.</h2>
-  <div class="dim sm" style="position:absolute;left:48px;top:138px">A kubeadm cluster on Ubuntu, per node:</div>
-  <div class="box col f" data-s="1" style="left:48px;top:160px;width:272px;height:292px"><h3>Build it</h3><ul>
-    <li>install + harden the OS, SSH keys</li><li>swap off</li><li><code>overlay</code> + <code>br_netfilter</code> + sysctls</li><li>containerd, systemd cgroup driver</li><li>kubelet · kubeadm · kubectl, then <code>apt-mark hold</code></li><li>GPU? driver + DKMS + container toolkit</li></ul></div>
-  <div class="box col f" data-s="2" style="left:344px;top:160px;width:272px;height:292px"><h3>Join it</h3><ul>
-    <li><code>kubeadm init</code> / <code>join</code> + tokens</li><li>install a CNI (Flannel, Cilium…)</li><li>certificates, kubeconfigs</li><li>a systemd unit keeps kubelet up</li><li>ssh in when something's weird</li></ul></div>
-  <div class="box col f" data-s="3" style="left:640px;top:160px;width:272px;height:292px"><h3>Upgrade it</h3><ul>
-    <li><code>apt-mark unhold</code> → kubeadm</li><li><code>kubeadm upgrade plan / apply</code></li><li>drain the node</li><li>kubelet + containerd <span class="acc">in lockstep</span></li><li>new kernel → rebuild the GPU driver</li><li>reboot, uncordon, next node</li></ul></div>
-  <div class="f" data-s="4" style="position:absolute;left:48px;top:468px;width:864px;font-size:18px;line-height:28px;font-weight:600">× every node. Forever. <span class="acc">And each one drifts a little.</span></div>
-</section>
-
-<!-- 07 TALOS -->
-<section class="slide" data-title="Talos Linux">
-  <svg class="fig" id="sc-talos"></svg>
-  <div class="k">Enter Talos</div>
-  <h2 class="h" style="font-size:24px;line-height:32px">Talos Linux: an OS whose only job<br>is running Kubernetes</h2>
-  <div style="position:absolute;left:48px;top:148px;width:420px;font-size:15px;line-height:26px">
-    <span class="x">SSH</span> · <span class="x">shell</span> · <span class="x">package manager</span> · <span class="x">systemd</span><br><span class="x">coreutils</span> · <span class="x">user accounts</span> · <span class="x">cron</span> · <span class="x">sudo</span>
-  </div>
-  <div class="box" style="left:48px;top:224px;width:440px;font-size:12.5px;line-height:19px">
-    <div class="dim sm" style="margin-bottom:4px">WHAT'S LEFT</div>
-    · read-only SquashFS root, fresh every boot<br>
-    · PID 1 is <code>machined</code>, written in Go<br>
-    · a fixed set of services: apid · trustd · containerd · kubelet · etcd <span class="dim">(control plane)</span> · udevd<br>
-    · everything via an <b>mTLS gRPC API</b> on :50000<br>
-    · the machine is one YAML config<br>
-    · open source, MPL-2.0<br>
-    · bare metal · VMs · cloud · Raspberry Pi
-  </div>
-  <div class="sm" style="position:absolute;left:560px;top:452px;width:352px;line-height:20px">
-    <span style="display:inline-block;width:10px;height:10px;background:var(--wt);border:1.5px solid var(--ink);margin-right:6px"></span>your pods<br>
-    <span style="display:inline-block;width:10px;height:10px;background:var(--t);border:1.5px solid var(--ink);margin-right:6px"></span>kubelet · containerd<br>
-    <span style="display:inline-block;width:10px;height:10px;background:var(--acc);border:1.5px solid var(--ink);margin-right:6px"></span><span class="acc">Talos: a thin layer</span> &nbsp;<span style="display:inline-block;width:10px;height:10px;background:var(--r);border:1.5px solid var(--ink);margin:0 6px"></span>hardware
+<div class="only" data-only="6"><div class="sm dim" style="margin-bottom:8px">No YAML. Kubernetes does this already:</div><div style="font-size:12.5px;line-height:20px">The kubelet restarts a container that stops.<br><br>The ReplicaSet controller replaces a deleted pod.<br><br>The scheduler moves pods off a node that fails.</div></div>
   </div>
 </section>
 
-<!-- 08 TALOSCTL -->
-<section class="slide" data-title="talosctl">
-  <div class="k">Day to day</div>
-  <h2 class="h">talosctl replaces SSH</h2>
+<!-- 06 ops side -->
+<section class="slide" data-title="06 ops side" hidden>
+  <h2 class="h">From the ops side</h2>
+  <div class="sm dim" style="position:absolute;left:48px;top:100px">A kubeadm cluster on Ubuntu. For each node:</div>
+  <div class="box col f" data-s="1" style="left:48px;top:128px;width:272px;height:312px"><h3>Build it</h3><ul>
+    <li>install and harden the OS</li><li>add SSH keys</li><li>turn off swap</li><li>install containerd</li><li>install kubelet, kubeadm and kubectl, then <code>apt-mark hold</code></li><li>systemd starts the kubelet</li><li>GPU: NVIDIA driver and NVIDIA Container Toolkit</li></ul></div>
+  <div class="box col f" data-s="2" style="left:344px;top:128px;width:272px;height:312px"><h3>Join it</h3><ul>
+    <li><code>kubeadm init</code> or <code>kubeadm join</code>, with tokens</li><li>install a CNI (Flannel, Cilium)</li><li>manage certificates and kubeconfigs</li><li>SSH in when something breaks</li></ul></div>
+  <div class="box col f" data-s="3" style="left:640px;top:128px;width:272px;height:312px"><h3>Upgrade it</h3><ul>
+    <li><code>apt-mark unhold</code>, upgrade kubeadm</li><li><code>kubeadm upgrade plan</code>, then <code>apply</code></li><li>drain the node</li><li>upgrade kubelet and containerd <span class="acc">at the same time</span></li><li>new kernel: rebuild the GPU driver</li><li>reboot, uncordon, go to the next node</li></ul></div>
+  <div class="f" data-s="4" style="position:absolute;left:48px;top:460px;width:820px;font-size:18px;line-height:28px;font-weight:600">Do this on every node. <span class="acc">Config drifts easily.</span></div>
+</section>
+
+<!-- 07 talos -->
+<section class="slide" data-title="07 talos" hidden>
+  <canvas class="cv" width="960" height="540"></canvas>
+  <h2 class="h s">Talos Linux: an OS whose only job<br>is running Kubernetes</h2>
+  <div style="position:absolute;left:48px;top:140px;width:440px;font-size:15px;line-height:28px">
+    <span class="x">SSH</span> · <span class="x">shell</span> · <span class="x">package manager</span> · <span class="x">systemd</span><br>
+    <span class="x">coreutils</span> · <span class="x">user accounts</span> · <span class="x">cron</span> · <span class="x">sudo</span>
+  </div>
+  <div class="box" style="left:48px;top:220px;width:448px;font-size:12.5px;line-height:20px">
+    <div class="cap" style="margin-bottom:4px">WHAT IS LEFT</div>
+    · The root file system is read-only SquashFS, new at each boot.<br>
+    · PID 1 is <code>machined</code>, written in Go.<br>
+    · It runs a fixed set of services: apid, trustd, containerd, kubelet, and etcd on control plane nodes.<br>
+    · You control it through an <b>mTLS gRPC API</b> on port 50000.<br>
+    · One YAML file configures the machine.<br>
+    · Open source, MPL-2.0.<br>
+    · Runs on bare metal, VMs, cloud and Raspberry Pi.
+  </div>
+</section>
+
+<!-- 08 talosctl -->
+<section class="slide" data-title="08 talosctl" hidden>
+  <h2 class="h">talosctl instead of SSH</h2>
   <table class="tbl">
-    <tr><th>On Ubuntu</th><th>On Talos</th></tr>
-    <tr><td><code>ssh node1</code></td><td><code>talosctl -n NODE_IP …</code></td></tr>
+    <tr><th>ON UBUNTU</th><th>ON TALOS</th></tr>
     <tr><td><code>journalctl -u kubelet</code></td><td><code>talosctl logs kubelet</code></td></tr>
     <tr><td><code>dmesg</code></td><td><code>talosctl dmesg</code></td></tr>
-    <tr><td><code>top</code> / <code>htop</code></td><td><code>talosctl dashboard</code></td></tr>
+    <tr><td><code>top</code>, <code>htop</code></td><td><code>talosctl dashboard</code></td></tr>
     <tr><td><code>ps aux</code></td><td><code>talosctl processes</code></td></tr>
-    <tr><td><code>systemctl status</code></td><td><code>talosctl services</code></td></tr>
+    <tr><td><code>systemctl status</code></td><td><code>talosctl service</code></td></tr>
     <tr><td><code>cat /proc/meminfo</code></td><td><code>talosctl read /proc/meminfo</code></td></tr>
-    <tr><td><code>vim /etc/…</code></td><td>edit YAML → <code>talosctl apply-config</code></td></tr>
-    <tr><td><code>apt install nvidia-driver</code></td><td>Image Factory extension <span class="dim">(two slides on)</span></td></tr>
-    <tr><td>need a real shell?</td><td><code>kubectl debug node/…</code> <span class="dim">(a privileged pod)</span></td></tr>
+    <tr><td><code>vim /etc/…</code></td><td>edit the YAML, then <code>talosctl apply-config</code></td></tr>
+    <tr><td><code>apt install nvidia-driver-580</code></td><td>an Image Factory extension</td></tr>
   </table>
-  <div class="box acc" style="left:48px;top:466px;width:864px;padding:8px 18px"><b>This replaces SSH.</b> Debugging still works; it just goes through the API.</div>
+  <div class="box a" style="left:48px;top:440px;width:864px;padding:10px 18px">You can still debug. You do it through the API.</div>
 </section>
 
-<!-- 09 YAML -->
-<section class="slide" data-title="Machine YAML">
-  <div class="k">Configuration</div>
+<!-- 09 machine yaml -->
+<section class="slide" data-title="09 machine yaml" hidden>
   <h2 class="h">Each machine is a YAML file</h2>
-  <div class="box" style="left:48px;top:128px;width:452px;padding:12px 16px">
-    <div class="dim sm" style="margin-bottom:6px">worker.yaml (excerpt; the real file also holds certs + tokens)</div>
-<pre style="font-size:12.5px;line-height:19px">version: v1alpha1
+  <div class="box" style="left:48px;top:128px;width:560px;padding:12px 16px">
+    <div class="sm dim" style="margin-bottom:6px">worker.yaml (part of it)</div>
+<pre class="y" style="font-size:12px;line-height:19px">version: v1alpha1
 machine:
   type: worker
   install:
     disk: /dev/nvme0n1
-    <span class="acc">image: factory.talos.dev/metal-installer/
-           &lt;schematic-id&gt;:v1.14.7</span>
+    image: factory.talos.dev/metal-installer/&lt;schematic-id&gt;:v1.14.7
 cluster:
   controlPlane:
     endpoint: https://CP_IP:6443</pre>
   </div>
-  <div class="box" style="left:524px;top:128px;width:388px;padding:12px 16px">
-<pre style="font-size:11.5px;line-height:18px"><span class="dim"># once per cluster</span>
-talosctl gen config homelab https://CP_IP:6443
-<span class="dim">  → controlplane.yaml · worker.yaml
-  → talosconfig (your client certs)</span>
+  <div class="box" style="left:624px;top:128px;width:288px;padding:12px 14px">
+<pre style="font-size:10.5px;line-height:16px"><span class="yc"># once for each cluster</span>
+talosctl gen config homelab \
+  https://CP_IP:6443
+<span class="yc"># writes controlplane.yaml,
+# worker.yaml and talosconfig</span>
 
-<span class="dim"># per machine</span>
-talosctl apply-config -n NODE_IP -f worker.yaml
+<span class="yc"># once for each machine</span>
+talosctl apply-config \
+  -n NODE_IP -f worker.yaml
 
-<span class="dim"># once, first control-plane node</span>
+<span class="yc"># once, first control plane node</span>
 talosctl bootstrap -n CP_IP
 talosctl kubeconfig -n CP_IP</pre>
   </div>
-  <div class="dim sm" style="position:absolute;left:48px;top:372px;width:452px">Since 1.14, most changes apply live, without a reboot. Add patches with <code>--config-patch @gpu.yaml</code>.</div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:424px;width:864px;font-size:20px;line-height:28px;font-weight:600">↑ that <span class="acc">image:</span> line. Where does it come from? →</div>
+  <div class="sm dim" style="position:absolute;left:48px;top:372px;width:560px;line-height:18px">The full file also has certificates and tokens.<br>From Talos 1.14, most changes apply with no reboot. You can add patches with <code style="white-space:nowrap">--config-patch @gpu.yaml</code>.</div>
 </section>
 
-<!-- 10 IMAGE FACTORY -->
-<section class="slide" data-title="Image Factory">
-  <div class="k">Image Factory</div>
-  <h2 class="h">An installer, built on the fly</h2>
-  <div class="box" style="left:48px;top:124px;width:248px;padding:10px 14px;font-size:12.5px;line-height:19px"><b>you pick</b><br>Talos version<br>architecture · platform<br>system extensions</div>
-  <div class="lbl" style="left:304px;top:156px;font-size:18px">→</div>
-  <div class="box" style="left:328px;top:124px;width:248px;padding:10px 14px;font-size:12.5px;line-height:19px"><b>schematic ID</b><br><code style="font-size:10.5px">376567988ad370138ad8b26982…</code><br><span class="dim sm">a hash of your choices: same picks, same ID</span></div>
-  <div class="lbl" style="left:584px;top:156px;font-size:18px">→</div>
-  <div class="box" style="left:608px;top:124px;width:304px;padding:10px 14px;font-size:12.5px;line-height:19px"><b>you get</b><br>· ISO for a USB stick<br>· installer image (install + upgrade)<br>· PXE · cloud · VM disk images</div>
-  <div style="position:absolute;left:48px;top:252px;width:540px">
-    <div class="dim sm" style="margin-bottom:8px">SOME EXTENSIONS</div>
-    <span class="chip a">nvidia-open-gpu-kernel-modules</span><span class="chip">nonfree-kmod-nvidia</span><span class="chip a">nvidia-container-toolkit</span><span class="chip">amdgpu</span><span class="chip">tailscale</span><span class="chip">zfs</span><span class="chip">btrfs</span><span class="chip">iscsi-tools</span><span class="chip">drbd</span><span class="chip">gvisor</span><span class="chip">kata-containers</span><span class="chip">qemu-guest-agent</span>
-    <div class="sm dim" style="margin-top:6px">GPU: <span style="color:var(--tx)">open modules</span> for Turing+ (required on Blackwell) · non-free for older cards · LTS or production branch</div>
+<!-- 10 image factory -->
+<section class="slide" data-title="10 image factory" hidden>
+  <h2 class="h">An installation image, built on the fly</h2>
+  <div style="position:absolute;left:48px;top:120px;width:864px;display:flex;align-items:center;gap:10px">
+    <div class="box" style="position:static;flex:1;height:124px;padding:10px 14px;font-size:12.5px;line-height:19px"><b>You select</b><br>a Talos version<br>architecture and platform<br>system extensions</div>
+    <i data-ic="right"></i>
+    <div class="box" style="position:static;flex:1;height:124px;padding:10px 14px;font-size:12.5px;line-height:19px"><b>Schematic ID</b><br><code style="font-size:10.5px">376567988ad370138ad8b26982…</code><br><span class="sm dim">A hash of your selections. The same selections give the same ID.</span></div>
+    <i data-ic="right"></i>
+    <div class="box" style="position:static;flex:1.15;height:124px;padding:10px 14px;font-size:12.5px;line-height:19px"><b>You get</b><br>an ISO for a USB drive<br>an installer image for install and upgrade<br>PXE, cloud and VM disk images</div>
   </div>
-  <div class="box" style="left:612px;top:268px;width:300px;font-size:12.5px;line-height:19px">Host-level things (drivers, filesystems, agents) go in the image. Everything else, <b>including Cilium</b>, runs as pods.</div>
-  <div style="position:absolute;left:48px;top:420px;font-size:40px;line-height:48px;font-weight:600">factory.talos.dev <span class="acc" style="font-size:16px;vertical-align:middle;border:2px solid var(--acc);padding:2px 8px">LIVE</span></div>
+  <div style="position:absolute;left:48px;top:272px;width:520px">
+    <div class="cap" style="margin-bottom:8px">SOME EXTENSIONS</div>
+    <span class="chip g">nvidia-open-gpu-kernel-modules</span><span class="chip">nonfree-kmod-nvidia</span><span class="chip g">nvidia-container-toolkit</span><span class="chip">amdgpu</span><span class="chip">tailscale</span><span class="chip">zfs</span><span class="chip">btrfs</span><span class="chip">gvisor</span>
+  </div>
+  <div class="box" style="left:600px;top:272px;width:312px;font-size:12.5px;line-height:19px">Host-level parts (drivers, file systems, agents) go in the image. Everything else, <b>including Cilium</b>, runs as pods.</div>
+  <div style="position:absolute;left:48px;top:428px;font-size:40px;line-height:48px;font-weight:600">factory.talos.dev</div>
 </section>
 
-<!-- 11 UPGRADES -->
-<section class="slide" data-title="Upgrades">
-  <svg class="fig" id="sc-ab"></svg>
-  <div class="k">Day two</div>
-  <h2 class="h">Upgrades: point at a new image</h2>
-  <div class="box" style="left:48px;top:120px;width:864px;padding:10px 16px"><pre style="font-size:13px;line-height:20px">talosctl upgrade -n NODE_IP --image factory.talos.dev/metal-installer/&lt;schematic-id&gt;:<span class="acc">v1.14.7</span></pre></div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:196px;width:470px;font-size:13px;line-height:22px">
-    cordon + drain → write image <b>B</b> next to <b>A</b> → reboot<br>→ healthy? <span class="acc">uncordon</span> · broken? <b>boots back into A</b>
-    <div class="dim sm" style="margin-top:6px">Same schematic ID, new version → the matching NVIDIA driver comes along.<br>Same version, new schematic ID → add or remove extensions.</div>
+<!-- 11 upgrades -->
+<section class="slide" data-title="11 upgrades" hidden>
+  <h2 class="h">Upgrades: point to a new image</h2>
+  <div class="box" style="left:48px;top:112px;width:864px;padding:10px 16px"><pre style="font-size:13px;line-height:20px">talosctl upgrade -n NODE_IP --image factory.talos.dev/metal-installer/&lt;schematic-id&gt;:<span class="acc">v1.14.7</span></pre></div>
+  <div class="f" data-s="1" style="position:absolute;left:48px;top:184px;width:864px">
+    <div class="strip"><span class="st">cordon</span><i data-ic="right" class="sm"></i><span class="st">drain</span><i data-ic="right" class="sm"></i><span class="st">write the new image</span><i data-ic="right" class="sm"></i><span class="st">reboot</span><i data-ic="right" class="sm"></i><span class="st">health check</span><i data-ic="right" class="sm"></i><span class="st">uncordon</span></div>
+    <div style="margin-top:10px;font-size:13px;line-height:21px"><code>talosctl upgrade</code> does all of these steps. If the new image does not boot, the node boots the old image again.</div>
+    <div class="sm dim" style="margin-top:6px;line-height:18px">Same schematic ID, new version: you get the matching NVIDIA driver.<br>Same version, new schematic ID: you add or remove extensions.</div>
   </div>
-  <div class="box f" data-s="2" style="left:48px;top:328px;width:470px;padding:10px 16px">
-    <div class="dim sm" style="margin-bottom:4px">KUBERNETES IS A SEPARATE STEP</div>
+  <div class="box f" data-s="2" style="left:48px;top:332px;width:520px;padding:10px 16px">
+    <div class="cap" style="margin-bottom:4px">KUBERNETES UPGRADES ARE A SEPARATE STEP</div>
 <pre style="font-size:12px;line-height:18px">talosctl -n CP_IP upgrade-k8s --to 1.37.1 --dry-run
 talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
-    <div class="dim sm" style="margin-top:4px">Talos 1.14 supports Kubernetes 1.33–1.37. Check yours: <code>kubectl get nodes</code></div>
   </div>
-  <div class="box acc f" data-s="3" style="left:48px;top:458px;width:864px;padding:8px 18px"><b>No lockstep dance.</b> Kernel, containerd, kubelet and GPU driver ship together as one tested image.</div>
-  <div class="lbl" style="left:620px;top:392px">A · current</div>
-  <div class="lbl f acc" data-s="1" style="left:800px;top:412px">B · new</div>
+  <div class="box a f" data-s="3" style="left:48px;top:440px;width:864px;padding:10px 18px"><b>No lockstep dance.</b> The kernel, containerd, kubelet and GPU driver ship together as one tested image.</div>
 </section>
 
-<!-- 12 FIT -->
-<section class="slide" data-title="Who it's for">
-  <div class="k">Should you?</div>
+<!-- 12 who it's for -->
+<section class="slide" data-title="12 who it's for" hidden>
   <h2 class="h">Who it's for</h2>
   <div class="box" style="left:48px;top:120px;width:500px;font-size:13px;line-height:22px">
-    <div class="acc sm" style="margin-bottom:4px">GREAT FIT</div>
-    · homelab<br>· that rack of old hardware at work → a real cluster<br>· GPU boxes: the driver story alone is worth it<br>· mixed fleets: mini PC + GPU tower + VM + Pi, one OS<br>· edge sites: nobody's there to SSH in anyway<br>· skipping the managed control-plane fee<br>&nbsp;&nbsp;<span class="dim">EKS: $0.10/hr ≈ $73/mo per cluster · $0.60/hr ≈ $438 on extended support</span>
+    <div class="cap acc" style="margin-bottom:4px">GOOD FIT</div>
+    · home labs<br>· old hardware at work that can become a cluster<br>· GPU machines: the driver setup alone is worth it<br>· mixed fleets: mini PC, GPU tower, VM and Raspberry Pi, one OS<br>· edge sites with no one on site<br>· no managed control plane fee<br>&nbsp;&nbsp;<span class="sm dim">EKS: $0.10/hr ≈ $73 a month per cluster. $0.60/hr ≈ $438 on extended support.</span>
   </div>
   <div class="box" style="left:572px;top:120px;width:340px;font-size:13px;line-height:22px">
-    <div class="dim sm" style="margin-bottom:4px">MAYBE NOT</div>
-    · you're happy on managed Kubernetes and never touch a node<br>· host software that's neither an extension nor a pod
+    <div class="cap" style="margin-bottom:4px">MAYBE NOT</div>
+    · You use managed Kubernetes and never touch a node.<br>· You need host software that is not an extension and cannot run as a pod.
   </div>
-  <div style="position:absolute;left:572px;top:280px;width:340px">
-    <div class="dim sm" style="margin-bottom:8px">HOW MUCH THE CLOUD DOES FOR YOU</div>
+  <div style="position:absolute;left:572px;top:312px;width:340px">
+    <div class="cap" style="margin-bottom:8px">HOW MUCH THE CLOUD DOES FOR YOU</div>
     <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>GKE</span><span>AKS</span><span>EKS</span></div>
-    <div style="height:6px;margin:6px 0;background:linear-gradient(90deg,var(--t),var(--r));border:1.5px solid var(--ink)"></div>
-    <div style="display:flex;justify-content:space-between" class="dim sm"><span>most</span><span>least, catching up</span></div>
+    <div style="height:8px;margin:6px 0;background:linear-gradient(90deg,var(--t),var(--r));border:1.5px solid var(--ink)"></div>
+    <div class="sm dim" style="display:flex;justify-content:space-between"><span>most</span><span>least, but more each year</span></div>
   </div>
-  <div class="box" style="left:48px;top:394px;width:864px;padding:10px 18px;font-size:12.5px;line-height:19px"><b>On AWS?</b> Talos on EC2 works with the VPC CNI: set CNI to <code>none</code>, then <code>helm install aws-vpc-cni</code>. <span class="dim">AWS's own take on the same idea: Bottlerocket. Also see Flatcar.</span></div>
 </section>
 
-<!-- 13 VERDICT -->
-<section class="slide" data-title="Verdict">
-  <svg class="fig" id="sc-end"></svg>
-  <div class="k">Verdict</div>
-  <div style="position:absolute;left:48px;top:150px">
-    <div class="dim sm">THOUGHTWORKS RADAR · NOV 2026</div>
-    <div class="big">TRIAL</div>
-  </div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:270px">
-    <div class="dim sm">ME</div>
-    <div class="big acc">ADOPT</div>
-  </div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:400px;width:560px;font-size:15px;line-height:24px">Kubernetes lets you describe your apps.<br>Talos lets you describe the machines.</div>
-  <div style="position:absolute;left:48px;top:476px;font-size:12px" class="dim">dbirks.github.io/techradar · factory.talos.dev · docs.siderolabs.com/talos</div>
+<!-- 13 verdict -->
+<section class="slide" data-title="13 verdict" hidden>
+  <h2 class="h">Verdict</h2>
+  <div class="ring" style="left:48px">HOLD</div><div class="ring" style="left:264px">ASSESS</div><div class="ring" style="left:480px">TRIAL</div><div class="ring" id="ringAdopt" style="left:696px">ADOPT</div>
+  <div class="mk" style="left:577px;top:183px;background:var(--dim)"></div>
+  <div style="position:absolute;left:484px;top:204px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--dim)">Thoughtworks: Trial</div>
+  <div class="mk f" data-s="1" style="left:793px;top:183px;background:var(--acc)"></div>
+  <div class="f" data-s="1" style="position:absolute;left:700px;top:204px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--acc)">Me: Adopt</div>
+  <div class="box f" data-s="1" style="left:48px;top:272px;width:560px;font-size:15px;line-height:24px">Kubernetes lets you describe your apps.<br>Talos lets you describe the machines.</div>
+  <div style="position:absolute;left:48px;top:456px;font-size:14px;line-height:20px">dbirks.github.io/techradar/2026/talos/</div>
 </section>
 
 </div>
-<div class="hud" id="pal" title="P: next palette">palette</div>
-<div class="hud" id="num"></div>
 <script>
-(function () {
-  var PALS = [
-    { n: 'Clay & ink', v: { bg: '#14100D', t: '#E7B79F', l: '#C9805F', r: '#9A5940', ink: '#050302', acc: '#A9C7A0', at: '#C4DDBC', al: '#A9C7A0', ar: '#7E9C76', tx: '#F3ECE6', dim: '#A8988C', box: '#E7B79F', dot: '#C9805F', code: '#E9D5C8' } },
-    { n: 'Clay & sage', v: { bg: '#0F1310', t: '#CFDCC8', l: '#9FB596', r: '#728A6A', ink: '#040504', acc: '#E08A62', at: '#F0A882', al: '#E08A62', ar: '#B0603F', tx: '#EEF2EA', dim: '#93A08E', box: '#CFDCC8', dot: '#9FB596', code: '#DCE6D6' } },
-    { n: 'Ink & red', v: { bg: '#0C0A0A', t: '#ECE4DA', l: '#C7BDB0', r: '#958B80', ink: '#000000', acc: '#F0473A', at: '#FF7A6E', al: '#F0473A', ar: '#B32A20', tx: '#F4F0EC', dim: '#9A918A', box: '#ECE4DA', dot: '#8A817A', code: '#E9E1D8' } },
-    { n: 'Bone & ember', v: { bg: '#161412', t: '#E9DCC8', l: '#C9B79C', r: '#9C8A71', ink: '#050404', acc: '#F08A3C', at: '#FFB074', al: '#F08A3C', ar: '#B85F1E', tx: '#F3EEE6', dim: '#A39886', box: '#E9DCC8', dot: '#9C8A71', code: '#EDE3D4' } }
+{
+  // Arrow keys, Space, PageUp/PageDown (clickers), Home/End. Click advances. F: full screen. P: next palette.
+  // Drag a 3D scene to rotate it. The URL hash keeps the slide number (#3).
+  const PALS = [
+    { css: { bg: '#14100D', t: '#E7B79F', l: '#C9805F', r: '#9A5940', ink: '#050302', acc: '#A9C7A0', tx: '#F3ECE6', dim: '#A8988C', line: '#3A2E27', code: '#E9D5C8' } },
+    { css: { bg: '#0F1310', t: '#CFDCC8', l: '#9FB596', r: '#728A6A', ink: '#040504', acc: '#E08A62', tx: '#EEF2EA', dim: '#93A08E', line: '#26302A', code: '#DCE6D6' } },
+    { css: { bg: '#0C0A0A', t: '#ECE4DA', l: '#C7BDB0', r: '#958B80', ink: '#000000', acc: '#F0473A', tx: '#F4F0EC', dim: '#9A918A', line: '#2E2926', code: '#E9E1D8' } },
+    { css: { bg: '#161412', t: '#E9DCC8', l: '#C9B79C', r: '#9C8A71', ink: '#050404', acc: '#F08A3C', tx: '#F3EEE6', dim: '#A39886', line: '#332D27', code: '#EDE3D4' } }
   ];
-  var SUBS = ['Kubernetes as an appliance', 'The OS that only runs Kubernetes', 'Your nodes, as YAML', 'Delete SSH', 'Kubernetes all the way down'];
-  var pi = 0, si = 0;
+  let pi = 0;
   try { pi = +(localStorage.getItem('talos:pal') || 0) % PALS.length; } catch (e) {}
-  function setPal(i) {
-    pi = i; var v = PALS[i].v, s = document.documentElement.style;
-    for (var k in v) s.setProperty('--' + k, v[k]);
-    document.getElementById('pal').textContent = 'P · ' + PALS[i].n;
-    try { localStorage.setItem('talos:pal', i); } catch (e) {}
-  }
+  const pal3d = () => { const c = PALS[pi].css; return { bg: c.bg, ink: c.ink, body: c.t, deep: c.l, blue: c.r, accent: c.acc, dot: c.l, text: c.tx }; };
 
-  /* ---- isometric lattice helpers (U = 16 px, same rule as the VictoriaMetrics deck) ---- */
-  var U = 16;
-  function P(x, y, z) { return [(x - y) * U, (x + y) * U / 2 - z * U]; }
-  function pts(a) { return a.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
-  function box(x, y, z, w, d, h, cls, extra) {
-    var a = P(x, y, z + h), b = P(x + w, y, z + h), c = P(x + w, y + d, z + h), dd = P(x, y + d, z + h);
-    var e = P(x + w, y + d, z), f = P(x, y + d, z), g = P(x + w, y, z);
-    return '<g class="bx ' + (cls || '') + '"' + (extra || '') + '><polygon class="ft" points="' + pts([a, b, c, dd]) + '"/><polygon class="fl" points="' + pts([dd, c, e, f]) + '"/><polygon class="fr" points="' + pts([b, c, e, g]) + '"/></g>';
-  }
-  var fid = 0;
-  function floor(ox, oy, cx, cy, rx, ry) {
-    fid++;
-    return '<defs><pattern id="fp' + fid + '" patternUnits="userSpaceOnUse" width="32" height="16" x="' + ox + '" y="' + oy + '">' +
-      '<circle cx="0" cy="0" r="1.5" class="dt"/><circle cx="32" cy="0" r="1.5" class="dt"/><circle cx="0" cy="16" r="1.5" class="dt"/><circle cx="32" cy="16" r="1.5" class="dt"/><circle cx="16" cy="8" r="1.5" class="dt"/></pattern>' +
-      '<radialGradient id="fg' + fid + '"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
-      '<mask id="fm' + fid + '"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#fg' + fid + ')"/></mask></defs>' +
-      '<rect width="960" height="540" fill="url(#fp' + fid + ')" mask="url(#fm' + fid + ')"/>';
-  }
-  function scene(id, ox, oy, fl, body) {
-    var el = document.getElementById(id); if (!el) return;
-    el.setAttribute('viewBox', '0 0 960 540');
-    el.innerHTML = (fl ? floor(ox, oy, fl[0], fl[1], fl[2], fl[3]) : '') + '<g transform="translate(' + ox + ',' + oy + ')">' + body + '</g>';
-  }
-  function step(n, inner, cls) { return '<g class="f ' + (cls || '') + '" data-s="' + n + '">' + inner + '</g>'; }
-  function line(a, b, cls) { return '<path class="wire ' + (cls || '') + '" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>'; }
-
-  /* title: a three-slab rack; containers keep landing on top */
-  (function () {
-    var s = box(0, 0, 0, 5, 4, 1) + box(0, 0, 1, 5, 4, 1) + box(0, 0, 2, 5, 4, 1);
-    var cubes = [[0.5, 0.5, 'w', 0], [2, 0.5, 'a', .6], [3.5, 0.5, 'w', 1.2], [0.5, 2, 'w', 1.8], [2, 2, 'w', 2.4]];
-    cubes.forEach(function (c) { s += '<g class="loopdrop" style="animation-delay:' + c[3] + 's">' + box(c[0], c[1], 3, 1, 1, 1, c[2]) + '</g>'; });
-    scene('sc-title', 704, 250, [704, 330, 260, 130], s);
-  })();
-
-  /* one API, many machines */
-  (function () {
-    var nodes = [[-8, 8], [-4, 4], [0, 0], [4, -4], [8, -8]], s = '';
-    var apiTop = P(-4.5, -4.5, 4), lap = P(-9, 13.1, 1.4);
-    s += box(-6, -6, 4, 3, 3, 2, 'a');
-    s += step(1, line(lap, [apiTop[0], apiTop[1] + 72]));
-    nodes.forEach(function (n, i) {
-      var c = P(n[0] + 1.5, n[1] + 1.5, 1);
-      s += step(2, line([apiTop[0], apiTop[1] + 72], c));
+  // P(t, s): t runs left to right on screen, s runs toward the viewer
+  const P = (t, s) => [t + s, s - t];
+  function node(t, s, w, d, h, m, extra) { const c = P(t, s); return Object.assign({ x: c[0] - w / 2, z: c[1] - d / 2, w, d, h, m }, extra || {}); }
+  const cluster = (() => {
+    const n = {}, flows = [];
+    n.lap = node(-7.2, 0, 1.6, 1.2, 0.15, 'deep', { label: 'your laptop', ly: 1.4 });
+    n.scr = node(-7.2, -0.55, 1.6, 0.12, 1.0, 'blue', { y: 0.15 });
+    n.api = node(-2, 0, 2, 2, 1.6, 'blue', { label: 'Kubernetes API' });
+    flows.push({ a: 'lap', b: 'api', every: 0.45, y: 0.5, rail: true, m: 'accent', size: 0.3 });
+    const mix = [[0.5, 0], [0.5, 0.5, -0.5], [-0.5], [0, 0.6]];
+    [-4.5, -1.5, 1.5, 4.5].forEach((s, i) => {
+      const id = 'n' + i; n[id] = node(4.2, s, 2.2, 2.2, 0.6, 'body');
+      mix[i].forEach((o, j) => { n[id + 'c' + j] = node(4.2 + o * 0.9, s + (j % 2 ? 0.45 : -0.45), 0.6, 0.6, 0.6, j === 1 ? 'accent' : 'white', { y: 0.6 }); });
+      flows.push({ a: 'api', b: id, every: 0.7, y: 0.5, rail: true });
     });
-    nodes.forEach(function (n) { s += box(n[0], n[1], 0, 3, 3, 1); });
-    var mix = [[1, 1], [2, 0], [1, 2], [3, 0], [0, 2]];
-    nodes.forEach(function (n, i) {
-      var k = 0, cs = '';
-      for (var j = 0; j < mix[i][0]; j++) cs += box(n[0] + 0.4 + (k++) * 1.1, n[1] + 0.4, 1, 0.8, 0.8, 0.8, 'w');
-      for (j = 0; j < mix[i][1]; j++) cs += box(n[0] + 0.4 + (k++ % 2) * 1.1, n[1] + 1.6, 1, 0.8, 0.8, 0.8, 'a');
-      s += step(3, cs, 'drop');
-    });
-    s += step(1, box(-10, 13, 0, 2, 1.4, 0.2) + box(-10, 13, 0.2, 2, 0.15, 1.3));
-    scene('sc-api', 480, 360, [480, 400, 420, 150], s);
+    const lb = P(7.4, 0); return { nodes: n, flows, labels: [{ text: 'nodes', x: lb[0], z: lb[1], y: 0.3 }] };
   })();
+  const OPTS = [
+    { key: 'talos-01', scene: 'rack', style: 'clean', thick: 1.5, zoom: 6.2, center: [0.74, 0.5], target: [0, 1.4, 0], floor: 7 },
+    { key: 'talos-02', scene: 'graph', style: 'clean', thick: 1.5, zoom: 8.6, center: [0.52, 0.56], target: [-1.2, 0.4, 1.2], graph: cluster, floor: 11 },
+    null, null, null, null,
+    { key: 'talos-07', scene: 'talosnode', style: 'clean', thick: 1.5, zoom: 7.5, center: [0.66, 0.6], target: [0, 1.6, 0], floor: 6 },
+    null, null, null, null, null, null
+  ];
 
-  /* Talos node: hardware, a thin Talos layer, kubelet/containerd, pods */
-  (function () {
-    var s = box(0, 0, 0, 5, 5, 1.5) + box(0, 0, 1.5, 5, 5, 0.4, 'a') + box(0.5, 0.5, 1.9, 4, 4, 1);
-    [[0.8, 0.8], [2.2, 0.8], [0.8, 2.2], [2.2, 2.2], [3.5, 0.8]].forEach(function (c) { s += box(c[0], c[1], 2.9, 1, 1, 1, 'w'); });
-    scene('sc-talos', 720, 280, [720, 360, 230, 110], s);
-  })();
+  const ICONS = { right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>' };
+  document.querySelectorAll('i[data-ic]').forEach((el) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic ' + (el.className || '')); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = ICONS[el.dataset.ic]; el.replaceWith(s);
+  });
 
-  /* upgrade A/B */
-  (function () {
-    var s = box(0, 0, 0, 4, 3, 1) + step(1, box(6, -2, 0, 4, 3, 1, 'a'), 'drop') + box(0, 0, 1, 4, 3, 0.3) + step(1, box(6, -2, 1, 4, 3, 0.3, 'a'), 'drop');
-    scene('sc-ab', 660, 320, [720, 360, 220, 90], s);
-  })();
+  // minimal YAML highlighting
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function hlLine(line) {
+    const ci = line.search(/(^|\s)#/);
+    let body = ci >= 0 ? line.slice(0, ci) : line, com = ci >= 0 ? line.slice(ci) : '';
+    let out = '';
+    const m = body.match(/^(\s*)(- )?([A-Za-z0-9_.\-\/"]+)(:)(\s.*|$)/);
+    if (m) {
+      out = esc(m[1]) + (m[2] ? '<span class="yp">- </span>' : '') + '<span class="yk">' + esc(m[3]) + '</span><span class="yp">:</span>' + val(m[5]);
+    } else {
+      const d = body.match(/^(\s*)(- )(.*)$/);
+      out = d ? esc(d[1]) + '<span class="yp">- </span>' + val(d[3]) : esc(body);
+    }
+    return out + (com ? '<span class="yc">' + esc(com) + '</span>' : '');
+  }
+  function val(v) {
+    if (!v) return '';
+    const t = v.trim();
+    if (/^-?\d+(\.\d+)?$/.test(t) || /^(true|false)$/.test(t)) return esc(v.replace(t, '')) + '<span class="yn">' + esc(t) + '</span>';
+    return '<span class="ys">' + esc(v) + '</span>';
+  }
+  document.querySelectorAll('pre.y').forEach((p) => { p.innerHTML = p.textContent.split('\n').map(hlLine).join('\n'); });
 
-  /* verdict: the rack again, small, now fully stacked */
-  (function () {
-    var s = box(0, 0, 0, 4, 3, 1) + box(0, 0, 1, 4, 3, 1) + box(0, 0, 2, 4, 3, 1) + step(1, box(1, 1, 3, 1, 1, 1, 'a'), 'drop');
-    scene('sc-end', 760, 300, [760, 360, 200, 100], s);
-  })();
+  // Compose file: each line lists the steps (slide 5) that use it
+  const COMPOSE = [
+    ['services:', ''], ['  shop:', '2'], ['    image: ghcr.io/acme/shop:3f9c2e1', '1'], ['    deploy:', '1'], ['      replicas: 3', '1'],
+    ['    environment:', '3 4'], ['      VIRTUAL_HOST: shop.example.com', '3'], ['      DATABASE_URL: ${DATABASE_URL}', '4'],
+    ['    volumes:', '5'], ['      - uploads:/app/uploads', '5'], ['    restart: unless-stopped', '6'],
+    ['  nginx-proxy:', '3'], ['    image: nginxproxy/nginx-proxy', '3'], ['    ports: ["80:80", "443:443"]', '3'],
+    ['    volumes:', '3'], ['      - /var/run/docker.sock:/tmp/docker.sock', '3'],
+    ['volumes:', '5'], ['  uploads:', '5']
+  ];
+  document.getElementById('composePre').innerHTML = COMPOSE.map(([l, k]) => '<span class="ln" data-k="' + k + '">' + hlLine(l) + '</span>').join('\n');
 
-  /* pipeline arrows (slide 4): nothing extra needed beyond boxes */
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  let cur = -1, st = 0, handle = null, scale = 1;
+  const maxStep = (sl) => { let m = 0; sl.querySelectorAll('[data-s],[data-act],[data-hot],[data-only]').forEach((e) => { for (const k of ['s', 'act', 'hot', 'only']) if (e.dataset[k] != null) m = Math.max(m, +e.dataset[k]); }); return m; };
+  slides.forEach((sl) => { const n = maxStep(sl); if (!n) return; const d = document.createElement('div'); d.className = 'dots'; d.innerHTML = '<span></span>'.repeat(n + 1); sl.appendChild(d); });
 
-  /* ---- deck navigation ---- */
-  var slides = [].slice.call(document.querySelectorAll('.slide')), cur = 0, st = 0;
-  function maxStep(sl) {
-    var m = 0;
-    sl.querySelectorAll('[data-s],[data-act],[data-hot],[data-only]').forEach(function (e) {
-      ['s', 'act', 'hot', 'only'].forEach(function (k) { if (e.dataset[k] != null) m = Math.max(m, +e.dataset[k]); });
-    });
-    return m;
+  function fit() {
+    scale = Math.min(innerWidth / 960, innerHeight / 540);
+    stage.style.transform = `scale(${scale}) translate(-50%, -50%)`;
+    if (handle) handle.set({ renderScale: scale });
+  }
+  function mount() {
+    if (handle) { handle.dispose(); handle = null; }
+    const s = slides[cur], o = OPTS[cur], cv = s.querySelector('canvas.cv');
+    if (o && cv && window.VMRender) {
+      const fresh = cv.cloneNode(false); cv.replaceWith(fresh);
+      handle = window.VMRender.mount(fresh, Object.assign({}, o, { renderScale: scale, pal: pal3d() }));
+    }
   }
   function apply() {
-    slides.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
-    var sl = slides[cur];
-    sl.querySelectorAll('[data-s]').forEach(function (e) { e.classList.toggle('in', st >= +e.dataset.s); });
-    sl.querySelectorAll('[data-act]').forEach(function (e) { e.classList.toggle('act', st === +e.dataset.act); });
-    sl.querySelectorAll('[data-hot]').forEach(function (e) { e.classList.toggle('hot', st === +e.dataset.hot); });
-    sl.querySelectorAll('[data-only]').forEach(function (e) { e.classList.toggle('in', st === +e.dataset.only || (+e.dataset.only === 0 && st === 0)); });
-    sl.querySelectorAll('[data-run]').forEach(function (e) { e.classList.toggle('run', st >= +e.dataset.run); });
-    sl.querySelectorAll('[data-x]').forEach(function (e) { e.style.textDecoration = st >= +e.dataset.x ? 'line-through' : ''; e.style.opacity = st >= +e.dataset.x ? .45 : ''; });
-    sl.querySelectorAll('[data-node]').forEach(function (e) { e.textContent = st >= 4 ? e.dataset.node : '—'; });
-    var env = sl.querySelector('#env');
-    if (env) { env.classList.remove('go'); if (st === 1) { void env.offsetWidth; env.classList.add('go'); } }
-    document.getElementById('num').textContent = (cur + 1) + ' / ' + slides.length + (maxStep(sl) ? '  ·  step ' + st + '/' + maxStep(sl) : '');
-    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+    const sl = slides[cur];
+    sl.querySelectorAll('[data-s]').forEach((e) => e.classList.toggle('in', st >= +e.dataset.s));
+    sl.querySelectorAll('[data-act]').forEach((e) => e.classList.toggle('act', st === +e.dataset.act));
+    sl.querySelectorAll('[data-hot]').forEach((e) => e.classList.toggle('hot', st === +e.dataset.hot));
+    sl.querySelectorAll('[data-only]').forEach((e) => e.classList.toggle('in', st === +e.dataset.only));
+    sl.querySelectorAll('[data-run]').forEach((e) => e.classList.toggle('run', st >= +e.dataset.run));
+    sl.querySelectorAll('[data-gone]').forEach((e) => e.classList.toggle('gone', st >= +e.dataset.gone));
+    sl.querySelectorAll('[data-node]').forEach((e) => { e.textContent = st >= 4 ? e.dataset.node : '–'; });
+    const cp = sl.querySelector('#compose');
+    if (cp) { cp.classList.toggle('dimmed', st > 0); cp.querySelectorAll('.ln').forEach((e) => e.classList.toggle('hl', st > 0 && e.dataset.k.split(' ').includes(String(st)))); }
+    const env = sl.querySelector('#env');
+    if (env) { env.classList.remove('go'); if (st === 1) { void env.getBoundingClientRect(); env.classList.add('go'); } }
+    const ra = sl.querySelector('#ringAdopt'); if (ra) ra.style.borderColor = st >= 1 ? 'var(--acc)' : '';
+    sl.querySelectorAll('.dots span').forEach((d, i) => d.classList.toggle('on', i <= st));
   }
-  function next() { if (st < maxStep(slides[cur])) st++; else if (cur < slides.length - 1) { cur++; st = 0; } apply(); }
-  function prev() { if (st > 0) st--; else if (cur > 0) { cur--; st = maxStep(slides[cur]); } apply(); }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); next(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); prev(); }
-    else if (e.key === 'Home') { cur = 0; st = 0; apply(); }
-    else if (e.key === 'End') { cur = slides.length - 1; st = 0; apply(); }
+  function show(i, step) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i !== cur) {
+      if (cur >= 0) slides[cur].hidden = true;
+      cur = i; slides[i].hidden = false; mount();
+      history.replaceState(null, '', '#' + (i + 1));
+    }
+    st = step === 'end' ? maxStep(slides[cur]) : (step || 0);
+    apply();
+  }
+  const next = () => { if (st < maxStep(slides[cur])) { st++; apply(); } else show(cur + 1); };
+  const prev = () => { if (st > 0) { st--; apply(); } else if (cur > 0) show(cur - 1, 'end'); };
+  function setPal(i) {
+    pi = i; const c = PALS[i].css;
+    for (const k in c) document.documentElement.style.setProperty('--' + k, c[k]);
+    try { localStorage.setItem('talos:pal', i); } catch (e) {}
+    if (cur >= 0) mount();
+  }
+  const SUBS = ['Kubernetes as an appliance', 'The OS that only runs Kubernetes', 'Your nodes, as YAML', 'Delete SSH', 'Kubernetes all the way down'];
+  let si = 0;
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
     else if (e.key === 'p' || e.key === 'P') setPal((pi + 1) % PALS.length);
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
   });
-  document.getElementById('stage').addEventListener('click', function (e) {
-    if (e.target.closest('#subtitle')) { si = (si + 1) % SUBS.length; e.target.closest('#subtitle').textContent = SUBS[si]; return; }
-    var row = e.target.closest('[data-act]');
-    if (row) { st = +row.dataset.act; apply(); return; }
-    if (e.clientX < window.innerWidth * 0.25) prev(); else next();
+  stage.addEventListener('click', (e) => {
+    if (e.target.closest('canvas')) return;
+    const sub = e.target.closest('#subtitle'); if (sub) { si = (si + 1) % SUBS.length; sub.textContent = SUBS[si]; return; }
+    const pk = e.target.closest('[data-act]'); if (pk) { st = +pk.dataset.act; apply(); return; }
+    if (e.clientX < innerWidth * 0.25) prev(); else next();
   });
-  document.getElementById('pal').addEventListener('click', function () { setPal((pi + 1) % PALS.length); });
-  function fit() {
-    var s = Math.min(window.innerWidth / 960, window.innerHeight / 540);
-    document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
-  }
-  window.addEventListener('resize', fit); fit();
-  var h = parseInt((location.hash || '#1').slice(1), 10);
-  if (h >= 1 && h <= slides.length) cur = h - 1;
-  setPal(pi); apply();
-})();
+  addEventListener('resize', fit);
+  setPal(pi); fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+}
 </script>
 </body>
 </html>
