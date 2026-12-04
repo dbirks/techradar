@@ -31,3 +31,5 @@ Tech Radar: https://www.thoughtworks.com/en-us/radar/platforms/victorialogs
 ## Working material
 
 - [Research notes and five-minute lightning talk outline](NOTES.md)
+- [Storyboard v1](STORYBOARD.md)
+- [Look and feel + 3D renderer](design/README.md)
