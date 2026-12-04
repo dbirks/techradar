@@ -214,10 +214,10 @@
       L(4.4, 1.4, 4.4, api.M.blue, 0); L(4.4, 0.4, 4.4, api.M.accent, 1.4); L(3.6, 1.0, 3.6, api.M.body, 1.8);
       var pods = [[-1, -1], [0.3, -1], [-1, 0.3], [0.3, 0.3], [1.1, -1]].map(function (p) { var c = boxMesh(api, 0.7, 0.7, 0.7, api.M.white); c.position.set(p[0] + 0.1, 3.15, p[1] + 0.1); root.add(c); return c; });
       var pal = api.opts.pal || {}, lx = 2.5, lz = -2.5;
-      api.label('your pods', lx, 3.0, lz, { size: 12, left: true });
-      api.label('kubelet · containerd', lx, 2.05, lz, { size: 12, left: true });
-      api.label('Talos', lx, 1.35, lz, { size: 12, left: true, color: pal.accent });
-      api.label('hardware', lx, 0.45, lz, { size: 12, left: true });
+      api.label('your pods', lx, 3.1, lz, { size: 12, left: true });
+      api.label('kubelet · containerd', lx, 2.2, lz, { size: 12, left: true });
+      api.label('Talos', lx, 1.4, lz, { size: 12, left: true, color: pal.accent });
+      api.label('hardware', lx, 0.5, lz, { size: 12, left: true });
       return function (dt, t) { pods.forEach(function (c, i) { c.position.y = 3.15 + Math.max(0, Math.sin(t * 2 + i * 1.3)) * 0.08; }); };
     },
 

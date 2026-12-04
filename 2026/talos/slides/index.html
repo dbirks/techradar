@@ -50,6 +50,7 @@ code{font-family:inherit;color:var(--code)}
 .col h3{margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600}
 .col ul{margin:0;padding:0 0 0 16px;font-size:12.5px;line-height:18px} .col li{margin-bottom:6px}
 /* slide 7 */
+.li{padding-left:2ch;text-indent:-2ch}
 .x{position:relative;color:var(--tx);display:inline-block}
 .x::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--dim);opacity:.75}
 /* slide 8 */
@@ -61,7 +62,7 @@ code{font-family:inherit;color:var(--code)}
 .chip.g{border-color:var(--acc);color:var(--acc)}
 .strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
 .strip span.st{border:2px solid var(--t);padding:3px 8px}
-.ring{position:absolute;top:150px;width:208px;height:40px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.ring{position:absolute;top:150px;width:210px;height:40px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
 .mk{position:absolute;width:14px;height:14px;border-radius:7px;border:2px solid var(--ink)}
 .sub{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -149,7 +150,7 @@ spec:
     <div class="f" data-s="5" style="margin-bottom:12px">secrets that are not in a <code>.env</code> file on disk?</div>
     <div class="f" data-s="6">TLS and routing for each app?</div>
   </div>
-  <div class="f" data-s="6" style="position:absolute;left:296px;top:452px;width:616px;font-size:15px;line-height:24px">Then you start to build an orchestrator. <span class="acc">Kubernetes is that orchestrator.</span></div>
+  <div class="f" data-s="6" style="position:absolute;left:296px;top:452px;width:616px;font-size:15px;line-height:24px">Then you start to build an orchestrator.<br><span class="acc">Kubernetes is that orchestrator.</span></div>
 </section>
 
 <!-- 05 compose to kubernetes -->
@@ -219,11 +220,9 @@ spec:
                 port:
                   number: 80</pre>
 <div style="border-top:2px dashed var(--dim);margin:8px 0 6px"></div>
-<div class="sm dim" style="margin-bottom:2px">The ingress controller writes (simplified):</div>
-<pre style="font-size:11px;line-height:15px">server {
-  server_name shop.example.com;
-  location / { proxy_pass http://shop; }
-}</pre></div>
+<div class="sm dim" style="margin-bottom:2px">Ingress controller writes (simplified):</div>
+<pre style="font-size:11px;line-height:15px">server_name shop.example.com;
+location / { proxy_pass http://shop; }</pre></div>
 <div class="only" data-only="4"><div class="sm dim" style="margin-bottom:4px">secret.yaml</div><pre class="y" style="font-size:11px;line-height:15px">apiVersion: v1
 kind: Secret
 metadata:
@@ -277,13 +276,13 @@ volumes:
   </div>
   <div class="box" style="left:48px;top:220px;width:448px;font-size:12.5px;line-height:20px">
     <div class="cap" style="margin-bottom:4px">WHAT IS LEFT</div>
-    · The root file system is read-only SquashFS, new at each boot.<br>
-    · PID 1 is <code>machined</code>, written in Go.<br>
-    · It runs a fixed set of services: apid, trustd, containerd, kubelet, and etcd on control plane nodes.<br>
-    · You control it through an <b>mTLS gRPC API</b> on port 50000.<br>
-    · One YAML file configures the machine.<br>
-    · Open source, MPL-2.0.<br>
-    · Runs on bare metal, VMs, cloud and Raspberry Pi.
+    <div class="li">· The root file system is read-only SquashFS, new at each boot.</div>
+    <div class="li">· PID 1 is <code>machined</code>, written in Go.</div>
+    <div class="li">· It runs a fixed set of services: apid, trustd, containerd, kubelet, and etcd on control plane nodes.</div>
+    <div class="li">· You control it through an <b>mTLS gRPC API</b> on port 50000.</div>
+    <div class="li">· One YAML file configures the machine.</div>
+    <div class="li">· Open source, MPL-2.0.</div>
+    <div class="li">· Runs on bare metal, VMs, cloud and Raspberry Pi.</div>
   </div>
 </section>
 
@@ -377,11 +376,22 @@ talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
   <h2 class="h">Who it's for</h2>
   <div class="box" style="left:48px;top:120px;width:500px;font-size:13px;line-height:22px">
     <div class="cap acc" style="margin-bottom:4px">GOOD FIT</div>
-    · home labs<br>· old hardware at work that can become a cluster<br>· GPU machines: the driver setup alone is worth it<br>· mixed fleets: mini PC, GPU tower, VM and Raspberry Pi, one OS<br>· edge sites with no one on site<br>· no managed control plane fee<br>&nbsp;&nbsp;<span class="sm dim">EKS: $0.10/hr ≈ $73 a month per cluster. $0.60/hr ≈ $438 on extended support.</span>
+    
+    <div class="li">· home labs</div>
+    <div class="li">· old hardware at work that can become a cluster</div>
+    <div class="li">· GPU machines: the driver setup alone is worth it</div>
+    <div class="li">· mixed fleets: mini PC, GPU tower, VM and Raspberry Pi, one OS</div>
+    <div class="li">· edge sites with no one on site</div>
+    <div class="li">· no managed control plane fee</div>
+    <div style="padding-left:2ch"><span class="sm dim">EKS: $0.10/hr ≈ $73 a month per cluster. $0.60/hr ≈ $438 on extended support.</span></div>
+  
   </div>
   <div class="box" style="left:572px;top:120px;width:340px;font-size:13px;line-height:22px">
     <div class="cap" style="margin-bottom:4px">MAYBE NOT</div>
-    · You use managed Kubernetes and never touch a node.<br>· You need host software that is not an extension and cannot run as a pod.
+    
+    <div class="li">· You use managed Kubernetes and never touch a node.</div>
+    <div class="li">· You need host software that is not an extension and cannot run as a pod.</div>
+  
   </div>
   <div style="position:absolute;left:572px;top:312px;width:340px">
     <div class="cap" style="margin-bottom:8px">HOW MUCH THE CLOUD DOES FOR YOU</div>
@@ -394,11 +404,11 @@ talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
 <!-- 13 verdict -->
 <section class="slide" data-title="13 verdict" hidden>
   <h2 class="h">Verdict</h2>
-  <div class="ring" style="left:48px">HOLD</div><div class="ring" style="left:264px">ASSESS</div><div class="ring" style="left:480px">TRIAL</div><div class="ring" id="ringAdopt" style="left:696px">ADOPT</div>
-  <div class="mk" style="left:577px;top:183px;background:var(--dim)"></div>
-  <div style="position:absolute;left:484px;top:204px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--dim)">Thoughtworks: Trial</div>
-  <div class="mk f" data-s="1" style="left:793px;top:183px;background:var(--acc)"></div>
-  <div class="f" data-s="1" style="position:absolute;left:700px;top:204px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--acc)">Me: Adopt</div>
+  <div class="ring" style="left:48px">HOLD</div><div class="ring" style="left:266px">ASSESS</div><div class="ring" style="left:484px">TRIAL</div><div class="ring" id="ringAdopt" style="left:702px">ADOPT</div>
+  <div class="mk" style="left:582px;top:183px;background:var(--dim)"></div>
+  <div style="position:absolute;left:489px;top:204px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--dim)">Thoughtworks: Trial</div>
+  <div class="mk f" data-s="1" style="left:800px;top:183px;background:var(--acc)"></div>
+  <div class="f" data-s="1" style="position:absolute;left:707px;top:204px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--acc)">Me: Adopt</div>
   <div class="box f" data-s="1" style="left:48px;top:272px;width:560px;font-size:15px;line-height:24px">Kubernetes lets you describe your apps.<br>Talos lets you describe the machines.</div>
   <div style="position:absolute;left:48px;top:456px;font-size:14px;line-height:20px">dbirks.github.io/techradar/2026/talos/</div>
 </section>
@@ -423,14 +433,16 @@ talosctl -n CP_IP upgrade-k8s --to 1.37.1</pre>
   function node(t, s, w, d, h, m, extra) { const c = P(t, s); return Object.assign({ x: c[0] - w / 2, z: c[1] - d / 2, w, d, h, m }, extra || {}); }
   const cluster = (() => {
     const n = {}, flows = [];
-    n.lap = node(-7.2, 0, 1.6, 1.2, 0.15, 'deep', { label: 'your laptop', ly: 1.4 });
-    n.scr = node(-7.2, -0.55, 1.6, 0.12, 1.0, 'blue', { y: 0.15 });
+    // laptop: base, lid hinged on the back-left edge, display inset on the lid's inner face
+    n.lap = node(-7.2, 0, 1.9, 1.5, 0.16, 'deep', { label: 'your laptop', ly: 1.75 });
+    n.scr = Object.assign({}, n.lap, { w: 0.12, h: 1.25, y: 0.16, m: 'blue', label: null });
+    n.dsp = Object.assign({}, n.scr, { x: n.lap.x + 0.12, z: n.lap.z + 0.14, w: 0.03, d: 1.22, h: 0.97, y: 0.3, m: 'white' });
     n.api = node(-2, 0, 2, 2, 1.6, 'blue', { label: 'Kubernetes API' });
-    flows.push({ a: 'lap', b: 'api', every: 0.45, y: 0.5, rail: true, m: 'accent', size: 0.3 });
-    const mix = [[0.5, 0], [0.5, 0.5, -0.5], [-0.5], [0, 0.6]];
+    flows.push({ a: 'lap', b: 'api', every: 0.45, y: 0.42, rail: true, m: 'accent', size: 0.3 });
+    const mix = [[[-0.5, -0.5], [0.5, 0.4]], [[-0.6, -0.6], [0.6, -0.1], [-0.3, 0.6]], [[-0.4, -0.3]], [[-0.5, 0.5], [0.5, -0.4]]];
     [-4.5, -1.5, 1.5, 4.5].forEach((s, i) => {
       const id = 'n' + i; n[id] = node(4.2, s, 2.2, 2.2, 0.6, 'body');
-      mix[i].forEach((o, j) => { n[id + 'c' + j] = node(4.2 + o * 0.9, s + (j % 2 ? 0.45 : -0.45), 0.6, 0.6, 0.6, j === 1 ? 'accent' : 'white', { y: 0.6 }); });
+      mix[i].forEach((o, j) => { n[id + 'c' + j] = Object.assign({}, n[id], { x: n[id].x + 0.8 + o[0], z: n[id].z + 0.8 + o[1], w: 0.6, d: 0.6, y: 0.6, m: j === 1 ? 'accent' : 'white' }); });
       flows.push({ a: 'api', b: id, every: 0.7, y: 0.5, rail: true });
     });
     const lb = P(7.4, 0); return { nodes: n, flows, labels: [{ text: 'nodes', x: lb[0], z: lb[1], y: 0.3 }] };
