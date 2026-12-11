@@ -60,6 +60,34 @@ Observations:
   about user auth; the `server-sig-algs` and `Server accepts key:` lines are where the composite key shows
   up. Verify each independently.
 
+## Minimum versions to recommend (KEX vs identity)
+
+Key exchange and user auth have different floors; keep them separate on the slide.
+
+**KEX auto-negotiation (`mlkem768x25519-sha256`) — driven by the client's defaults:**
+
+- OpenSSH **9.9** (Oct 2024): ML-KEM available by default — a 9.9+ client offers it automatically and
+  negotiates it whenever the server supports it.
+- OpenSSH **10.0** (Feb 2025): ML-KEM becomes the *preferred* KEX, ordered ahead of classical alternatives.
+- Pre-9.9 clients must opt in explicitly (`-o KexAlgorithms=+mlkem768x25519-sha256`).
+- The server must support it too: GitHub enabled `mlkem768x25519-sha256` for git-over-SSH on
+  [October 14, 2026](https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/)
+  (alongside `sntrup761x25519-sha512` since Sept 2025); GHE.com's US region does not offer it, and GHES
+  needs the unreleased 3.24 per pqc.directory. Client version alone proves nothing — check the negotiated
+  `kex: algorithm:` line on a live connection.
+
+**Composite ML-DSA auth key (`ssh-mldsa44-ed25519`) — both ends must be 10.6+:**
+
+- OpenSSH **10.6** stabilized the type name; the 10.5 experimental
+  `ssh-mldsa44-ed25519@openssh.com` name is deliberately not accepted (e.g. GitHub's ssh_data
+  [issue #81](https://github.com/github/ssh_data/issues/81)).
+- The **server** must also understand the type or it silently ignores the `authorized_keys` line — no
+  error, just `Permission denied` (confirmed live above). Check `ssh -Q key | grep mldsa` on the server
+  before deploying the key, and keep a classical key authorized until the composite path is proven.
+
+Slide one-liner: *"9.9 to get protected transport for free; 10.6 on both ends to get quantum-resistant
+identity."*
+
 ## Minimal repro of the verified path
 
 ```sh
@@ -71,3 +99,19 @@ ssh -v user@server 2>&1 | grep -E "kex: algorithm|server-sig-algs|Server accepts
 
 Takeaway for the talk: this is a five-minute migration, not a program — keygen, copy, verify — **when both
 ends are already current**. The hard part of PQC SSH is the fleet inventory, not the client.
+
+## GitHub status check, December 11, 2026
+
+- **KEX: yes, live.** GitHub serves `mlkem768x25519-sha256` by default since Oct 14, 2026 — git pushes from
+  an OpenSSH 9.9+ client already ride the PQ key exchange with zero configuration.
+- **Composite user keys: merged, not yet documented.** GitHub's ssh_data pipeline merged
+  [`ssh-mldsa44-ed25519` support Dec 3, 2026](https://github.com/github/ssh_data/pull/92)
+  (issue #81 closed as completed), but the public SSH docs still list only RSA/ECDSA/Ed25519 user keys, and
+  pqc.directory still records GitHub user keys as classical. Merged code is not confirmed production
+  rollout. Upload of the composite public key to an account is the definitive test.
+- Local live check was inconclusive by design: GitHub accepted the classical pigeon key and rejected the
+  composite one instantly — but the composite key had never been uploaded to the account, so "unsupported"
+  and "not registered" are indistinguishable from that result. One field report
+  ([modimeet, Dec 4](https://blog.modimeet.com/blog/post-quantum-ssh-keys-ml-dsa-github)) saw GitHub *hang*
+  on an unregistered PQ key rather than reject it; an instant rejection is therefore not strong evidence
+  of non-support either.
