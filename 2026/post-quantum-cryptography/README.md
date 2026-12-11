@@ -23,6 +23,7 @@ Five-minute lightning talk for software and infrastructure engineers. Deck not y
 - [Research notes and five-minute lightning talk outline](NOTES.md)
 - [Draft slide storyboard and visual direction](STORYBOARD.md)
 - [Terminal demos and configuration examples](DEMO.md)
+- [Live field notes from a December 11 ML-DSA/ML-KEM SSH session](2026-12-11-FIELD-NOTES.md)
 
 ## Recent announcements
 
