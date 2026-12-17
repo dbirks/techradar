@@ -181,6 +181,18 @@ Note the split: `/reflect` improves skills from one session; `/correct` changes 
 
 `/automate-me` writes to `.cursor/skills/` through Cursor's `create-skill` flow. In Claude Code, expect to move the result to `.claude/skills/` yourself (not yet tested).
 
+## Where to install it
+
+Almost every pstack skill sets `disable-model-invocation: true`. Claude never loads them on its own; they run only when you type them or `poteto-mode` calls them. So a user-level install sits quietly in repos where you don't use it. Check its always-on token cost with `claude plugin details pstack`.
+
+| Option | How | Fits when |
+|---|---|---|
+| User scope (recommended to start) | `/plugin install pstack@cursor-plugins` | Trying it. It is one person's style, and `/setup-pstack` writes your model choices to `~/.claude/rules/`, which is per user anyway. |
+| Project scope | Commit the `enabledPlugins` entry in `.claude/settings.json`. Each teammate still runs `claude plugin install pstack@cursor-plugins --scope project` once per clone. | A team agrees to try it in one repo. Auto-update is off for third-party marketplaces, so versions can drift between people. Pin with `cursor/plugins#<tag>` if a usable tag exists. |
+| Vendor or fork | Copy skills into `.claude/skills/` or your own plugin repo | Only once you trim it into your own mode. The upstream changes weekly (about 180 commits in seven months), so a full copy goes stale fast. |
+
+What belongs in a team repo is what pstack produces: the project verification skill from `/create-verification-skill`, the lint rules, types and tests from `/correct`, and a trimmed team mode once you have one.
+
 ## Pitfalls the author calls out
 
 - Listing skills in the prompt. The playbook already orders them; your list drops steps.
