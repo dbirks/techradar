@@ -14,6 +14,7 @@ pstack is an open-source (MIT) plugin of agent skills by Lauren Tan (poteto), an
 
 ## Working material
 
+- [How pstack is meant to be used](OVERVIEW.md)
 - [Research notes](NOTES.md)
 - [Slide storyboard (content draft)](STORYBOARD.md)
 - [Demo plan](DEMO.md)

@@ -14,12 +14,19 @@ Not Claude Code: it needs an Anthropic-compatible API, and Cerebras serves an Op
 
 ## Which Cerebras plan and model
 
-To confirm on sign-up (checked 2026-12-16):
+David already uses Qwen 3.8 27B and Inkling 2 Mini with pstack-length instructions, so instruction-following is not the open question. Speed and limits are. Vendor-reported numbers, checked 2026-12-17:
 
-- Self-serve ("shared") API models listed: Inkling 2 Small, Qwen 3.8 27B, GPT OSS 120B. GLM 5.1 and Kimi K2.7 Code are listed as Dedicated only.
-- Cerebras Code subscription ($50 Pro, $200 Max) gives one coding model at high speed. Its page names GLM 4.7.
-- Pick the strongest model with reliable tool calls. Test tool calling with OpenCode before anything else.
-- Check rate limits and the context window. pstack's `poteto-mode` skill plus a playbook plus principle files is a lot of context per turn.
+| Model | Where | Speed | Price (in / out per 1M) | Notes |
+|---|---|---|---|---|
+| Qwen 3.8 27B (`qwen-3.8-27b`) | Cerebras shared tier | about 1,500–1,850 tok/s (launch posts said 1,500; current docs list 1,850) | $0.99 / $1.49 | 128K context on paid tiers. **150K tokens-per-minute cap**, counting input. |
+| Inkling 2 Small (`inkling-2-small`) | Cerebras, limited preview to 2027-01-13 | up to 2,000 tok/s | $0.19 / $1.50 | 594B MoE, 17B active. Free trial in the preview. |
+| Inkling 2 Mini | **Not on Cerebras** (as of 2026-12-17) | about 158 tok/s on one RTX 5090 (vLLM); about 210 tok/s on an M5 Ultra Mac Studio | local | Runs on the 5090 eGPU. A good "same skills, local model" contrast, not a speed demo. |
+
+The rate limit matters more than raw speed. pstack sends `poteto-mode`, a playbook and principle files every turn, so input tokens are large. At 150K tokens per minute on the Qwen shared tier, a few large turns per minute hit the cap. Measure a full bug-fix run against the cap before the talk.
+
+If the talk is after 2027-01-13, Inkling 2 Small may no longer be in preview. Check its status and pricing then.
+
+Other options seen: GLM 5.1 and Kimi K2.7 Code are Dedicated only. Cerebras Code ($50 / $200 a month) advertises GLM 4.7 at 1,000+ tok/s.
 
 ## Setup before the talk
 
@@ -51,8 +58,8 @@ To confirm on sign-up (checked 2026-12-16):
 
 ## Open questions
 
-- [ ] Which Cerebras model and plan? Confirm the tokens/s figure for that model.
-- [ ] Does the chosen model follow the long `poteto-mode` instructions, or does it skip steps?
+- [ ] Qwen 3.8 27B or Inkling 2 Small? Measure a full run against the 150K TPM cap.
+- [x] Instruction-following: David already runs Qwen 3.8 27B and Inkling 2 Mini with this kind of prompt.
 - [ ] Does subagent delegation work in OpenCode with that model?
 - [ ] Live or recorded first? Room network and API rate limits decide.
 - [ ] Backup plan: the same prompt in Claude Code with the official plugin, recorded and sped up.
