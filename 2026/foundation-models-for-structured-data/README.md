@@ -19,4 +19,4 @@ Five-minute lightning talk. Not started.
 
 ## Working material
 
-Not started.
+- [NOTES.md](NOTES.md): research notes (three families of models, evidence vs gradient-boosted trees, licences, draft talk outline).
