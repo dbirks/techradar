@@ -10,6 +10,7 @@ Updated: 2026-12-16. Working material, not finished slides or an independent ver
 - [Family 1: tabular in-context learners](#family-1-tabular-in-context-learners)
 - [Family 2: models trained on your own event history](#family-2-models-trained-on-your-own-event-history)
 - [Family 3: relational foundation models](#family-3-relational-foundation-models)
+- [Adjacent: Cloudflare Clairic and "System One" models](#adjacent-cloudflare-clairic-and-system-one-models)
 - [Evidence: do they beat gradient-boosted trees?](#evidence-do-they-beat-gradient-boosted-trees)
 - [How to try it](#how-to-try-it)
 - [Risks and caveats](#risks-and-caveats)
@@ -120,6 +121,53 @@ Takeaways for the talk:
 - Pretrained on public and synthetic relational data; no private enterprise data.
 - Prior Labs lists multi-table relational reasoning as a research area, so expect overlap soon.
 
+## Adjacent: Cloudflare Clairic and "System One" models
+
+Not named in the blip. This is the presenter's addition. Clairic works in the other direction: it turns *unstructured* input into structured, typed values. It fits the talk as the step that makes the rows, and it shares the same idea: a small, single-pass model that gives typed answers with uncertainty, not free text.
+
+**What it is**
+
+- Announced 2026-10-19 as a preview on Workers AI (`@cf/cloudflare/clairic`). Authors: Alex Reneau, Michelle Chen, Kevin Flansburg.
+- Cloudflare calls it a "System One extraction model", using Kahneman's fast/slow framing. System One models answer in one pass and generate no tokens. System Two models (LLMs) reason and write token by token.
+- The term comes from TypeSafe's **Jev** decision model (2026-09-15). Cloudflare's own decision model **Clef** came out 2026-10-01 (reported as Apache 2.0, post-trained on Qwen base models — verify).
+- Cloudflare's proposed split: **extract** (Clairic, values) → **decide** (Clef/Jev, pick from options you list, with probabilities) → **write** (LLM).
+
+**Inputs and outputs**
+
+- Input: a `state` (text, plus up to four images; PDFs added in the November release) and a map of `fields`, each with a type and optional plain-language instructions.
+- Nine field types: `text` (span with offsets), `number`, `date`, `time`, `datetime`, `duration`, `list`, `estimate` (distribution between min and max), `forecast` (one estimate per future step).
+- Four kinds of answer: extracted (copied span), computed (derived, e.g. price + tax), estimated (not stated but supported by evidence; median and 80% interval), forecasted.
+- Every answer has `confidence` and `p_null` (probability the value is not in the input). A missing value returns `null` plus `guess`. Cloudflare says intervals are measured, not guaranteed.
+
+**Numbers (Cloudflare's own tests)**
+
+- Claims-processing demo: Clairic (extract) → Clef (decide) → GLM-5.3 (write reply) took 19.3 s end to end vs 61.7 s with GLM-5.3 doing all three, about 3.2× faster and 49% cheaper. Extraction: 0.46 s vs 16.1 s. Clairic's repair estimate was the same on every run; GLM's varied ($250, $250, $220).
+- TSA checkpoint forecast, one day ahead for 21 days: 3.3% average error, 17 of 21 actuals inside the 80% interval. Cloudflare itself calls forecasting basic and not a replacement for time-series models.
+- November release (blog 2026-11-18, per secondary coverage): open weights on Hugging Face for **Clairic (27B)** and **Clairic-flash (9B)**; new "parallel slot" decoding; internal text-extraction score 335/336 (preview: 295/336); median latency 358 ms / 155 ms. Price: $0.24 and $0.10 per million input tokens, no output charge. Licence not reported — check the model card.
+
+**Independent check**
+
+- Mariya Mansurova (TDS, 2026-11-20): 1,360 questions on synthetic A/B test reports in four languages. A general LLM ("Luna") was more accurate overall, most of all on arithmetic. With a 0.9 confidence cutoff, Clairic answered 72.8% of questions at 98% accuracy; the rest would go to the LLM. Clairic was up to 10× faster. Some confidently wrong answers (misread 1,297 as 1,997 in a chart). Forecasting MAPE 11.67% vs the LLM's 8.07%.
+
+**How it relates to the tabular models**
+
+| | Clairic | Tabular FMs (TabPFN, TabFM, TabICL) |
+|---|---|---|
+| Input | Unstructured: email, receipt, PDF, pasted CSV | A clean table: labelled rows + query rows |
+| Output | Typed fields for *one* document | A prediction for *each* query row |
+| Learns from | Pretraining + the document | Pretraining + your labelled rows (in context) |
+| Strong at | Reading and light estimation | Prediction across many rows |
+| Weak at | Multi-step arithmetic, aggregating many table rows, long forecasts | Wide tables, very large tables |
+| Shared idea | One pass, typed answers, calibrated uncertainty, cheap compared with an LLM | same |
+
+Possible pipeline for the talk (our composition, not a Cloudflare demo): email → Clairic → new row → tabular FM predicts churn/cost/fraud → Clef decides → LLM writes the reply.
+
+Things to keep straight on the slides:
+
+- Clairic does not replace a tabular FM. Cloudflare says aggregation across many rows is weak and recommends letting code do the math.
+- Do not present it as part of the Thoughtworks blip.
+- Overlap with the *structured output from LLMs* blip (folder `2026/llm-structured-outputs`): Clairic is pitched as an alternative to LLM structured outputs. One sentence is enough here.
+
 ## Evidence: do they beat gradient-boosted trees?
 
 **TabArena** (living benchmark, AWS + Freiburg + Inria + others; NeurIPS 2025). 51 curated real datasets, classification and regression, Elo from head-to-head wins. The launch paper found GBDTs still strong, deep learning catching up with ensembling, and foundation models best on smaller datasets.
@@ -202,8 +250,9 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 | Apr 2026 | KumoRFM-2; Revolut PRAGMA |
 | May 2026 | TabPFN-3; SAP agrees to acquire Prior Labs (€1B+ over four years) |
 | Jun 2026 | Google TabFM |
-| Sep 2026 | TabFM in BigQuery (preview); LimiX-2 open weights |
-| Nov 2026 | Thoughtworks: foundation models for structured data, Techniques, Assess |
+| Sep 2026 | TabFM in BigQuery (preview); LimiX-2 open weights; TypeSafe Jev (first "System One" model) |
+| Oct 2026 | Cloudflare Clef (decision) and Clairic preview (extraction) |
+| Nov 2026 | Thoughtworks: foundation models for structured data, Techniques, Assess; Clairic and Clairic-flash open weights |
 | Dec 2026 | TabPFN-4 (API) |
 
 ## Open questions and follow-up
@@ -216,6 +265,8 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 - Find one independent (non-vendor) result on a time-split business dataset.
 - Check SAP-RPT and Prior Labs explainability claims.
 - Visual idea: a table whose last column is blank, filling in cell by cell — same "autocomplete" metaphor as an LLM.
+- Clairic: read the Nov 18 Cloudflare post directly (only secondary coverage so far); confirm licence of the open weights; confirm Clef licence and base model.
+- Clairic placement: pipeline synthesis near the end (current storyboard) or early as "first, get data into rows".
 
 ## References
 
@@ -242,4 +293,8 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 - Revolut PRAGMA write-up: https://philippdubach.com/posts/inside-pragma-revoluts-foundation-model-for-banking/
 - Visa TransactionGPT: https://arxiv.org/abs/2511.08939
 - Mastercard LTM: https://www.mastercard.com/us/en/news-and-trends/stories/2026/mastercard-new-generative-ai-model.html
+- Cloudflare, Introducing Clairic: https://blog.cloudflare.com/clairic-extraction-model/
+- Cloudflare, Introducing Clef: https://blog.cloudflare.com/clef-decision-models/
+- Clairic open-weights release coverage (Jawlah): https://jawlah.co/en/68434
+- Mariya Mansurova, Clairic confidence-routing test (TDS, Nov 2026): https://towardsdatascience.com/clairic-hit-98-accuracy-on-728-of-questions-via-confidence-scores
 - NVIDIA, Build Your Own Transaction Foundation Model: https://developer.nvidia.com/blog/build-your-own-transaction-foundation-model-for-financial-intelligence/

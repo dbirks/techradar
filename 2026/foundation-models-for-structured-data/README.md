@@ -15,8 +15,9 @@ Foundation models for structured data apply transformer models to tables, event 
 
 ## Presentation
 
-Five-minute lightning talk. Not started.
+Five-minute lightning talk. Storyboard in progress; slides not built.
 
 ## Working material
 
 - [NOTES.md](NOTES.md): research notes (three families of models, evidence vs gradient-boosted trees, licences, draft talk outline).
+- [STORYBOARD.md](STORYBOARD.md): slide list and slide text, v1 draft.
