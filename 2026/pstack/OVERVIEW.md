@@ -20,7 +20,7 @@ The author's intent in one line: say the goal and how you will know it is done, 
 ## Day one
 
 1. Install. Claude Code: `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Commands get a prefix: `/pstack:poteto-mode`.
-2. Run `/setup-pstack`. It asks for a budget (large = xhigh reasoning, medium = high, small = medium), detects your models, and writes a rule that maps each role (bug-fix, feature, arena runners, interrogate reviewers, ...) to a model. Re-run it when your models change.
+2. Run `/setup-pstack`. It asks for a budget (large = xhigh reasoning, medium = high, small = medium), detects your models, and writes a rule that maps each role (bug-fix, feature, arena runners, interrogate reviewers, ...) to a model. Re-run it when your models change. In Claude Code, a non-Claude model in a role (the Gemini panel seat) is skipped and that role runs on your session model, so the review panels are Claude-only there.
 3. Use `/poteto-mode` for anything that needs rigor. Use plain chat for small stuff.
 4. Stuck or unsure which skill fits: `/poteto-help <question>`. It answers and hands you a prompt to send. It does not start work, because a pstack run spends real tokens.
 
@@ -161,6 +161,8 @@ done means zero old callers, all parser fixtures pass, old api deleted.
 keep a decision log. don't ask me before committing.
 /loop until done. if you're truly stuck after a few hours, stop and write up why.
 ```
+
+In Claude Code, use `/goal` for the "until done" part. Send `/pstack:poteto-mode <task>` first, then `/goal <finish condition>`. A small, fast model checks the condition after every turn and starts another turn until it holds. It only reads the conversation, so the condition must be something Claude's output can show (a test run, an exit code). Use auto mode so goal turns don't stop for permission prompts. Cursor's `/loop` and Claude Code's `/loop` repeat on a timer instead.
 
 "A duration is not a finish condition." In the morning: `/show-me-your-work catch me up on what you did last night`, read its Attention section first. `/loop` and Cursor Projects (a coordinator agent that runs cloud subagents) are Cursor features; in Claude Code, worktrees take the place of cloud agents.
 

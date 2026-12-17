@@ -1,4 +1,4 @@
-# pstack — storyboard v1 (content draft)
+# pstack — storyboard v2 (content draft)
 
 Content only. No design yet. Same format as the Talos and VictoriaMetrics decks: a five-minute lightning talk, dense slides, no speaker notes, so everything the audience needs is on the slide.
 
@@ -13,16 +13,19 @@ Timing: 300 s. A live demo takes about 75 s, so the other slides get about 20 s 
 | # | Slide | Time | Job |
 |---|---|---|---|
 | 1 | Title | 10 s | Name, one-line pitch, "write-in" |
-| 2 | Plausible is not proven | 25 s | The problem pstack solves |
-| 3 | What pstack is | 20 s | Who made it, what it is, one command |
-| 4 | What is in the box | 20 s | 1 router, 22 playbooks, 36 skills, 24 principles, 2 subagents |
-| 5 | One prompt, one playbook | 30 s | How `/poteto-mode` runs a task |
-| 6 | Trust is built bottom-up | 25 s | The verification idea: code checks before prose rules |
-| 7 | Principles you can say out loud *(optional)* | 15 s | Six principle names that steer an agent |
+| 2 | Plausible is not proven | 20 s | The problem pstack solves |
+| 3 | One command. The rest is a library. | 20 s | Structure: entry point, playbooks, skills, principles |
+| 4 | Step 1: /setup-pstack | 15 s | Budget and models per role |
+| 5 | Step 2: /poteto-mode | 30 s | What you write, what it does |
+| 6 | Step 3: steer it | 20 s | Follow-ups, principle names, `/goal` |
+| 7 | Side doors *(optional)* | 15 s | Skills you type yourself |
+| 7b | Trust is built bottom-up *(optional)* | 15 s | Code checks before prose rules |
 | 8 | Demo: pstack at 2,000 tokens/s | 75 s | OpenCode + Cerebras + pstack, live |
 | 9 | What it costs | 20 s | Tokens, ceremony, Cursor-first, moving defaults |
-| 10 | Its neighbors on the Radar | 25 s | Write-in, framed by real blips |
+| 10 | Its neighbors on the Radar | 20 s | Write-in, framed by real blips |
 | 11 | Verdict | 15 s | Me: ? · Thoughtworks: not on the Radar |
+
+Without 7 and 7b this is 245 s. With both it is 275 s, which leaves no slack for transitions. Keep one at most.
 
 ## Slides
 
@@ -42,53 +45,72 @@ Timing: 300 s. A live demo takes about 75 s, so the other slides get about 20 s 
 
 ### 03 What pstack is
 
-- Box: An open-source (MIT) plugin of agent skills by **Lauren Tan** (poteto). Engineer at Cursor, React core team.
-- Box: Her daily workflow, as plain `SKILL.md` files. First published May 2026. Built for Cursor. Also installs in Claude Code, and community ports run it in OpenCode, Pi, Codex and more.
-- Box: You remember one command: **`/poteto-mode`**. It picks the rest.
+- Title: One command. The rest is a library.
+- Four stacked boxes, top to bottom:
+  - **1 entry point**: `/poteto-mode`. You type this.
+  - **22 playbooks**: a step list for each kind of task. Bug fix, perf, feature, refactor, prototype, ship a PR, run overnight, ...
+  - **36 skills**: tools the playbooks call. `/how`, `/why`, `/architect`, `/interrogate`, `/tdd`, `/unslop`, ...
+  - **24 principles**: one rule each. "Prove it works." "Subtract before you add."
+- Footer: Plain Markdown files, MIT. A Cursor plugin that also installs in Claude Code.
 
-### 04 What is in the box
+### 04 Step 1: /setup-pstack
 
-Five boxes, counts large:
+- Box: **Pick a budget.** large = xhigh reasoning · medium = high · small = medium
+- Box: **It finds your models** and gives each role one:
+  - writes code (bug fix, feature, perf): Claude Opus 5.5
+  - review panel: Claude Fable 5.2 · Claude Opus 5.5 · Gemini 4 Neon
+- Box: **It writes one rule file.** Every pstack skill reads it. Run it again when your models change.
+- Footnote: In Claude Code, a non-Claude model is skipped and that role uses your session model.
 
-- **1 router**: `/poteto-mode` reads your task and picks a playbook.
-- **22 playbooks**: bug fix, perf, feature, refactoring, prototype, babysit a PR, overnight run, ...
-- **36 skills**: `/how`, `/why`, `/architect`, `/arena`, `/swarm`, `/interrogate`, `/tdd`, `/unslop`, ...
-- **24 principles**: one rule each, such as "prove it works" and "subtract before you add".
-- **2 subagents**: `poteto-agent` (does the delegated work) and Comment Sicko (reviews comments).
-- Footer: No planning skills on purpose. "the best spec is code."
+### 05 Step 2: /poteto-mode
 
-### 05 One prompt, one playbook
+- Prompt at the top: `/poteto-mode users get two notifications after a retry. repro first, then fix and verify.`
+- Left box, **What you write** (one sentence each):
+  - the goal
+  - a check that can pass or fail
+  - the proof you want to see
+  - what you already know
+  - your limits: "repro first", "don't change code yet"
+- Right box, **What it does**, lit step by step:
+  1. Matches a playbook: **Bug fix**
+  2. Copies its steps into the todo list
+  3. Reproduces the bug
+  4. Hands the fix to a subagent, then reviews the diff
+  5. Runs the repro again. It must pass.
+  6. Opens a small PR
+- Banner: Do not list skills. The playbook puts them in order.
 
-- Prompt at the top: `/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.`
-- Step strip, lit one by one:
-  1. Restate the goal and the smallest fix.
-  2. Match a playbook: **Bug fix**. Copy its steps into the todo list.
-  3. Reproduce the bug with evidence.
-  4. Delegate the fix to a subagent. Review its diff.
-  5. Run the same repro. It must pass. "Inconclusive" is not a pass.
-  6. Open a small PR.
-- Box: It does not ask before reversible work. It always stops before force-push, deploys, data deletion and customer messages.
+### 06 Step 3: steer it
 
-### 06 Trust is built bottom-up
+- Box: **Short follow-ups.** `continue` · `keep going until done` · `new task.` (it picks a new playbook)
+- Box: **Say a principle name.** Each name is a full rule the agent has already read.
+  - `prove it works` → run the real flow, show the records
+  - `subtract before you add` → delete the old adapters first
+  - `fix root causes` → find where it first went wrong
+- Box: **Leave it running.** Give a finish line, not a time. Claude Code: `/goal all parser fixtures pass and zero old callers remain`. Cursor: `/loop`.
+
+### 07 Side doors *(optional)*
+
+Skills you type yourself, outside the main flow:
+
+| When | Type |
+|---|---|
+| Before you start | `/in-your-own-words` · `/sharpen` · `/reframe` |
+| Questions, no code change | `/how` · `/why` · `/teach` |
+| Review a PR | `/interrogate` |
+| After a long run | `/ketchup` · `/show-me-your-work` |
+| Every few weeks | `/reflect` · `/correct` · `/automate-me` |
+
+- Footer: `/poteto-help` when you don't know which one.
+
+### 07b Trust is built bottom-up *(optional, from v1)*
 
 - Visual: Lauren Tan's inverse pyramid of trust, cheapest catch at the base.
   - Base: types, lint rules, compilers, tests
   - Middle: runtime checks and formal verification
   - Top: prose rules, skills, AGENTS.md
   - Last resort: human review
-- Box: When an agent repeats a mistake, add a check in code, not another line in AGENTS.md.
-- Box: pstack skills that do this: `/interrogate` (several models try to break the diff; keep only what a run proves), `/correct`, `/no-prose`, `/create-verification-skill`.
-
-### 07 Principles you can say out loud *(optional)*
-
-Six principle cards. Saying the name mid-task steers the agent.
-
-- **Laziness protocol**: the smallest change that solves it.
-- **Subtract before you add**: delete dead weight first.
-- **Prove it works**: check the real artifact, not "it compiles".
-- **Fix root causes**: go back to where it first went wrong.
-- **Build the lever**: write the script or codemod, not 40 hand edits.
-- **Never block on the human**: proceed on reversible work, report after.
+- Box: When an agent repeats a mistake, add a check in code, not another line in AGENTS.md (`/correct`, `/no-prose`).
 
 ### 08 Demo: pstack at 2,000 tokens/s
 
