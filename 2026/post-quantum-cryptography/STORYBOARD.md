@@ -1,59 +1,39 @@
-# Post-quantum cryptography — draft storyboard v1
+# Post-quantum cryptography — storyboard v2
 
-Five-minute lightning talk for a mixed audience. Draft, not a deck that exists yet. Follow the Talos/VictoriaMetrics style: IBM Plex Mono, ink outlines, 3 px boxes, dot floor, short active sentences. No speaker notes required in the finished deck. Use technical terms where they carry meaning. All examples fictional.
+Built as `slides/index.html` (21 slides). v1 was a 10-slide briefing; v2 follows David's flow from December 16: the news, why bother, what quantum means, the names and what they bet on, how the jobs fit together, then what to do. Many slides on purpose. Cut later if the five minutes run over.
 
-Visual direction: midnight blue / ink with pale cyan for hybrid KEX and warm amber for classical authentication. Use color plus text labels, not color alone. Animation should clarify protocol stages rather than imply that cryptography is physically transported as a key. A simple diagram is better than decorative 3D if the extra depth obscures the handshake.
+Look: black, white, yellow and aquamarine. **Yellow = classical. Aquamarine = post-quantum.** White = no change (symmetric crypto). Cross-hatch and dither for shading, in the 3D scenes (`pqcrender.js`, style `hatch`) and in a few 2D bars. IBM Plex Mono, 3 px boxes, the Talos navigation shell (steps with dots, `P` for palette, `F` for full screen, click the subtitle for another one).
 
-| # | Slide | Steps | Figure / on-screen content |
+| # | Slide | Steps | On it |
 |---|---|---|---|
-| 1 | Post-quantum cryptography | – | Winter 2026 · Tech Radar · Thoughtworks: Adopt · 5 min. Subtitle: “Change how we establish trust.” Two linked mechanisms (KEX and signature), one encrypted channel. |
-| 2 | Why now? | 3 | Nov 4 Radar Adopt → Dec 2 NSA → Dec 5 joint statement. Harvest-now-decrypt-later archive. Footer: “Exact weaknesses not disclosed.” |
-| 3 | Encryption has three jobs | 3 | Establish a secret (ML-KEM), prove identity (ML-DSA), encrypt bytes (AES/ChaCha20). Highlight each job in sequence. |
-| 4 | Your browser already offers it | 3 | ClientHello with X25519MLKEM768 → ServerHello selecting it → certificate proof → encrypted HTTP. Certificate remains amber if classical. |
-| 5 | TLS 1.3 is not enough | 2 | Compare TLS 1.3 + X25519 with TLS 1.3 + X25519MLKEM768. Identical symmetric cipher. Then show Chrome's March 15, 2027 P-256 CA deadline as a separate authentication issue. |
-| 6 | Your SSH key is not your session key | 3 | Laptop ↔ SSH server. KEX, host key, user key. Show the actual algorithm names in a small terminal panel. |
-| 7 | Upgrade OpenSSH. Then rotate keys. | 2 | 9.9 supports ML-KEM → 10.0 prefers it → 10.6 supports hybrid authentication. Terminal shows ssh -Q kex, ssh -v, ssh-keygen -t mldsa44-ed25519. |
-| 8 | Every hop needs its own check | 3 | Browser → CDN → origin/ingress → app → database. Separate TLS handshakes, one by one. |
-| 9 | What else do we sign? | 2 | JWT, Git releases, container images, certificates, firmware. ML-DSA and trust anchors. |
-| 10 | What developers can do this week | 4 | Upgrade · Verify · Rotate · Enforce. Thoughtworks: Adopt. Proposed takeaway: adopt hybrid KEX now, accelerate PQ identity migration. |
+| 01 | Title | – | 3D: you ↔ server with packets, hatched. Subtitle cycles. Thoughtworks: Adopt · 5 min |
+| 02 | December, day by day | 6 | Nov 4 Adopt → Nov 30 lattice papers → Dec 2 NSA + ONCD/NSA/CISA → Dec 2 eight companies → Dec 3 Chrome + NIST → Dec 5 OpenAI and Anthropic |
+| 03 | Eight companies, two sentences | 2 | Names. “strongly support”, no algorithms, no deadline. 60/60 hybrid key exchange vs 0/20 PQ certificates. **Key exchange: done. Identity: not yet.** |
+| 04 | The lattice papers: “galactic” | 2 | What Claude found. Bars: > 2^1000 quantum operations vs ≈ 2^266 atoms. NIST, NCSC, CIRG: keep migrating. Separate from Dec 5. |
+| 05 | What we know | 3 | Confirmed / not disclosed / plausible / no evidence. RSA-2048 broken: NOT VERIFIED, then a RUMOR stamp. |
+| 06 | Harvest now, decrypt later | 2 | 3D: traffic tapped into an archive. X + Y > Z. Signatures can't be harvested, so key exchange first. |
+| 07 | A different kind of computer | 5 | Bit vs qubit. 8 amplitude bars: equal → measure (random) → interference → measure (101). Only problems with a hidden pattern. |
+| 08 | What “quantum resistant” means | 3 | Table: RSA and curves broken by Shor; AES fine with 256-bit keys; lattices and hashes: no known attack. RSA-2048 resource estimate. |
+| 09 | So many names | 2 | Term cloud swirls, then locks into rows (key exchange, signatures, encrypting data), then splits classical / post-quantum. |
+| 10 | New names, old names | 2 | Kyber → ML-KEM, Dilithium → ML-DSA, SPHINCS+ → SLH-DSA, Falcon → FN-DSA, HQC. What ML, SLH, KEM, DSA mean. What 768 means. |
+| 11 | What each one bets on | 1 | RSA (61 × 53), elliptic curves (Q = k·P), lattices (nearest grid point), hashes. Shor row. |
+| 12 | One connection, three jobs | 4 | Three lanes on a timeline: secret (short), identity (short), AES (the whole session). ML-KEM never touches your data. |
+| 13 | Hybrid: an attacker must break both | 5 | 32 B + 32 B → 64 B → KDF → AES key. Truth table steps. X25519 vs Ed25519. Composite signatures = AND. |
+| 14 | Your browser already does this | 4 | ClientHello / ServerHello, new vs older server. 52% Firefox, 73% Cloudflare. Check the group, not the version. |
+| 15 | On your laptop: SSH | 2 | 9.0 → 9.9 → 10.0 → 10.1. `ssh -v` check. Git hosts. **macOS gotcha** and the one-line fix. |
+| 16 | Apps we serve | 2 | CloudFront, ALB/NLB (opt-in policy), Front Door, App Service, GCP LB. Every hop is its own handshake. |
+| 17 | Calls our apps make | 1 | OpenSSL 3.5, Go 1.24, Node 24.5, JDK 27 (not 25 LTS), .NET. Base images. Pinned curve lists. |
+| 18 | Next: your SSH key | 3 | Real `ssh -v` from Dec 11. Commands. 10.6 on both ends. GitHub / GitLab status. |
+| 19 | TLS certificates | 2 | Chrome P-256 CA distrust (Mar 15, 2027), 1 in 4, github.com. Merkle Tree Certificates early 2027. Nothing to harvest. |
+| 20 | What Thoughtworks says | – | Rings, Adopt Nov 2026, quote, three points. |
+| 21 | In closing | 3 | Thoughtworks: Adopt. **Me: ___ (David to decide)**. Now / Next. Closing line. URL. |
 
-## Example slide text
+## Open questions for David
 
-Slide 3:
-- Establish a secret. ML-KEM + X25519.
-- Prove identity. ML-DSA + classical signature (where supported).
-- Encrypt data. AES-GCM or ChaCha20-Poly1305.
-- “ML-KEM does not encrypt the HTTP body.”
+- Verdict on slide 21. Adopt overall, or split: Adopt key exchange, Assess identity?
+- Keep all 21, or merge for time: 03 into 02, 05 into 04, 08 into 07, 10 into 11.
+- Live demo on slide 15 (macOS before/after with `ssh -v`)?
 
-Slide 6:
-- KEX: mlkem768x25519-sha256
-- Host key: ssh-ed25519
-- User key: ssh-ed25519
-- “One handshake, three distinct jobs. A modern KEX does not replace your identity keys.”
+## Facts to recheck before the talk
 
-Slide 7:
-- ssh -V
-- ssh -Q kex
-- ssh -v user@server.example.com
-- ssh-keygen -t mldsa44-ed25519
-- “Both ends must support the algorithm. Verify the actual connection.”
-
-Slide 10:
-- Update browsers, runtimes, proxies and OpenSSH.
-- Check negotiated groups, not just protocol versions.
-- Replace user, host, CA and application signing keys.
-- Keep a migration path for legacy systems.
-
-## Design-agent handoff
-
-Use the existing decks as visual references; do not modify them. A potential title figure is two public endpoint blocks connected by a channel, with paired paths merging into one shared-secret symbol and a distinct signature marker. In the TLS/SSH figures, animate the key agreement before highlighting identity proof and data. Avoid drawing a private key leaving its endpoint or equating two separately accepted keys with one composite signature.
-
-Follow the existing navigation (arrow keys / Space / click, F for fullscreen). Future implementation belongs in slides/; see ../../PUBLISHING.md. No unfinished slides are published with this research commit.
-
-## Facts to recheck before the deck
-
-- OpenSSH 10.6p2 and vendor versions; actual keygen and negotiation output.
-- Chrome date and CA-versus-leaf distinction.
-- Current browser test, supported TLS library and cloud policies.
-- December 5 joint statement: no publicly identified affected curves, no claim of a practical break.
-- Rehearse to five minutes. If over time, cut runtime matrices and vendor detail rather than the KEX/signature distinction.
+See [2026-12-17-ACTION-RESEARCH.md](2026-12-17-ACTION-RESEARCH.md). Recheck cloud rollout status, the GitHub and GitLab key support, FIPS 206 and HQC status, and the Windows built-in OpenSSH version.
