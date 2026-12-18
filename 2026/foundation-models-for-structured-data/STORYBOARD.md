@@ -1,49 +1,47 @@
-# Foundation models for structured data — storyboard v2 (draft)
+# Foundation models for structured data — storyboard v3 (draft)
 
-Slide list and slide text. Not built yet. The format follows the Talos and VictoriaMetrics decks: a five-minute lightning talk, dense slides, no speaker notes, so everything the audience needs is on the slide. Background first, then the technology, then Thoughtworks, then the presenter's verdict.
+Slide list and slide text. Not built yet. The format follows the Talos and VictoriaMetrics decks: a five-minute lightning talk, dense slides, no speaker notes, so everything the audience needs is on the slide.
 
 Writing style: loosely ASD-STE100. Short sentences, active voice, plain verbs, technical terms where they help. All data is fictional unless a source is named. Numbers come from [NOTES.md](NOTES.md); check each one before the slide is final.
 
-**Changes in v2**
+**Changes in v3**
 
-- New spine: **"Looks like XGBoost. Works like an LLM."** Slide 4 shows the same code; slide 5 shows the different inside; slide 6 shows the size.
-- New slide 4 (same code) and slide 6 (what's inside: size, pretraining, no training on your data).
-- Slide 7 (the models) now lists publisher, first release, parameters, architecture and what it learned from.
-- The "Why not ask an LLM?" slide is now optional (✂).
-- Clairic (slide 10) stays, marked as a candidate to cut or shrink to one line.
+- New story: **what I thought the blip meant → what it actually means.** Act 1 is extraction models (Clairic) for people who use big LLMs to pull data out of documents. Act 2 is tabular foundation models, which is what the blip is about.
+- Running example is now an anonymised oil-analysis table (lab readings in, diagnosis code out), based on a past client project. All values are fictional.
+- "Your own history" (Stripe, Nubank, Revolut) folds into the Thoughtworks slide as one line.
+- The last slide recaps the three kinds of model: text, documents, tables.
 
 ## Running example
 
-One table runs through the deck, as the single metric did in the VictoriaMetrics deck. Still the churn table; it can change to an anonymised oil-analysis table (lab readings in, diagnosis code out) if that example is used.
+| sample | Fe ppm | Cu ppm | Si ppm | water % | glycol | visc. cSt | code |
+|---|---|---|---|---|---|---|---|
+| S-101 | 12 | 4 | 8 | 0.02 | no | 98 | NORMAL |
+| S-102 | 85 | 6 | 41 | 0.03 | no | 101 | DIRT |
+| S-103 | 30 | 52 | 9 | 0.40 | yes | 87 | COOLANT |
+| S-104 | 78 | 5 | 37 | 0.02 | no | 99 | **?** |
+| S-105 | 15 | 3 | 7 | 0.01 | no | 97 | **?** |
 
-| customer | tenure_mo | plan | tickets_90d | late_pays | churned |
-|---|---|---|---|---|---|
-| c-1001 | 34 | pro | 0 | 0 | no |
-| c-1002 | 3 | basic | 4 | 2 | yes |
-| c-1003 | 18 | basic | 1 | 0 | no |
-| c-1004 | 7 | pro | 3 | 1 | **?** |
-| c-1005 | 26 | basic | 0 | 1 | **?** |
+Fe = iron (wear), Cu = copper, Si = silicon (dirt). Prediction shown on slide 7: S-104 DIRT 0.83 · S-105 NORMAL 0.91.
 
 ## Slide list
 
-13 slides, 300 s, about 23 s each. Optional slides are marked ✂.
+13 slides, 300 s, about 23 s each.
 
-| # | Slide | Figure idea |
-|---|---|---|
-| 1 | Title | 3D table; the last column is empty, cells fill in one by one |
-| 2 | Most business data is rows and columns | The example table, with three more table names behind it |
-| 3 | How we predict today | Pipeline: tables → features → train → tune → deploy, ×1 per question |
-| 4 | Same code | XGBoost and TabPFN side by side; only the import changes |
-| 5 | Different inside | Left: trees grow from your rows. Right: rows go into a pretrained network as a prompt |
-| 6 | What's inside | Log-scale size bar from ~700 numbers (XGBoost) to 405B (an LLM) |
-| 7 | The models | Table: publisher, first release, size, architecture, learned from |
-| 8 | Does it beat XGBoost? | Elo bars; a "trees still win" box |
-| 9 | The other meaning: your own history | Transactions as tokens → one embedding per customer |
-| 10 | ✂ Getting data into rows: Clairic | Email → typed fields → new row |
-| 11 | What Thoughtworks says | Radar strip: TabPFN Assess (Apr 2025) → this technique Assess (Nov 2026) |
-| 12 | Who it's for, and how to try it | Good fit / maybe not; three ways to try it |
-| 13 | Verdict | HOLD / ASSESS / TRIAL / ADOPT bar; closing line; URL |
-| — | ✂ Why not ask an LLM? | Can go between 3 and 4 if time allows |
+| # | Act | Slide | Figure idea |
+|---|---|---|---|
+| 1 | — | Title | 3D table; the last column is empty, cells fill in one by one |
+| 2 | 1 | What I thought it meant | Email → big LLM → JSON |
+| 3 | 1 | If that's your job: extraction models | Email → Clairic → typed fields with confidence |
+| 4 | 2 | What it actually means | Three rows: text, documents, tables |
+| 5 | 2 | The job: fill in the blank column | The oil table |
+| 6 | 2 | Same code | XGBoost and TabPFN side by side; only the import changes |
+| 7 | 2 | Different inside | Trees from your rows vs rows as a prompt |
+| 8 | 2 | What's inside | Log-scale size bar, ~700 numbers to 405B |
+| 9 | 2 | The models | Table: who, when, size, learned from |
+| 10 | 2 | Does it beat XGBoost? | Elo bars; "trees still win" box |
+| 11 | — | What Thoughtworks says | Radar strip, 2025 → 2026 |
+| 12 | — | Who it's for, and how to try it | Good fit / maybe not; three ways to try it |
+| 13 | — | Verdict | Radar bar; recap of the three kinds of model |
 
 ## Slide text
 
@@ -51,167 +49,173 @@ One table runs through the deck, as the single metric did in the VictoriaMetrics
 
 - Kicker: Winter 2026 · Tech Radar
 - **Foundation models for structured data**
-- Subtitle: *Looks like XGBoost. Works like an LLM.* (or see options)
+- Subtitle: *Not the foundation models I expected*
 - Box: Thoughtworks Radar: Assess · 5 min
 
-### 02 Most business data is rows and columns
+### 02 What I thought it meant
 
-- The example table.
-- Behind it: `orders`, `payments`, `claims`, `tickets`.
-- Box: LLMs learned from text. Most business decisions use tables: churn, fraud, credit, demand.
+- Title: **What I thought it meant**
+- Figure: an email → GPT / Claude / Gemini → JSON.
 
-### 03 How we predict today
+  ```
+  "Order A-31207 came cracked.     {
+   I paid $412.50 on Nov 3."   →     "order_id": "A-31207",
+                                     "amount_paid": 412.50,
+                                     "date": "2026-11-03"
+                                   }
+  ```
 
-- Pipeline: tables → build features → train → tune → deploy.
-- Feature examples: `tickets_90d`, `late_pays`, `avg_order_30d`.
-- Box: Gradient-boosted trees (XGBoost, LightGBM, CatBoost) are the default. They are fast and accurate.
-- Box (orange): One model per question. New question → new features, new training, new pipeline.
+- Box: "Foundation models" = LLMs. "Structured data" = JSON out. So I expected: use an LLM to pull data out of documents.
+- Box: That is a real job. Many teams use a big LLM for it today. It works. It is slow and costly per document.
 
-### 04 Same code
+### 03 If that's your job: extraction models
 
-Title options: **Same code** · Swap one import · It fits in a scikit-learn pipeline
+- Title: **If that's your job, try an extraction model**
+- Same email → **Clairic** (Cloudflare, Oct 2026) → typed fields, each with a confidence:
+  - `order_id` A-31207 · 0.99
+  - `amount_paid` 412.50 · 0.99
+  - `date` 2026-11-03 · 0.99
+- Box: "System One" model: one forward pass, no text generation, typed answers. An LLM is "System Two": it reasons and writes token by token.
+- Box: Cloudflare's test, extract step: Clairic 0.46 s, LLM 16.1 s. Open weights: 27B and 9B (Nov 2026).
+- Box (orange): Independent test: at 0.9 confidence, Clairic answered 73% of questions at 98% accuracy. Send the rest to an LLM.
 
-Three code panels on the same dataset (scikit-learn's breast-cancer set, as in the TabPFN-3 model card):
+### 04 What it actually means
 
-```python
-# XGBoost
-from xgboost import XGBClassifier
+- Title: **Then I read the blip**
+- Box: A foundation model is one model, trained once, used for many tasks. LLMs are foundation models for text. There are foundation models for tables too.
+- Three rows:
 
-clf = XGBClassifier()
-clf.fit(X_train, y_train)
-clf.predict_proba(X_test)
-```
+  | input | model | output |
+  |---|---|---|
+  | text | LLM | text |
+  | a document | extraction model (Clairic) | fields |
+  | **a table** | **tabular foundation model (TabPFN, TabFM)** | **predictions** |
 
-```python
-# TabPFN (Prior Labs)
-from tabpfn import TabPFNClassifier
+- Box: The blip is about the last row.
 
-clf = TabPFNClassifier()
-clf.fit(X_train, y_train)
-clf.predict_proba(X_test)
-```
+### 05 The job: fill in the blank column
 
-```python
-# TabICL (Inria)
-from tabicl import TabICLClassifier
+- Title: **The job: fill in the blank column**
+- The oil table.
+- Box: A past client: analysts read lab results from oil samples and chose a diagnosis code. Years of coded samples = rows with answers. A new sample = a row with a blank code.
+- Box: Today's tool: gradient-boosted trees (XGBoost, LightGBM, CatBoost). Fast, accurate. One model per question: new question → new features, new training.
 
-clf = TabICLClassifier()
-clf.fit(X_train, y_train)
-clf.predict_proba(X_test)
-```
+### 06 Same code
+
+- Title: **Looks like XGBoost**
+- Two code panels:
+
+  ```python
+  from xgboost import XGBClassifier
+
+  clf = XGBClassifier()
+  clf.fit(X_train, y_train)
+  clf.predict_proba(X_test)
+  ```
+
+  ```python
+  from tabpfn import TabPFNClassifier
+
+  clf = TabPFNClassifier()
+  clf.fit(X_train, y_train)
+  clf.predict_proba(X_test)
+  ```
 
 - Highlight: only the import line changes.
-- Small strip under the panels: also `TabFMClassifier` (Google), `LimiXPredictor`, `SAP_RPT_OSS_Classifier` · or SQL: `AI.PREDICT(...)` in BigQuery.
-- Box: All of them use the scikit-learn API. They drop into the pipelines you have.
+- Strip: also `TabICLClassifier` · `TabFMClassifier` · or SQL: `AI.PREDICT(...)` in BigQuery.
+- Box: In: a table of numbers and categories. Out: an answer and a probability for each blank row.
 
-### 05 Different inside
+### 07 Different inside
 
-Title options: **Different inside** · Same API, different machine · Works like an LLM · Training without training
+- Title: **Works like an LLM**
 
-Two columns, same three method calls, different meaning:
+  | | XGBoost | TabPFN |
+  |---|---|---|
+  | Before you start | Empty | Trained on millions of synthetic tables |
+  | `fit()` | **Trains:** builds trees from your rows | **Stores** your rows. No weights change |
+  | `predict()` | Runs the trees. CPU, very fast | Reads your rows + the new rows in one pass, like a prompt. GPU helps |
+  | Next dataset | Train a new model | Same model, new rows |
 
-| | XGBoost | TabPFN |
-|---|---|---|
-| Before you start | Empty. No knowledge. | Already trained on millions of synthetic tables. |
-| `fit()` | **Trains.** Builds trees from your rows. | **Stores your rows.** No weights change. |
-| `predict()` | Runs the trees. Very fast, CPU. | Reads stored rows + new rows in one forward pass, like a prompt. GPU helps. |
-| Next dataset | Train a new model. | Same model, new rows. |
+- Figure: S-101 to S-103 (with codes) + S-104, S-105 (blank) → one forward pass → S-104 DIRT 0.83 · S-105 NORMAL 0.91.
+- Box: Like an LLM prompt, but the prompt is a table. Fine-tuning is optional.
 
-- Figure: c-1001 to c-1003 (with answers) + c-1004, c-1005 (blank) → one forward pass → c-1004 churn 0.71 · c-1005 churn 0.12.
-- Box: Like an LLM prompt, but the prompt is a table.
+### 08 What's inside
 
-### 06 What's inside
-
-Title options: **What's inside** · How big is it? · Small for a foundation model · Millions, not billions
-
-- Log-scale bar, left to right:
-  - XGBoost on the demo data: **~700 numbers** (100 trees, 516 nodes; measured: 0.04 s fit on a laptop CPU)
+- Title: **Millions, not trillions**
+- Log-scale bar:
+  - XGBoost on a demo dataset: **~700 numbers** (100 trees; fit in 0.04 s on a CPU)
   - TabPFN v2: 7M
   - TabICLv2: 28M
   - TabPFN-3: 53M
   - LimiX-2: 400M
   - TabFM: ~1.6B
-  - Llama 3.1 (an open LLM): 405B
-- Box: XGBoost learns every number from your rows. TabPFN learned its numbers before it saw your data, from synthetic tables. It learns **nothing** from your rows: they are input, not training data.
-- Box: "Foundation" means trained once, used on any table. It does not mean huge. Most of these fit on one GPU.
-- Small print: An XGBoost model grows with the data. 1,000 deep trees can hold ~100,000 numbers. Still tiny.
+  - Llama 3.1, an open LLM: 405B
+- Box: XGBoost learns every number from your rows. TabPFN learned its numbers first, from synthetic tables. Your rows are input, not training data.
+- Box: "Foundation" means trained once, used on any table. It does not mean huge. Most fit on one GPU.
 
-Question this slide answers: *Do you post-train them?* Not by default. Optional fine-tuning exists (for example TabPFN's `FinetunedTabPFNClassifier`), for data that is far from the synthetic tables. Put one line on the slide: "Fine-tuning is optional."
+### 09 The models
 
-### 07 The models
+- Title: **Who makes them**
 
-Title options: **The models** · Who makes them · A new top model every few months
+  | model | from | first | size | learned from |
+  |---|---|---|---|---|
+  | TabPFN | Univ. Freiburg → Prior Labs | 2022 | 7M–53M | synthetic tables |
+  | TabICL | Inria | 2025 | 28M | synthetic tables |
+  | Mitra | Amazon | 2025 | 72M | synthetic tables |
+  | LimiX | Stable AI + Tsinghua | 2025 | 16M–400M | synthetic tables |
+  | SAP-RPT | SAP | 2025 | not stated | real tables |
+  | TabFM | Google | 2026 | ~1.6B | synthetic tables |
 
-| model | from | first | size | learned from | weights |
-|---|---|---|---|---|---|
-| TabPFN | Univ. Freiburg → Prior Labs (SAP) | 2022 | 26M → 7M (v2, 2025) → 53M (v3, 2026) | synthetic tables | v2 open; v2.5+ non-commercial; v4 API only |
-| TabICL | Inria | 2025 | 28M (v2, 2026) | synthetic tables | BSD-3 |
-| Mitra | Amazon | 2025 | 72M; v2 76M (2026) | synthetic tables | Apache 2.0 |
-| LimiX | Stable AI + Tsinghua | 2025 | 16M → 400M (v2, 2026) | synthetic tables | v1 Apache 2.0; v2 non-commercial |
-| ConTextTab / SAP-RPT | SAP | 2025 | not stated | **real** tables + column names | OSS v1 Apache 2.0; RPT commercial |
-| TabFM | Google | Jun 2026 | ~1.6B | synthetic tables | non-commercial; BigQuery |
+- Box: All are transformers, built from scratch for tables. Most never saw a real table in training.
+- Box: The LLM route exists: TabuLa-8B (2024) is Llama 3 8B tuned on 4M real tables. It reads ~32 example rows. Table-native models read up to millions.
+- Box (orange): Most new weights are non-commercial. Check the licence. Open for work: TabICL (BSD-3), Mitra (Apache 2.0).
 
-- Box: All are transformers. All are built from scratch for tables. None is an LLM fine-tuned on spreadsheets.
-- Box (small): The LLM route exists: TabuLa-8B (2024) is Llama 3 8B fine-tuned on 4M real tables. It reads about 32 example rows. The table-native models read up to millions.
-- Box (orange): Check the licence before you use one at work.
-
-### 08 Does it beat XGBoost?
+### 10 Does it beat XGBoost?
 
 - Bars (TabArena, snapshot Jul 2026): TabICLv2 ~1590 · tuned + ensembled LightGBM 1432.
-- Box: Every single model above the best tuned trees is a foundation model.
-- Box: TabICLv2 beat the best tuned trees on 40 of 51 datasets.
-- Box (orange) **Trees still win**: more than 100 features (FM won 1 of 6) · more rows (FM win rate 89% under 3k rows, 64% over 20k) · cheapest to serve on CPU.
-
-### 09 The other meaning: your own history
-
-- Figure: a card's transactions as tokens → transformer → one embedding per customer → fraud, credit, churn.
-- Results (company-reported):
-  - Stripe: card-testing detection on large merchants 59% → 97%.
-  - Nubank: nuFormer cut risk by 70% for the same approved population.
-  - Revolut PRAGMA: credit PR-AUC +130% (backtest). Anti-money-laundering −47%.
-- Box: This is what the Radar text describes. It needs billions of events and a platform team.
-
-### 10 ✂ Getting data into rows: Clairic
-
-Keep, shrink to one line on slide 12, or drop. If kept:
-
-- Left: fictional email. "Order A-31207 came cracked. I paid $412.50 on Nov 3."
-- Right: Clairic fields `order_id` A-31207 · `amount_paid` 412.50 · `date` 2026-11-03 → a new row in the table.
-- Box: Clairic reads documents. Tabular models read tables. LLMs write words.
+- Box: Every model above the best tuned trees is a foundation model. TabICLv2 won 40 of 51 datasets.
+- Box: The top spot changes every few months: TabFM (Jul), LimiX-2 (Sep), TabPFN-4 claims (Dec). Pick by licence and fit, not by rank.
+- Box (orange) **Trees still win**: more than 100 features · large tables · lowest cost on CPU.
 
 ### 11 What Thoughtworks says
 
 - Radar strip: TabPFN, Tools, Assess (Apr 2025) → Foundation models for structured data, Techniques, Assess (Nov 2026).
-- Box: Then: small tables, classification only.
-- Box: Now: 1M rows with open weights, 10M through an API. Regression too.
+- Box: Then: small tables, classification only. Now: 1M rows with open weights, 10M through an API. Regression too.
 - Box: Their reason: business insight without complex feature pipelines.
+- Box (small): The blip also covers models a company pretrains on its own transaction logs: Stripe, Nubank, Revolut. That needs billions of events.
 
 ### 12 Who it's for, and how to try it
 
-- **Good fit**: tables under ~100k rows and ~100 features · many small models (one per store, region or client) · a fast baseline before you build features · analysts who know SQL but not ML.
-- **Maybe not**: wide tables · per-row scoring on CPU at low latency · credit or insurance models that must be explained · production use of non-commercial weights.
+- **Good fit**: tables under ~100k rows and ~100 features · many small models (one per site, region or client) · a fast baseline before you build features · analysts who know SQL but not ML.
+- **Maybe not**: wide tables · per-row scoring on CPU at low latency · models that must be explained to a regulator · production use of non-commercial weights.
 - **Try it**: `pip install tabicl` · BigQuery `AI.PREDICT` (preview) · TabPFN API.
-- Box: Run a bake-off: same features, same holdout, your current model vs a foundation model.
+- Box: Run a bake-off: same rows, same holdout, your current model vs a foundation model.
 
 ### 13 Verdict
 
 - Bar: HOLD / ASSESS / TRIAL / ADOPT. Thoughtworks: Assess. Me: *TBD*.
+- Recap:
+  - LLMs write words.
+  - Extraction models read documents.
+  - Tabular foundation models read tables.
 - Closing line (see options).
 - dbirks.github.io/techradar/2026/foundation-models-for-structured-data/
 
-### ✂ Why not ask an LLM?
-
-- "Will c-1004 churn?" asked three times → three different answers.
-- Box: An LLM reads numbers as text tokens. The answer can change on each run. Each row costs a full generation.
-
 ## Options to choose from
 
-- **Subtitle:** Looks like XGBoost. Works like an LLM. · Fill in the blank column · In-context learning for tables · XGBoost has a new rival · Prompting with rows
-- **Closing line:** Try it on one model you already have. · Your next baseline might not need training. · Trees are not dead. They have company. · LLMs for words. These for numbers.
+- **Subtitle (slide 1):** Not the foundation models I expected · Looks like XGBoost. Works like an LLM. · Fill in the blank column · Foundation models, but small
+- **Slide 4 title:** Then I read the blip · What it actually means · Plot twist: tables · Foundation models for tables
+- **Slide 8 title:** Millions, not trillions · What's inside · How big is it? · Small for a foundation model
+- **Closing line:** Try it on one model you already have. · Your next baseline might not need training. · Trees are not dead. They have company. · Pick the right System One for the job.
+
+## Cut list, if over time
+
+1. Slide 9 (the models): keep one line of names on slide 8.
+2. Slide 7 figure: keep the table only.
+3. Slide 3: drop the independent-test box.
 
 ## Open decisions
 
-- Running example: churn table or anonymised oil-analysis table.
-- Keep Clairic (slide 10), shrink it to one line, or drop it.
 - Presenter verdict: Assess or Trial.
-- Demo: live notebook (TabICLv2 vs XGBoost) or captured output on slides 4 and 6.
+- Demo: live notebook (TabICLv2 vs XGBoost) or captured output on slides 6 and 8.
+- Check the oil-analysis example is anonymous enough (no client name, fictional values).
