@@ -47,3 +47,16 @@ Companion to [NOTES.md](NOTES.md) and the [December 11 field notes](2026-12-11-F
 ## Thoughtworks blip (Vol. 35, Nov 4, 2026)
 
 Adopt. Key exchange is the most urgent part because of harvest now, decrypt later. Three NIST standards final. Support is often present but needs upgrades or config changes. Key phrase: "mandate quantum-resilient cryptography for greenfield projects". ([Radar](https://www.thoughtworks.com/en-us/radar/techniques/post-quantum-cryptography))
+
+## Added Dec 18 for storyboard v3
+
+- **OpenSSH timeline:** PQ key agreement default since 9.0 (April 2022, sntrup761x25519-sha512); mlkem768x25519-sha256 added in 9.9 and default in 10.0 (April 2025). ([openssh.org/pq.html](https://www.openssh.org/pq.html)) 10.1 released Oct 6, 2025, and warns on non-PQ key agreement; `WarnWeakCrypto` turns it off per host. ([release notes](https://www.openssh.com/txt/release-10.1))
+- **Exact 10.1 warning** (from [gitlab#568265](https://gitlab.com/gitlab-org/gitlab/-/issues/568265) and openssh.org/pq.html):
+  ```
+  ** WARNING: connection is not using a post-quantum key exchange algorithm.
+  ** This session may be vulnerable to "store now, decrypt later" attacks.
+  ** The server may need to be upgraded. See https://openssh.com/pq.html
+  ```
+- **Self-hosted TLS defaults:** Caddy 2.10+ uses X25519MLKEM768 by default ([Cloudflare PQ support list](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)); Traefik negotiates PQ hybrids by default unless TLS options override curves ([Traefik docs](https://doc.traefik.io/traefik/security/tls-algorithms/)); nginx follows OpenSSL 3.5 defaults unless `ssl_ecdh_curve` is set.
+- **Ed25519 host key + hybrid key exchange (David's question):** the session key comes only from the key exchange. The host key signs the handshake to prove the server's identity; it does not hide anything. So recorded traffic stays safe even if Ed25519 is broken later. A classical host or user key is a risk only for an attacker who has a working quantum computer during the connection (impersonate the server, or compute your private key from your public key, which is often public, for example `github.com/<user>.keys`, and log in as you). OpenSSH's FAQ makes the same point: signatures have no "store now, decrypt later" risk; they must be replaced before quantum computers are practical.
+- **ML-DSA-44:** the 44 is the matrix shape (4 × 4 polynomials); ML-DSA-65 is 6 × 5, ML-DSA-87 is 8 × 7. ML-KEM-768: module rank 3 × 256 coefficients.

@@ -14,7 +14,6 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;touch-action
 .slide *{box-sizing:border-box}
 canvas.cv{position:absolute;left:0;top:0;width:960px;height:540px}
 .h{position:absolute;left:48px;top:48px;width:864px;margin:0;font-size:32px;line-height:40px;font-weight:600}
-.h.s{font-size:26px;line-height:34px}
 .box{position:absolute;background:var(--bg);border:3px solid var(--t);padding:14px 18px;font-size:13px;line-height:20px}
 .box.a{border-color:var(--acc)} .box.yb{border-color:var(--y)} .box.thin{border-width:2px;border-color:var(--line)}
 .box b{font-weight:600}
@@ -29,53 +28,44 @@ code{font-family:inherit;color:var(--code)}
 .dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--dim);transition:background .2s,border-color .2s}
 .dots span.on{background:var(--t);border-color:var(--t)}
 .li{padding-left:2ch;text-indent:-2ch}
-.chip{display:inline-block;border:2px solid var(--l);padding:2px 8px;margin:0 6px 8px 0;font-size:12px;line-height:16px;white-space:nowrap}
-.chip.g{border-color:var(--acc);color:var(--acc)} .chip.yv{border-color:var(--y);color:var(--y)}
 .strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
 .strip span.st{border:2px solid var(--t);padding:3px 8px}
 .hatch{background:repeating-linear-gradient(45deg,currentColor 0 1.5px,transparent 1.5px 6px)}
 .xhatch{background:repeating-linear-gradient(45deg,currentColor 0 1.2px,transparent 1.2px 6px),repeating-linear-gradient(-45deg,currentColor 0 1.2px,transparent 1.2px 6px)}
-.dither{background-image:radial-gradient(currentColor 1px,transparent 1.2px);background-size:5px 5px}
-/* tables as grids */
 .grid{position:absolute;display:grid;column-gap:16px;row-gap:0;font-size:12.5px;line-height:18px}
 .grid>span{padding:6px 0;border-bottom:1px solid var(--line)}
 .grid>span.th{font-size:11px;letter-spacing:.08em;color:var(--dim);border-bottom:none;padding-bottom:2px}
-.tag{display:inline-block;font-size:10.5px;line-height:14px;letter-spacing:.08em;padding:1px 6px;border:1.5px solid currentColor}
-/* 02 timeline */
-.tl{position:absolute;left:48px;width:864px;display:grid;grid-template-columns:72px 1fr;column-gap:20px;font-size:13px;line-height:19px}
-.tl .d{color:var(--dim);font-weight:600}
-/* 05 stamp */
-.stamp{position:absolute;color:var(--y);border:4px double var(--y);padding:4px 14px;font-size:28px;line-height:34px;font-weight:600;letter-spacing:.18em;transform:rotate(-9deg) scale(1.8);opacity:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+/* 02 news */
+.card{position:absolute;width:272px;height:150px;border:2px solid var(--l);padding:10px 12px;background:var(--bg)}
+.card .cap{margin-bottom:6px}
+.card .hl{font-size:13.5px;line-height:19px;font-weight:600;margin-bottom:6px}
+.card .bd{font-size:11.5px;line-height:17px;color:var(--dim)}
+.stamp{position:absolute;color:var(--y);border:4px double var(--y);padding:4px 14px;font-size:28px;line-height:34px;font-weight:600;letter-spacing:.18em;transform:rotate(-9deg) scale(1.8);opacity:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .15s;background:var(--bg)}
 .stamp.in{transform:rotate(-9deg) scale(1);opacity:.95}
 .stamp::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--bg) .9px,transparent 1.1px);background-size:4px 4px;opacity:.55}
-/* 07 qubits */
-.qb{position:absolute;bottom:0;width:36px;transition:height .6s cubic-bezier(.3,.9,.3,1),top .6s cubic-bezier(.3,.9,.3,1),background .3s;color:var(--acc)}
-/* 09 zoo */
+/* 06 cloud */
 #zoo .z{position:absolute;left:0;top:0;border:2px solid var(--t);background:var(--bg);color:var(--tx);padding:3px 10px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;will-change:transform}
 #zoo .z.cl{border-color:var(--y);color:var(--y)} #zoo .z.pq{border-color:var(--acc);color:var(--acc)} #zoo .z.sy{border-color:var(--l);color:var(--tx)}
-.rowl{position:absolute;left:48px;width:170px;font-size:11px;line-height:16px;letter-spacing:.08em;color:var(--dim)}
-/* 12 lanes */
-.lane{position:absolute;height:44px;border:2px solid currentColor;display:flex;align-items:center;padding:0 10px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden}
-/* 13 hybrid */
-.sec{position:absolute;height:40px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;transition:opacity .3s}
+.rowl{position:absolute;left:48px;width:180px;font-size:11px;line-height:16px;letter-spacing:.08em;color:var(--dim)}
+.rowl i{display:block;font-style:normal;letter-spacing:0;font-size:11px;color:var(--dim);opacity:.8}
+/* 08 hybrid */
+.sec{position:absolute;height:40px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}
 .sec .k{position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .sec.on .k{opacity:.35}
-.sec .kl{position:absolute;top:44px;left:0;width:100%;text-align:center;font-size:11px;font-weight:400;color:var(--dim);opacity:0;transition:opacity .3s}
-.sec.on .kl{opacity:1}
-.row4{display:grid;grid-template-columns:86px 86px 1fr;column-gap:10px;padding:6px 8px;font-size:12px;line-height:16px;border-left:3px solid transparent;transition:background .2s,border-color .2s}
+.sec .t{position:relative;background:var(--bg);padding:0 6px}
+.row4{display:grid;grid-template-columns:230px 230px 1fr;column-gap:10px;padding:6px 8px;font-size:12.5px;line-height:18px;border-left:3px solid transparent;transition:background .2s,border-color .2s}
 .row4.on{background:#ffffff0d;border-left-color:var(--acc)}
 .row4.on.bad{border-left-color:var(--y)}
-#key{transition:border-color .3s,color .3s}
-/* 14 hello */
+/* 09 hello */
 .msg{position:absolute;border:2px solid var(--t);padding:10px 12px;font-size:12px;line-height:18px;background:var(--bg)}
 .opt{opacity:0;transition:opacity .3s;position:absolute} .opt.on{opacity:1}
 /* rings */
 .ring{position:absolute;top:128px;width:208px;height:40px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
 .mk{position:absolute;width:14px;height:14px;border-radius:7px;border:2px solid var(--ink)}
-.sub{cursor:pointer}
-.panel{position:absolute;top:120px;width:204px;height:286px;border:3px solid var(--t);padding:12px 14px;font-size:12px;line-height:18px}
-.panel h3{margin:0 0 2px;font-size:14px;line-height:20px;font-weight:600}
+.panel{position:absolute;top:112px;height:290px;border:3px solid var(--t);padding:12px 14px;font-size:12.5px;line-height:19px}
+.panel h3{margin:0 0 2px;font-size:15px;line-height:20px;font-weight:600}
 .big{font-size:40px;line-height:48px;font-weight:600}
+.bar{height:20px;border:2px solid currentColor}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="three.min.js"></script>
@@ -88,381 +78,324 @@ code{font-family:inherit;color:var(--code)}
 <section class="slide" data-title="01 title" hidden>
   <canvas class="cv" width="960" height="540"></canvas>
   <div class="cap" style="position:absolute;left:48px;top:48px">WINTER 2026 · TECH RADAR</div>
-  <div style="position:absolute;left:48px;top:150px;font-size:56px;line-height:64px;font-weight:600">Post-quantum<br>cryptography</div>
-  <div class="box" style="left:48px;top:310px;width:420px;display:flex;flex-direction:column;gap:6px">
-    <span class="sub" id="subtitle" title="Click for another subtitle" style="font-size:15px;line-height:24px">Your SSH key is not your session key</span>
-    <span class="dim" style="font-size:12px;line-height:16px">Thoughtworks Radar: Adopt · 5 min</span>
-  </div>
+  <div style="position:absolute;left:48px;top:170px;font-size:56px;line-height:64px;font-weight:600">Post-quantum<br>cryptography</div>
+  <div class="dim" style="position:absolute;left:48px;top:318px;font-size:13px;line-height:20px">Thoughtworks Radar: Adopt · 5 min</div>
 </section>
 
-<!-- 02 december -->
-<section class="slide" data-title="02 december" hidden>
-  <h2 class="h">December, day by day</h2>
-  <div class="tl" style="top:116px;row-gap:12px">
-    <span class="d f" data-s="1">Nov 4</span><span class="f" data-s="1">Thoughtworks moves post-quantum cryptography to <b class="acc">Adopt</b>.</span>
-    <span class="d f" data-s="2">Nov 30</span><span class="f" data-s="2">Anthropic publishes four lattice papers. Unreleased Claude models found a new quantum algorithm.</span>
-    <span class="d f" data-s="3">Dec 2</span><span class="f" data-s="3">NSA: move national security systems to post-quantum crypto, <b>now</b>.<br><span class="dim">ONCD, NSA and CISA: recent AI advances could affect some of the crypto we use today.</span></span>
-    <span class="d f" data-s="4">Dec 2</span><span class="f" data-s="4">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back that guidance.</span>
-    <span class="d f" data-s="5">Dec 3</span><span class="f" data-s="5">Chrome: CA keys on ECDSA P-256 stop being trusted on <b class="yl">March 15, 2027</b>.<br><span class="dim">NIST: still confident in its post-quantum standards. A faster retirement plan for RSA and ECC is coming.</span></span>
-    <span class="d f" data-s="6">Dec 5</span><span class="f" data-s="6">OpenAI and Anthropic: our models found mathematical weaknesses in crypto in use today. Which algorithms: <b>not disclosed</b>. Our own deadline: first half of 2027.</span>
+<!-- 02 news -->
+<section class="slide" data-title="02 news" hidden>
+  <h2 class="h">In the news</h2>
+  <div class="card f" data-s="1" style="left:48px;top:108px">
+    <div class="cap">NOV 30 · ANTHROPIC</div>
+    <div class="hl">Claude finds a new quantum attack on lattices</div>
+    <div class="bd">It only works on keys much bigger than the ones in use. Anthropic still trusts ML-KEM and ML-DSA.</div>
   </div>
+  <div class="card f" data-s="2" style="left:344px;top:108px">
+    <div class="cap">DEC 2 · NSA</div>
+    <div class="hl">NSA advises immediate transition to post-quantum cryptography</div>
+    <div class="bd">For national security systems.</div>
+  </div>
+  <div class="card f" data-s="3" style="left:640px;top:108px">
+    <div class="cap">DEC 2 · JOINT STATEMENT</div>
+    <div class="hl">Tech companies back the US guidance</div>
+    <div class="bd">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support the move to post-quantum cryptography.</div>
+  </div>
+  <div class="card f" data-s="4" style="left:48px;top:276px">
+    <div class="cap">DEC 3 · GOOGLE CHROME</div>
+    <div class="hl">Chrome to stop trusting CAs with P-256 keys</div>
+    <div class="bd">From March 15, 2027. Many certificates chain through one of these CAs, github.com included.</div>
+  </div>
+  <div class="card f" data-s="5" style="left:344px;top:276px">
+    <div class="cap">DEC 5 · OPENAI AND ANTHROPIC</div>
+    <div class="hl">Joint statement: AI found weaknesses in crypto in use today</div>
+    <div class="bd">They did not say which algorithms. NIST's post-quantum standards are not affected.</div>
+  </div>
+  <div class="card f" data-s="6" style="left:640px;top:276px;border-color:var(--y)">
+    <div class="cap">UNCONFIRMED</div>
+    <div class="hl">“RSA-2048 is broken”</div>
+    <div class="bd">Nobody has shown this.</div>
+  </div>
+  <div class="stamp f" data-s="7" style="left:712px;top:368px">RUMOR</div>
 </section>
 
-<!-- 03 eight companies -->
-<section class="slide" data-title="03 eight companies" hidden>
-  <h2 class="h">Eight companies, two sentences</h2>
-  <div style="position:absolute;left:48px;top:120px;width:520px;font-size:16px;line-height:22px">
-    <span class="chip" style="font-size:15px;line-height:22px">Amazon</span><span class="chip" style="font-size:15px;line-height:22px">Anthropic</span><span class="chip" style="font-size:15px;line-height:22px">Apple</span><span class="chip" style="font-size:15px;line-height:22px">Cloudflare</span><span class="chip" style="font-size:15px;line-height:22px">Google</span><span class="chip" style="font-size:15px;line-height:22px">Microsoft</span><span class="chip" style="font-size:15px;line-height:22px">OpenAI</span><span class="chip" style="font-size:15px;line-height:22px">Oracle</span>
+<!-- 03 risk -->
+<section class="slide" data-title="03 risk" hidden>
+  <h2 class="h">What is the risk?</h2>
+  <div style="position:absolute;left:48px;top:108px;width:420px;font-size:17px;line-height:25px;font-weight:600">A large quantum computer can break RSA and elliptic-curve cryptography.</div>
+  <div style="position:absolute;left:48px;top:192px;width:420px;font-size:13px;line-height:20px">Most keys in use today are RSA or elliptic-curve keys: HTTPS, SSH, VPNs, code signing.</div>
+  <div class="grid" style="left:48px;top:252px;width:420px;grid-template-columns:220px 1fr">
+    <span class="yl">RSA</span><span class="yl">broken</span>
+    <span class="yl">X25519, Ed25519, ECDSA</span><span class="yl">broken</span>
+    <span>AES, ChaCha20</span><span>OK with 256-bit keys</span>
   </div>
-  <div class="box" style="left:48px;top:236px;width:520px;font-size:14px;line-height:22px">They “strongly support” the US guidance: move to the NIST post-quantum standards as soon as possible.<br><span class="dim">No algorithms. No deadline.</span></div>
-  <div class="f" data-s="1" style="position:absolute;left:600px;top:120px;width:312px">
-    <div class="cap" style="margin-bottom:10px">THE NEXT DAY, SOMEONE TESTED 20 OF THEIR PUBLIC HOSTS</div>
-    <div class="big acc">60 / 60</div>
-    <div style="font-size:13px;line-height:19px;margin-bottom:18px">connections used <code>X25519MLKEM768</code>, a post-quantum key exchange</div>
-    <div class="big yl">0 / 20</div>
-    <div style="font-size:13px;line-height:19px">showed a post-quantum certificate</div>
+  <div class="f" data-s="1" style="position:absolute;left:512px;top:108px;width:400px">
+    <div class="cap" style="margin-bottom:10px">HOW CLOSE IS IT?</div>
+    <div style="font-size:12.5px;line-height:18px;margin-bottom:6px">Largest quantum computers today: about <b>1,000</b> qubits</div>
+    <div class="bar xhatch acc" style="width:4px;margin-bottom:16px"></div>
+    <div style="font-size:12.5px;line-height:18px;margin-bottom:6px">To break RSA-2048: under <b>1,000,000</b> qubits, under a week <span class="dim">(Gidney, 2025 estimate)</span></div>
+    <div class="bar xhatch yl" style="width:400px"></div>
   </div>
-  <div class="box a f" data-s="2" style="left:48px;top:432px;width:864px;padding:10px 18px;font-size:15px;line-height:24px"><b>Key exchange: done. Identity: not yet.</b> <span class="dim">That is most of this talk.</span></div>
+  <div class="box thin f" data-s="2" style="left:512px;top:284px;width:400px;font-size:12.5px;line-height:19px">A quantum computer is not faster at everything. It is very fast at a few math problems. RSA and elliptic curves depend on two of them.</div>
+  <div class="box a f" data-s="3" style="left:48px;top:412px;width:864px;padding:10px 18px">In December, AI found new weaknesses in the crypto we use today. The deadline can come sooner than planned.</div>
 </section>
 
-<!-- 04 galactic -->
-<section class="slide" data-title="04 galactic" hidden>
-  <h2 class="h">The lattice papers: “galactic”</h2>
-  <div style="position:absolute;left:48px;top:116px;width:500px;font-size:14px;line-height:22px">
-    <div class="li" style="margin-bottom:8px">· Claude found a quantum algorithm for the lattice problems under <b class="acc">ML-KEM</b> and <b class="acc">ML-DSA</b>.</div>
-    <div class="li" style="margin-bottom:8px">· It is faster than known attacks, but only for keys far bigger than any in use.</div>
-    <div class="li">· The math is checked by a computer (Lean 4). A panel of cryptographers (CIRG) reviewed it before release.</div>
-  </div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:300px;width:864px">
-    <div class="cap" style="margin-bottom:8px">TO ATTACK THE SMALLEST STANDARD KEYS (CIRG ESTIMATE)</div>
-    <div style="display:flex;align-items:center;gap:12px"><div class="xhatch acc" style="width:600px;height:22px;border:2px solid var(--acc)"></div><span style="font-size:15px;font-weight:600" class="acc">&gt; 2<sup>1000</sup> quantum operations</span></div>
-    <div class="cap" style="margin:14px 0 8px">FOR SCALE: ATOMS IN THE OBSERVABLE UNIVERSE</div>
-    <div style="display:flex;align-items:center;gap:12px"><div class="hatch" style="width:159px;height:22px;border:2px solid var(--l);color:var(--l)"></div><span style="font-size:15px;font-weight:600">≈ 2<sup>266</sup></span></div>
-    <div class="sm dim" style="margin-top:8px">Bars show the exponent. Different things, only for scale.</div>
-  </div>
-  <div class="box a f" data-s="2" style="left:588px;top:116px;width:324px;font-size:13px;line-height:20px">NIST, the UK NCSC and the CIRG panel: keep moving to ML-KEM and ML-DSA.<br><span class="dim">This is separate from the Dec 5 findings. Those are about the crypto we use today.</span></div>
-</section>
-
-<!-- 05 what we know -->
-<section class="slide" data-title="05 what we know" hidden>
-  <h2 class="h">What we know</h2>
-  <div class="grid" style="left:48px;top:112px;width:864px;grid-template-columns:600px 1fr">
-    <span class="th">CLAIM</span><span class="th">STATUS</span>
-    <span>AI models found new weaknesses in crypto in use today</span><span><span class="tag acc">CONFIRMED</span> <span class="sm dim">labs + US government</span></span>
-    <span>Adversaries record encrypted traffic now, to decrypt later</span><span><span class="tag acc">CONFIRMED</span> <span class="sm dim">NSA</span></span>
-    <span>Which algorithms the new weaknesses affect</span><span><span class="tag" style="color:var(--l)">NOT DISCLOSED</span></span>
-    <span>256-bit elliptic curves (P-256, X25519, Ed25519) got weaker</span><span><span class="tag" style="color:var(--l)">PLAUSIBLE</span> <span class="sm dim">expert guesses</span></span>
-    <span>ML-KEM or ML-DSA is broken in practice</span><span><span class="tag" style="color:var(--l)">NO EVIDENCE</span></span>
-    <span class="f" data-s="1">RSA-2048 is broken</span><span class="f" data-s="1"><span class="tag yl">NOT VERIFIED</span></span>
-  </div>
-  <div class="stamp f" data-s="2" style="left:590px;top:326px">RUMOR</div>
-  <div class="box f" data-s="3" style="left:48px;top:420px;width:864px;padding:10px 18px">A policy change is not proof of a break. But everyone who knows more than we do moved their dates up.</div>
-</section>
-
-<!-- 06 harvest now -->
-<section class="slide" data-title="06 harvest now" hidden>
+<!-- 04 harvest now -->
+<section class="slide" data-title="04 harvest now" hidden>
   <canvas class="cv" width="960" height="540"></canvas>
   <h2 class="h">Harvest now, decrypt later</h2>
-  <div style="position:absolute;left:48px;top:112px;width:400px;font-size:14px;line-height:22px">Record encrypted traffic today. Store it. Decrypt it when the math or the hardware catches up.</div>
-  <div class="box f" data-s="1" style="left:48px;top:212px;width:400px;font-size:13px;line-height:20px">
-    <div style="font-size:22px;line-height:30px;font-weight:600;margin-bottom:6px">X + Y &gt; Z</div>
+  <div style="position:absolute;left:48px;top:112px;width:400px;font-size:14px;line-height:22px">An attacker records your encrypted traffic today and stores it. Later, with a quantum computer, they decrypt it.</div>
+  <div class="box f" data-s="1" style="left:48px;top:212px;width:400px;font-size:13px;line-height:20px">Data that must stay secret for 10 years or more is at risk now: health records, financial data, passwords, source code.</div>
+  <div class="box a f" data-s="2" style="left:48px;top:330px;width:400px;font-size:13px;line-height:20px">
+    <div style="font-size:20px;line-height:28px;font-weight:600;margin-bottom:4px">X + Y &gt; Z</div>
     <div><b>X</b> <span class="dim">years the data must stay secret</span></div>
     <div><b>Y</b> <span class="dim">years your migration takes</span></div>
-    <div><b>Z</b> <span class="dim">years until an attack works</span></div>
-    <div style="margin-top:6px">10 + 2 = 12. If an attack comes within 12 years, it matters today.</div>
+    <div><b>Z</b> <span class="dim">years until a quantum computer can break it</span></div>
   </div>
-  <div class="box a f" data-s="2" style="left:48px;top:412px;width:400px;font-size:12.5px;line-height:19px">A forged signature only works on a new connection or a new file. Old traffic can't be forged later. So <b>key exchange comes first</b>.</div>
 </section>
 
-<!-- 07 qubits -->
-<section class="slide" data-title="07 qubits" hidden>
-  <h2 class="h">A different kind of computer</h2>
-  <div class="box" style="left:48px;top:116px;width:260px;padding:10px 14px">
-    <b>A bit</b> is 0 or 1.<br><span class="dim">3 bits: one of 8 values.</span>
-  </div>
-  <div class="box a" style="left:48px;top:200px;width:260px;padding:10px 14px">
-    <b>A qubit</b> has an <b>amplitude</b> for 0 and for 1.<br><span class="dim">3 qubits: 8 amplitudes at the same time.<br>300 qubits: more amplitudes than atoms in the universe.</span>
-  </div>
-  <div class="box thin f" data-s="5" style="left:48px;top:356px;width:260px;padding:10px 14px;font-size:12.5px;line-height:19px">Not faster at everything. Only at problems with a hidden pattern, like the period of a repeating sequence. <b>That is how it breaks RSA.</b></div>
-  <div id="qcap" style="position:absolute;left:348px;top:116px;width:564px;font-size:14px;line-height:22px;font-weight:600;min-height:22px"></div>
-  <div id="qbars" style="position:absolute;left:348px;top:160px;width:564px;height:240px">
-    <div style="position:absolute;left:0;right:0;top:120px;border-top:1px dashed var(--dim)"></div>
-  </div>
-  <div class="sm dim f" data-s="3" style="position:absolute;left:348px;top:440px;width:564px">+½ and +½ add up. +½ and −½ cancel. Like noise-cancelling headphones.</div>
-</section>
-
-<!-- 08 quantum resistant -->
-<section class="slide" data-title="08 quantum resistant" hidden>
-  <h2 class="h">What “quantum resistant” means</h2>
-  <div class="grid" style="left:48px;top:112px;width:864px;grid-template-columns:250px 220px 190px 1fr">
-    <span class="th">ALGORITHMS</span><span class="th">HARD PROBLEM</span><span class="th">QUANTUM ATTACK</span><span class="th">WITH A BIG QUANTUM COMPUTER</span>
-    <span class="yl">RSA</span><span>factoring</span><span>Shor</span><span class="yl">broken</span>
-    <span class="yl">ECDSA, Ed25519, X25519</span><span>elliptic-curve discrete log</span><span>Shor</span><span class="yl">broken</span>
-    <span>AES, ChaCha20, SHA-2</span><span>try every key</span><span>Grover (√ speedup)</span><span>fine with 256-bit keys</span>
-    <span class="acc f" data-s="1">ML-KEM, ML-DSA</span><span class="f" data-s="1">lattices</span><span class="f" data-s="1">none known</span><span class="acc f" data-s="1">fine</span>
-    <span class="acc f" data-s="1">SLH-DSA</span><span class="f" data-s="1">hash functions</span><span class="f" data-s="1">Grover only</span><span class="acc f" data-s="1">fine</span>
-  </div>
-  <div class="box a f" data-s="2" style="left:48px;top:352px;width:520px">Quantum resistant: no known quantum algorithm does much better than a normal computer.</div>
-  <div class="box thin f" data-s="3" style="left:592px;top:352px;width:320px;font-size:12px;line-height:18px">RSA-2048 estimate: under 1 million noisy qubits, under a week <span class="dim">(Gidney, 2025)</span>.<br>Largest machines today: hundreds to thousands.</div>
-</section>
-
-<!-- 09 the names -->
-<section class="slide" data-title="09 the names" hidden>
-  <h2 class="h">So many names</h2>
-  <div class="cap f yl" data-s="2" style="position:absolute;left:240px;top:116px">CLASSICAL</div>
-  <div class="cap f acc" data-s="2" style="position:absolute;left:600px;top:116px">POST-QUANTUM</div>
-  <div class="rowl f" data-s="1" style="top:160px">KEY EXCHANGE</div>
-  <div class="rowl f" data-s="1" style="top:260px">SIGNATURES</div>
-  <div class="rowl f" data-s="1" style="top:360px">ENCRYPTING DATA</div>
-  <div class="sm dim f" data-s="2" style="position:absolute;left:240px;top:396px">The same in both worlds. 256-bit keys.</div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:236px;width:864px;border-top:1px solid var(--line)"></div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:336px;width:864px;border-top:1px solid var(--line)"></div>
-  <div id="zoo" style="position:absolute;left:0;top:0;width:960px;height:540px"></div>
-  <div class="box a f" data-s="2" style="left:48px;top:440px;width:864px;padding:10px 18px">Three jobs. Two of them change.</div>
-</section>
-
-<!-- 10 new names -->
-<section class="slide" data-title="10 new names" hidden>
-  <h2 class="h">New names, old names</h2>
-  <div class="grid" style="left:48px;top:112px;width:864px;grid-template-columns:200px 120px 190px 1fr">
-    <span class="th">COMPETITION NAME</span><span class="th">NIST NAME</span><span class="th">STANDARD</span><span class="th">JOB</span>
-    <span class="dim">CRYSTALS-Kyber</span><span class="acc"><b>ML-KEM</b></span><span>FIPS 203 · Aug 2024</span><span>key exchange</span>
-    <span class="dim">CRYSTALS-Dilithium</span><span class="acc"><b>ML-DSA</b></span><span>FIPS 204 · Aug 2024</span><span>signatures</span>
-    <span class="dim">SPHINCS+</span><span class="acc"><b>SLH-DSA</b></span><span>FIPS 205 · Aug 2024</span><span>signatures, hash-based</span>
-    <span class="dim">Falcon</span><span class="acc"><b>FN-DSA</b></span><span>FIPS 206 · draft</span><span>signatures, smaller</span>
-    <span class="dim">HQC</span><span class="acc"><b>HQC</b></span><span>selected Mar 2025</span><span>key exchange, backup to ML-KEM</span>
-  </div>
-  <div class="box f" data-s="1" style="left:48px;top:348px;width:520px;font-size:12.5px;line-height:20px">
-    <div><b>ML</b> <span class="dim">module lattice</span> · <b>SLH</b> <span class="dim">stateless hash</span></div>
-    <div><b>KEM</b> <span class="dim">key encapsulation mechanism</span></div>
-    <div><b>DSA</b> <span class="dim">digital signature algorithm</span></div>
-  </div>
-  <div class="box a f" data-s="2" style="left:592px;top:348px;width:320px;font-size:12.5px;line-height:20px">The 768 in ML-KEM-768 is not a key length. The secret has 3 × 256 numbers.</div>
-</section>
-
-<!-- 11 bets -->
-<section class="slide" data-title="11 bets" hidden>
-  <h2 class="h">What each one bets on</h2>
-  <div class="panel" style="left:48px;border-color:var(--y)">
+<!-- 05 rsa, curves, lattices -->
+<section class="slide" data-title="05 hard problems" hidden>
+  <h2 class="h">RSA, elliptic curves and lattices</h2>
+  <div class="panel" style="left:48px;width:250px;border-color:var(--y)">
     <h3 class="yl">RSA</h3>
-    <div class="sm dim" style="margin-bottom:14px">factoring</div>
-    <div style="font-size:14px;line-height:24px">61 × 53 = 3233 <span class="dim">easy</span><br>3233 = ? × ? <span class="dim">hard</span></div>
-    <div class="sm dim" style="margin-top:14px">A real RSA-2048 number has 617 digits.</div>
+    <div class="sm dim" style="margin-bottom:16px">factoring</div>
+    <div style="font-size:15px;line-height:26px">61 × 53 = 3233</div>
+    <div class="sm dim" style="margin-bottom:10px">easy</div>
+    <div style="font-size:15px;line-height:26px">3233 = ? × ?</div>
+    <div class="sm dim" style="margin-bottom:16px">hard</div>
+    <div class="sm dim">An RSA-2048 number has 617 digits.</div>
   </div>
-  <div class="panel" style="left:268px;border-color:var(--y)">
+  <div class="panel" style="left:314px;width:250px;border-color:var(--y)">
     <h3 class="yl">Elliptic curves</h3>
-    <div class="sm dim" style="margin-bottom:6px">ECDSA · Ed25519 · X25519</div>
-    <svg id="ec" width="172" height="104" viewBox="0 0 172 104" style="display:block;margin:2px 0 4px"></svg>
-    <div style="font-size:12.5px;line-height:18px">Given P and Q, find k.</div>
-    <div class="sm dim" style="margin-top:6px">ECDSA and Ed25519 make the same bet on different curves.</div>
+    <div class="sm dim" style="margin-bottom:4px">X25519 · Ed25519 · ECDSA</div>
+    <svg id="ec" width="216" height="112" viewBox="0 0 216 112" style="display:block;margin:4px 0 6px"></svg>
+    <div>Start at point P. Add P to itself k times to get Q.</div>
+    <div style="margin-top:6px">Find k from P and Q: <b>hard</b>.</div>
   </div>
-  <div class="panel" style="left:488px;border-color:var(--acc)">
+  <div class="panel" style="left:580px;width:332px;border-color:var(--acc)">
     <h3 class="acc">Lattices</h3>
-    <div class="sm dim" style="margin-bottom:6px">ML-KEM · ML-DSA</div>
-    <svg id="lat" width="172" height="104" viewBox="0 0 172 104" style="display:block;margin:2px 0 4px"></svg>
-    <div style="font-size:12.5px;line-height:18px">Find the grid point nearest to ×.</div>
-    <div class="sm dim" style="margin-top:6px">2 dimensions: easy. ML-KEM-768: 768. Small random noise hides the answer.</div>
+    <div class="sm dim" style="margin-bottom:4px">ML-KEM · ML-DSA</div>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <svg id="lat" width="120" height="112" viewBox="0 0 120 112" style="display:block;margin:4px 0 6px;flex:none"></svg>
+      <div style="font-size:12px;line-height:18px;margin-top:6px">
+        <div><code>A·s = b</code></div><div class="sm dim" style="margin-bottom:8px">easy: school algebra</div>
+        <div><code>A·s + e = b</code></div><div class="sm dim">hard: <b class="acc">e</b> is a little random noise</div>
+      </div>
+    </div>
+    <div style="font-size:12px;line-height:18px">The noise moves the answer off the grid. To find <code>s</code>, you must find the nearest grid point. Easy in 2 dimensions. ML-KEM-768 uses 768.</div>
   </div>
-  <div class="panel" style="left:708px;border-color:var(--acc)">
-    <h3 class="acc">Hashes</h3>
-    <div class="sm dim" style="margin-bottom:14px">SLH-DSA</div>
-    <div style="font-size:12.5px;line-height:19px">Only bets on the hash function (SHA-2 or SHAKE).</div>
-    <div class="sm dim" style="margin-top:14px">The safest bet, but big: a 7,856-byte signature. Ed25519: 64 bytes.</div>
-  </div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:422px;width:864px;display:flex;gap:16px;font-size:13px;font-weight:600">
-    <span class="yl" style="width:204px;text-align:center">Shor: broken</span><span class="yl" style="width:204px;text-align:center">Shor: broken</span><span class="acc" style="width:204px;text-align:center">no known attack</span><span class="acc" style="width:204px;text-align:center">no known attack</span>
+  <div class="f" data-s="1" style="position:absolute;left:48px;top:416px;width:864px;font-size:13px;font-weight:600">
+    <span class="yl" style="position:absolute;left:0;width:250px;text-align:center">Shor's algorithm breaks it</span>
+    <span class="yl" style="position:absolute;left:266px;width:250px;text-align:center">Shor's algorithm breaks it</span>
+    <span class="acc" style="position:absolute;left:532px;width:332px;text-align:center">No known quantum attack</span>
   </div>
 </section>
 
-<!-- 12 three jobs -->
-<section class="slide" data-title="12 three jobs" hidden>
-  <h2 class="h">One connection, three jobs</h2>
-  <div class="rowl" style="top:146px">ESTABLISH A SECRET</div>
-  <div class="rowl" style="top:226px">PROVE WHO YOU ARE</div>
-  <div class="rowl" style="top:306px">ENCRYPT THE DATA</div>
-  <div class="lane f acc" data-s="1" style="left:228px;top:134px;width:170px"><span class="xhatch" style="position:absolute;inset:0;opacity:.18"></span>X25519MLKEM768</div>
-  <div class="sm f" data-s="1" style="position:absolute;left:412px;top:148px;width:500px">→ both sides get the same 32-byte secret. <span class="dim">Nothing secret crosses the wire.</span></div>
-  <div class="lane f yl" data-s="2" style="left:398px;top:214px;width:170px"><span class="hatch" style="position:absolute;inset:0;opacity:.18"></span>certificate · ECDSA</div>
-  <div class="sm f" data-s="2" style="position:absolute;left:582px;top:228px;width:330px">→ a signature proves it's really the server. <span class="dim">Still classical.</span></div>
-  <div class="lane f" data-s="3" style="left:568px;top:294px;width:344px;color:var(--t)"><span class="dither" style="position:absolute;inset:0;opacity:.12"></span>AES-GCM · every byte, all session</div>
-  <div style="position:absolute;left:228px;top:362px;width:684px;border-top:2px solid var(--line)"></div>
-  <div class="sm dim" style="position:absolute;left:228px;top:368px">handshake: a few ms</div>
-  <div class="sm dim" style="position:absolute;left:568px;top:368px">the session: minutes to hours</div>
-  <div class="box a f" data-s="4" style="left:48px;top:412px;width:520px">ML-KEM never touches your data. It agrees on the key that AES uses.</div>
-  <div class="box thin f" data-s="4" style="left:592px;top:412px;width:320px;font-size:12px;line-height:18px">In SSH: <code>KexAlgorithms</code> · <code>HostKey</code> and your key · <code>Ciphers</code></div>
+<!-- 06 old and new algorithms -->
+<section class="slide" data-title="06 algorithms" hidden>
+  <h2 class="h">Old and new algorithms</h2>
+  <div class="cap f yl" data-s="2" style="position:absolute;left:240px;top:116px">TODAY</div>
+  <div class="cap f acc" data-s="2" style="position:absolute;left:600px;top:116px">POST-QUANTUM</div>
+  <div class="rowl f" data-s="1" style="top:152px">KEY EXCHANGE<i>agree on a secret key</i></div>
+  <div class="rowl f" data-s="1" style="top:252px">SIGNATURES<i>prove who you are</i></div>
+  <div class="rowl f" data-s="1" style="top:352px">ENCRYPTING DATA<i>uses the secret key</i></div>
+  <div class="f" data-s="1" style="position:absolute;left:48px;top:228px;width:864px;border-top:1px solid var(--line)"></div>
+  <div class="f" data-s="1" style="position:absolute;left:48px;top:328px;width:864px;border-top:1px solid var(--line)"></div>
+  <div id="zoo" style="position:absolute;left:0;top:0;width:960px;height:540px"></div>
+  <div class="box a f" data-s="2" style="left:48px;top:430px;width:864px;padding:10px 18px">Encrypting data stays the same. Key exchange and signatures change.</div>
 </section>
 
-<!-- 13 hybrid -->
-<section class="slide" data-title="13 hybrid" hidden>
-  <h2 class="h">Hybrid: an attacker must break both</h2>
-  <div class="sec yl" data-on="1 3" style="left:48px;top:130px;width:150px"><span class="k xhatch"></span><span style="position:relative;background:var(--bg);padding:0 6px">X25519 · 32 B</span><span class="kl">attacker has it</span></div>
-  <div class="sec acc" data-on="2 3" style="left:48px;top:206px;width:150px"><span class="k xhatch"></span><span style="position:relative;background:var(--bg);padding:0 6px">ML-KEM · 32 B</span><span class="kl">attacker has it</span></div>
-  <svg width="70" height="120" style="position:absolute;left:198px;top:130px"><path d="M2 20 H30 V58 H66 M2 96 H30 V58" fill="none" stroke="var(--dim)" stroke-width="2"/></svg>
-  <div class="sec" style="left:268px;top:168px;width:110px;color:var(--t)">64 B</div>
-  <svg width="40" height="20" style="position:absolute;left:378px;top:178px"><path d="M2 10 H36 M28 3 L36 10 L28 17" fill="none" stroke="var(--dim)" stroke-width="2"/></svg>
-  <div class="sec" style="left:418px;top:168px;width:80px;color:var(--t)">KDF</div>
-  <svg width="40" height="20" style="position:absolute;left:498px;top:178px"><path d="M2 10 H36 M28 3 L36 10 L28 17" fill="none" stroke="var(--dim)" stroke-width="2"/></svg>
-  <div class="sec" id="key" style="left:538px;top:168px;width:130px;color:var(--acc)">AES key</div>
-  <div style="position:absolute;left:48px;top:290px;width:600px">
-    <div class="row4 cap" style="padding-top:0"><span>X25519</span><span>ML-KEM</span><span>YOUR TRAFFIC</span></div>
-    <div class="row4" data-on="0"><span>safe</span><span>safe</span><span class="acc">safe</span></div>
-    <div class="row4" data-on="1"><span class="yl">broken</span><span>safe</span><span class="acc">safe</span></div>
-    <div class="row4" data-on="2"><span>safe</span><span class="yl">broken</span><span class="acc">safe</span></div>
-    <div class="row4 bad" data-on="3"><span class="yl">broken</span><span class="yl">broken</span><span class="yl">readable</span></div>
+<!-- 07 names -->
+<section class="slide" data-title="07 names" hidden>
+  <h2 class="h">What the names mean</h2>
+  <div class="grid" style="left:48px;top:104px;width:864px;grid-template-columns:110px 430px 1fr">
+    <span class="th">NAME</span><span class="th">STANDS FOR</span><span class="th">NOTES</span>
+    <span class="acc"><b>ML-KEM</b></span><span>Module-Lattice-Based Key-Encapsulation Mechanism</span><span>FIPS 203, Aug 2024 <span class="dim">· was Kyber</span></span>
+    <span class="acc"><b>ML-DSA</b></span><span>Module-Lattice-Based Digital Signature Algorithm</span><span>FIPS 204, Aug 2024 <span class="dim">· was Dilithium</span></span>
+    <span class="yl"><b>X25519</b></span><span>Diffie-Hellman key exchange on Curve25519</span><span>key exchange today</span>
+    <span class="yl"><b>Ed25519</b></span><span>Edwards-curve signatures on Curve25519</span><span>signatures today</span>
   </div>
-  <div class="box f" data-s="4" style="left:680px;top:130px;width:232px;font-size:12.5px;line-height:19px">Knowing half of the 64 bytes tells you nothing about the key.<br><br><span class="dim">Partner for key exchange: <b>X25519</b>. Ed25519 is its cousin that signs.</span></div>
-  <div class="box a f" data-s="5" style="left:680px;top:330px;width:232px;font-size:12.5px;line-height:19px"><b>Signatures:</b> a composite key (ML-DSA + Ed25519) needs both to check out.<br><span class="dim">Two separate keys in <code>authorized_keys</code>: either one gets in.</span></div>
+  <div class="sm dim" style="position:absolute;left:48px;top:282px">Coming later: FN-DSA (smaller signatures) and HQC (a backup for ML-KEM).</div>
+  <div class="box f" data-s="1" style="left:48px;top:316px;width:420px;font-size:12.5px;line-height:19px">
+    <div class="cap" style="margin-bottom:4px">THE NUMBERS</div>
+    <div class="li">· <b>ML-KEM-768</b>: the secret is 3 × 256 numbers. Sizes: 512, 768, 1024.</div>
+    <div class="li">· <b>ML-DSA-44</b>: the key uses a 4 × 4 grid of polynomials. Sizes: 44, 65, 87.</div>
+    <div class="li dim">· Bigger is stronger, but slower and larger.</div>
+  </div>
+  <div class="box a f" data-s="2" style="left:492px;top:316px;width:420px;font-size:12.5px;line-height:19px">
+    <div class="cap" style="margin-bottom:4px">NAMES YOU WILL SEE</div>
+    <div><code class="acc">X25519MLKEM768</code> <span class="dim">TLS key exchange</span></div>
+    <div><code class="acc">mlkem768x25519-sha256</code> <span class="dim">SSH key exchange</span></div>
+    <div><code class="acc">ssh-mldsa44-ed25519</code> <span class="dim">SSH key</span></div>
+    <div style="margin-top:4px">Each one is two algorithms together.</div>
+  </div>
 </section>
 
-<!-- 14 browser -->
-<section class="slide" data-title="14 browser" hidden>
-  <h2 class="h">Your browser already does this</h2>
-  <div class="msg" style="left:48px;top:116px;width:400px">
-    <div class="cap" style="margin-bottom:4px">CLIENTHELLO · from Chrome</div>
-    <div>groups: <span class="acc">X25519MLKEM768</span>, X25519, P-256, P-384</div>
-    <div>key shares: <span class="acc">X25519MLKEM768</span> <span class="dim">1,216 B</span> · X25519 <span class="dim">32 B</span></div>
+<!-- 08 hybrid -->
+<section class="slide" data-title="08 hybrid" hidden>
+  <h2 class="h">Hybrid: you have to break both</h2>
+  <div class="rowl" style="top:122px">KEY EXCHANGE</div>
+  <div class="sec yl" data-on="1 3" style="left:228px;top:110px;width:150px"><span class="k xhatch"></span><span class="t">X25519</span></div>
+  <div style="position:absolute;left:386px;top:118px;font-size:16px" class="dim">+</div>
+  <div class="sec acc" data-on="2 3" style="left:408px;top:110px;width:150px"><span class="k xhatch"></span><span class="t">ML-KEM-768</span></div>
+  <div style="position:absolute;left:576px;top:120px;font-size:13px;line-height:20px">→ one secret key</div>
+  <div class="rowl" style="top:184px">SSH KEY</div>
+  <div class="sec yl" data-on="1 3" style="left:228px;top:172px;width:150px"><span class="k xhatch"></span><span class="t">Ed25519</span></div>
+  <div style="position:absolute;left:386px;top:180px;font-size:16px" class="dim">+</div>
+  <div class="sec acc" data-on="2 3" style="left:408px;top:172px;width:150px"><span class="k xhatch"></span><span class="t">ML-DSA-44</span></div>
+  <div style="position:absolute;left:576px;top:182px;font-size:13px;line-height:20px">→ both signatures must be valid</div>
+  <div style="position:absolute;left:48px;top:248px;width:864px">
+    <div class="row4 cap" style="padding-top:0"><span>ELLIPTIC CURVE</span><span>LATTICE</span><span>RESULT</span></div>
+    <div class="row4" data-on="1"><span class="yl">broken by a quantum computer</span><span>holds</span><span class="acc">safe</span></div>
+    <div class="row4" data-on="2"><span>holds</span><span class="yl">a flaw is found</span><span class="acc">safe</span></div>
+    <div class="row4 bad" data-on="3"><span class="yl">broken</span><span class="yl">broken</span><span class="yl">not safe</span></div>
   </div>
-  <svg width="56" height="20" style="position:absolute;left:454px;top:150px"><path d="M2 10 H60 M52 3 L60 10 L52 17" fill="none" stroke="var(--dim)" stroke-width="2"/></svg>
-  <div class="msg" style="left:516px;top:116px;width:396px;height:76px">
-    <div class="cap" style="margin-bottom:4px">SERVERHELLO · the server picks</div>
-    <div class="opt" data-on="1" style="left:12px;top:30px">group: <b class="acc">X25519MLKEM768</b> <span class="dim">· new server</span></div>
-    <div class="opt" data-on="2 3 4" style="left:12px;top:30px">group: <b class="yl">X25519</b> <span class="dim">· older server. Still TLS 1.3.</span></div>
+  <div class="box a f" data-s="4" style="left:48px;top:392px;width:864px">Why keep the elliptic curve? ML-KEM and ML-DSA are new. If someone finds a flaw in them, X25519 and Ed25519 still protect you.</div>
+</section>
+
+<!-- 09 tls negotiation -->
+<section class="slide" data-title="09 tls negotiation" hidden>
+  <h2 class="h">TLS: how the key exchange is chosen</h2>
+  <div style="position:absolute;left:48px;top:104px;width:864px;font-size:13px;line-height:20px">The client lists what it supports. The server picks the best option it also supports.</div>
+  <div class="msg" style="left:48px;top:144px;width:400px">
+    <div class="cap" style="margin-bottom:4px">CLIENT HELLO · Chrome</div>
+    <div><span class="acc">X25519MLKEM768</span>, X25519, P-256, P-384</div>
   </div>
-  <div class="f" data-s="3" style="position:absolute;left:48px;top:224px;width:864px;display:flex;gap:24px">
-    <div style="width:420px"><div class="big acc">52%</div><div style="font-size:13px;line-height:19px">of TLS handshakes from Firefox already use post-quantum key exchange <span class="dim">(Mozilla, Dec 3)</span></div></div>
+  <svg width="56" height="20" style="position:absolute;left:454px;top:160px"><path d="M2 10 H52 M44 3 L52 10 L44 17" fill="none" stroke="var(--dim)" stroke-width="2"/></svg>
+  <div class="msg" style="left:516px;top:144px;width:396px;height:62px">
+    <div class="cap" style="margin-bottom:4px">SERVER HELLO</div>
+    <div class="opt" data-on="1" style="left:12px;top:30px"><b class="acc">X25519MLKEM768</b> <span class="dim">· up-to-date server</span></div>
+    <div class="opt" data-on="2 3 4" style="left:12px;top:30px"><b class="yl">X25519</b> <span class="dim">· older server, still TLS 1.3</span></div>
+  </div>
+  <div class="f" data-s="3" style="position:absolute;left:48px;top:236px;width:864px;display:flex;gap:24px">
+    <div style="width:420px"><div class="big acc">52%</div><div style="font-size:13px;line-height:19px">of Firefox TLS connections use post-quantum key exchange <span class="dim">(Mozilla, Dec 3)</span></div></div>
     <div style="width:420px"><div class="big acc">73%</div><div style="font-size:13px;line-height:19px">of human traffic to Cloudflare <span class="dim">(Cloudflare, Dec 3)</span></div></div>
   </div>
-  <div class="box a f" data-s="4" style="left:48px;top:356px;width:864px">
-    <b>Check the group, not the TLS version.</b> <span class="dim">Chrome: DevTools → Security. Or, with OpenSSL 3.5:</span>
-<pre style="margin-top:6px">openssl s_client -connect example.com:443 -tls1_3 -groups X25519MLKEM768 -brief &lt;/dev/null
+  <div class="box a f" data-s="4" style="left:48px;top:364px;width:864px">
+    <b>TLS 1.3 alone does not mean post-quantum.</b> Check the key exchange group. In Chrome: DevTools → Security. Or, with OpenSSL 3.5:
+<pre style="margin-top:6px">openssl s_client -connect example.com:443 -groups X25519MLKEM768 -brief &lt;/dev/null
 <span class="yc"># Negotiated TLS1.3 group: X25519MLKEM768</span></pre>
   </div>
 </section>
 
-<!-- 15 laptop -->
-<section class="slide" data-title="15 laptop" hidden>
-  <h2 class="h">On your laptop: SSH</h2>
-  <div style="position:absolute;left:48px;top:112px;width:864px" class="strip">
-    <span class="st">9.0 · 2022<br><span class="sm dim">sntrup761 hybrid, default</span></span><i data-ic="right" class="sm"></i>
-    <span class="st">9.9<br><span class="sm dim">adds ML-KEM</span></span><i data-ic="right" class="sm"></i>
-    <span class="st" style="border-color:var(--acc)">10.0 · Apr 2025<br><span class="sm dim">ML-KEM hybrid, default</span></span><i data-ic="right" class="sm"></i>
-    <span class="st">10.1<br><span class="sm dim">warns when it's not used</span></span>
+<!-- 10 apps we host -->
+<section class="slide" data-title="10 apps we host" hidden>
+  <h2 class="h">TLS: apps we host</h2>
+  <div class="grid" style="left:48px;top:104px;width:864px;grid-template-columns:240px 270px 1fr">
+    <span class="th">CLOUD</span><span class="th">POST-QUANTUM KEY EXCHANGE</span><span class="th">WHAT TO DO</span>
+    <span>AWS CloudFront</span><span>all TLS policies, Sep 2025</span><span class="acc">nothing</span>
+    <span>AWS ALB and NLB</span><span>new PQ policies, Nov 2025</span><span class="yl">select a <code class="yl">…-PQ-2025-09</code> policy</span>
+    <span>Azure Front Door</span><span>default, Nov 2026</span><span class="acc">nothing</span>
+    <span>Azure App Service, Functions</span><span>Dec 2026, still rolling out</span><span class="acc">nothing</span>
+    <span>GCP Application LB</span><span>supported</span><span>check it</span>
   </div>
-  <div style="position:absolute;left:48px;top:182px;width:420px;font-size:13px;line-height:20px">OpenSSH 9.0 or newer on both ends? You've had post-quantum key exchange for years.</div>
-  <div class="box" style="left:48px;top:240px;width:420px;padding:10px 14px">
-<pre>ssh -v you@server 2>&amp;1 | grep 'kex: algorithm'
-<span class="acc">debug1: kex: algorithm: mlkem768x25519-sha256</span></pre>
+  <div class="box f" data-s="1" style="left:48px;top:306px;width:420px;font-size:12.5px;line-height:19px">
+    <div class="cap" style="margin-bottom:4px">SELF-HOSTED: ON BY DEFAULT IN</div>
+    <div class="li">· nginx with OpenSSL 3.5 or later</div>
+    <div class="li">· Caddy 2.10 or later</div>
+    <div class="li">· Traefik built with Go 1.24 or later</div>
   </div>
-  <div class="box thin f" data-s="2" style="left:492px;top:182px;width:420px;font-size:12.5px;line-height:19px">
-    <div class="li">· <b>GitHub</b>: ML-KEM since Oct 14, 2026</div>
-    <div class="li">· <b>Azure DevOps</b>: classical only <span class="dim">(May 2026)</span></div>
-    <div class="li">· <b>Browsers</b>: up to date means done</div>
-  </div>
-  <div class="box f yb" data-s="1" style="left:48px;top:316px;width:864px;padding:12px 16px;font-size:12.5px;line-height:19px">
-    <b class="yl">macOS:</b> OpenSSH 10.5, but Apple's <code>/etc/ssh/crypto.conf</code> puts a classical one first:
-<pre style="margin:4px 0 8px;font-size:12px;line-height:18px" class="yl">KexAlgorithms ^ecdh-sha2-nistp256</pre>
-    Fix it in <code>~/.ssh/config</code>:
-<pre style="margin-top:4px;font-size:12px;line-height:18px" class="acc">KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com</pre>
-  </div>
+  <div class="box a f" data-s="2" style="left:492px;top:306px;width:420px;font-size:12.5px;line-height:19px">Each hop is a separate TLS connection. Browser to Front Door can be post-quantum while Front Door to your app is not.</div>
 </section>
 
-<!-- 16 apps we serve -->
-<section class="slide" data-title="16 apps we serve" hidden>
-  <h2 class="h">Apps we serve</h2>
-  <div class="grid" style="left:48px;top:108px;width:864px;grid-template-columns:230px 290px 1fr">
-    <span class="th">SERVICE</span><span class="th">POST-QUANTUM KEY EXCHANGE</span><span class="th">WHAT YOU DO</span>
-    <span>AWS CloudFront</span><span>all TLS policies · Sep 2025</span><span class="acc">nothing</span>
-    <span>AWS ALB / NLB</span><span>new PQ policies · Nov 2025</span><span class="yl" style="font-size:11px">pick <code class="yl">…TLS13-1-2-Res-PQ-2025-09</code></span>
-    <span>Azure Front Door</span><span>default · Nov 2026</span><span class="acc">nothing</span>
-    <span>Azure App Service, Functions</span><span>GA Dec 2026, still rolling out</span><span class="acc">nothing</span>
-    <span>GCP Application LB</span><span>X25519MLKEM768</span><span>check it</span>
-  </div>
-  <div class="f" data-s="1" style="position:absolute;left:48px;top:340px;width:864px">
-    <div class="cap" style="margin-bottom:8px">EVERY HOP IS ITS OWN HANDSHAKE</div>
-    <div class="strip">
-      <span class="st" style="border-color:var(--acc)">browser</span><span class="acc">━━ PQ ━━</span>
-      <span class="st">Front Door / CloudFront</span><span class="yl">━━ ? ━━</span>
-      <span class="st">load balancer</span><span class="yl">━━ ? ━━</span>
-      <span class="st">app</span><span class="yl">━━ ? ━━</span>
-      <span class="st">database</span>
-    </div>
-  </div>
-  <div class="box a f" data-s="2" style="left:48px;top:432px;width:864px;padding:10px 18px">Azure Front Door to your origin: still classical. The edge going post-quantum doesn't fix the hops behind it.</div>
-</section>
-
-<!-- 17 calls our apps make -->
-<section class="slide" data-title="17 calls our apps make" hidden>
-  <h2 class="h">Calls our apps make</h2>
-  <div class="grid" style="left:48px;top:108px;width:500px;grid-template-columns:200px 1fr">
+<!-- 11 calls from our apps -->
+<section class="slide" data-title="11 calls from our apps" hidden>
+  <h2 class="h">TLS: calls from our apps</h2>
+  <div style="position:absolute;left:48px;top:100px;width:864px;font-size:13px;line-height:20px">When your app calls an API, your app is the client. The runtime decides what it offers.</div>
+  <div class="grid" style="left:48px;top:136px;width:500px;grid-template-columns:180px 1fr">
     <span class="th">RUNTIME</span><span class="th">POST-QUANTUM BY DEFAULT FROM</span>
-    <span>OpenSSL</span><span>3.5 <span class="dim">(Python, Ruby, PHP, nginx…)</span></span>
+    <span>OpenSSL</span><span>3.5 <span class="dim">(Python, Ruby, PHP, curl)</span></span>
     <span>Go</span><span>1.24</span>
-    <span>Node.js</span><span>24.5 <span class="dim">(bundles OpenSSL 3.5)</span></span>
-    <span>Java</span><span>JDK 27 <span class="dim">· Sep 2026</span><br><span class="yl sm">JDK 25 LTS: not by default</span></span>
-    <span>.NET on Linux</span><span>the image's OpenSSL</span>
+    <span>Node.js</span><span>24.5</span>
+    <span>Java</span><span>JDK 27 <span class="dim">(Sep 2026)</span><br><span class="yl sm">JDK 25 LTS: not by default</span></span>
+    <span>.NET on Linux</span><span>uses the image's OpenSSL</span>
     <span>.NET on Windows</span><span class="yl">off until an admin turns it on</span>
   </div>
-  <div style="position:absolute;left:580px;top:108px;width:332px">
-    <div class="cap" style="margin-bottom:8px">BASE IMAGES</div>
-    <div style="font-size:13px;line-height:24px">
+  <div style="position:absolute;left:580px;top:136px;width:332px">
+    <div class="cap" style="margin-bottom:6px">BASE IMAGES</div>
+    <div style="font-size:13px;line-height:23px">
       <div><span class="acc">✓</span> debian:13 <span class="dim">OpenSSL 3.5</span></div>
-      <div><span class="acc">✓</span> alpine:3.22+ <span class="dim">3.5</span></div>
+      <div><span class="acc">✓</span> alpine:3.22 <span class="dim">3.5</span></div>
       <div><span class="acc">✓</span> ubuntu:26.04 <span class="dim">3.5</span></div>
       <div><span class="yl">✗</span> debian:12 <span class="dim">3.0</span></div>
       <div><span class="yl">✗</span> ubuntu:24.04 <span class="dim">3.0</span></div>
     </div>
-    <div class="box thin" style="position:relative;margin-top:12px;padding:8px 10px"><pre style="font-size:10.5px;line-height:15px">docker run --rm debian:13 \
-  openssl version</pre></div>
+    <div class="box thin" style="position:relative;margin-top:10px;padding:8px 10px"><pre style="font-size:11px;line-height:16px">docker run --rm debian:13 openssl version</pre></div>
   </div>
-  <div class="box a f" data-s="1" style="left:48px;top:420px;width:864px;padding:10px 18px">A pinned list of curves turns it back off. Search your config for <code>X25519</code> on its own.</div>
+  <div class="box a f" data-s="1" style="left:48px;top:430px;width:864px;padding:10px 18px">A hard-coded list of curves turns it off again. Search your config for <code>X25519</code> on its own.</div>
 </section>
 
-<!-- 18 ssh keys -->
-<section class="slide" data-title="18 ssh keys" hidden>
-  <h2 class="h">Next: your SSH key</h2>
-  <div class="box" style="left:48px;top:108px;width:864px;padding:10px 14px">
-    <div class="sm dim" style="margin-bottom:4px">ssh -v, my desktop to my workstation, Dec 11</div>
-<pre style="font-size:11.5px;line-height:18px">debug1: kex: algorithm: <span class="acc">mlkem768x25519-sha256</span>           <span class="dim">← key exchange: post-quantum</span>
-debug1: kex: host key algorithm: <span class="yl">ssh-ed25519</span>            <span class="dim">← the server's identity: classical</span>
-debug1: Offering public key: id_mldsa44_ed25519
-debug1: Server accepts key: <span class="acc">id_mldsa44_ed25519</span>          <span class="dim">← my identity: post-quantum</span></pre>
+<!-- 12 ssh key exchange -->
+<section class="slide" data-title="12 ssh key exchange" hidden>
+  <h2 class="h">SSH: key exchange</h2>
+  <div style="position:absolute;left:48px;top:104px;width:864px" class="strip">
+    <span class="st">9.0 · Apr 2022<br><span class="sm dim">sntrup761x25519, default</span></span><i data-ic="right" class="sm"></i>
+    <span class="st">9.9 · Sep 2024<br><span class="sm dim">adds mlkem768x25519</span></span><i data-ic="right" class="sm"></i>
+    <span class="st" style="border-color:var(--acc)">10.0 · Apr 2025<br><span class="sm dim">mlkem768x25519, default</span></span><i data-ic="right" class="sm"></i>
+    <span class="st" style="border-color:var(--y)">10.1 · Oct 2025<br><span class="sm dim">warning</span></span>
   </div>
-  <div class="box f" data-s="1" style="left:48px;top:236px;width:520px;padding:10px 14px">
-<pre style="font-size:11.5px;line-height:18px"><span class="yc"># on the server first</span>
+  <div style="position:absolute;left:48px;top:168px;width:864px;font-size:13px;line-height:20px">The client and the server both need a version that supports it. Upgrade both ends.</div>
+  <div class="box yb f" data-s="1" style="left:48px;top:206px;width:864px;padding:10px 14px">
+    <div class="sm dim" style="margin-bottom:4px">OpenSSH 10.1 or later, connecting to a server that can't do post-quantum key exchange:</div>
+<pre class="yl" style="font-size:12px;line-height:18px">** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html</pre>
+  </div>
+  <div class="box f" data-s="2" style="left:48px;top:322px;width:420px;padding:10px 14px">
+    <div class="sm dim" style="margin-bottom:4px">Check a connection:</div>
+<pre>ssh -v you@server 2&gt;&amp;1 | grep 'kex: algorithm'
+<span class="acc">debug1: kex: algorithm: mlkem768x25519-sha256</span></pre>
+  </div>
+  <div class="box thin f" data-s="3" style="left:492px;top:322px;width:420px;padding:10px 14px;font-size:12px;line-height:18px">
+    <b class="yl">macOS</b> ships OpenSSH 10.5, but its config puts a classical key exchange first. Add this to <code>~/.ssh/config</code>:
+<pre class="acc" style="margin-top:6px;font-size:12px;line-height:18px">KexAlgorithms ^mlkem768x25519-sha256</pre>
+  </div>
+</section>
+
+<!-- 13 is ed25519 ok -->
+<section class="slide" data-title="13 is ed25519 ok" hidden>
+  <h2 class="h">Is an Ed25519 key still OK?</h2>
+  <div class="grid" style="left:48px;top:104px;width:864px;grid-template-columns:240px 1fr">
+    <span class="th">IN ONE SSH CONNECTION</span><span class="th">WHAT IT DOES</span>
+    <span><span class="acc">mlkem768x25519</span> <span class="dim">key exchange</span></span><span>makes the secret key. AES uses it to encrypt everything you send.</span>
+    <span><span class="yl">ssh-ed25519</span> <span class="dim">host key</span></span><span>signs the handshake. Proves it is the real server.</span>
+    <span><span class="yl">id_ed25519</span> <span class="dim">your key</span></span><span>signs a login challenge. Proves it is you.</span>
+  </div>
+  <div class="grid f" data-s="1" style="left:48px;top:264px;width:864px;grid-template-columns:420px 1fr">
+    <span class="th">IF</span><span class="th">THEN</span>
+    <span>someone records the session, and breaks Ed25519 years later</span><span class="acc">they still can't read it. The secret came from the key exchange.</span>
+    <span class="f" data-s="2">someone has a quantum computer during your connection</span><span class="yl f" data-s="2">they can pretend to be the server, or log in as you</span>
+  </div>
+  <div class="box a f" data-s="3" style="left:48px;top:412px;width:864px">Today, hybrid key exchange protects your traffic, even with an Ed25519 key. Replace the keys before large quantum computers exist.</div>
+</section>
+
+<!-- 14 ssh new keys -->
+<section class="slide" data-title="14 ssh new keys" hidden>
+  <h2 class="h">SSH: new keys</h2>
+  <div style="position:absolute;left:48px;top:104px;width:864px;font-size:13px;line-height:20px">You need OpenSSH 10.6 or later on both ends.</div>
+  <div class="box" style="left:48px;top:138px;width:520px;padding:10px 14px">
+<pre style="font-size:12px;line-height:19px"><span class="yc"># on the server: check that it knows the key type</span>
 ssh -Q key | grep mldsa
 <span class="yc"># on your laptop</span>
 ssh-keygen -t mldsa44-ed25519
 ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
   </div>
-  <div class="box yb f" data-s="2" style="left:592px;top:236px;width:320px;font-size:12.5px;line-height:19px">OpenSSH 10.6 on <b>both</b> ends. An older server ignores the key. No error, just <code>Permission denied</code>.</div>
-  <div class="box thin f" data-s="3" style="left:48px;top:384px;width:520px;font-size:12.5px;line-height:19px">
-    <div class="li">· <b>GitHub</b>: code merged Dec 3, not in the docs yet</div>
+  <div class="box yb f" data-s="1" style="left:592px;top:138px;width:320px;font-size:12.5px;line-height:19px">An older server ignores the new key. You only see <code>Permission denied</code>.</div>
+  <div class="box f" data-s="2" style="left:48px;top:286px;width:864px;padding:10px 14px">
+    <div class="sm dim" style="margin-bottom:4px">ssh -v, from my desktop to my workstation</div>
+<pre style="font-size:12px;line-height:18px">debug1: kex: algorithm: <span class="acc">mlkem768x25519-sha256</span>
+debug1: Server accepts key: <span class="acc">id_mldsa44_ed25519</span></pre>
+  </div>
+  <div class="box thin f" data-s="3" style="left:48px;top:388px;width:520px;font-size:12.5px;line-height:19px">
+    <div class="li">· <b>GitHub</b>: support added Dec 3, not in the docs yet</div>
     <div class="li">· <b>GitLab</b>: not yet</div>
+    <div class="li">· <b>Azure DevOps</b>: no post-quantum key exchange yet <span class="dim">(May 2026)</span></div>
   </div>
-  <div class="box a f" data-s="3" style="left:592px;top:384px;width:320px">Use it on your own servers now. Git hosts later.</div>
+  <div class="box a f" data-s="3" style="left:592px;top:388px;width:320px">Use the new key on your own servers first.</div>
 </section>
 
-<!-- 19 tls certificates -->
-<section class="slide" data-title="19 tls certificates" hidden>
-  <h2 class="h">TLS certificates</h2>
-  <div class="box yb" style="left:48px;top:108px;width:420px;height:236px;font-size:12.5px;line-height:19px">
-    <div class="cap yl" style="margin-bottom:4px">MARCH 15, 2027</div>
-    <div style="margin-bottom:8px">Chrome stops trusting <b>CA keys</b> on ECDSA P-256: roots and intermediates. Your server's own key is not part of this rule.</div>
-    <div style="margin-bottom:8px">About <b>1 in 4</b> certificates Chrome trusts chain through one. <b>github.com</b> does.</div>
-    <div class="dim">Check every CA in the chain, not only your own certificate. Let's Encrypt's ECDSA chain is already P-384.</div>
-  </div>
-  <div class="box a f" data-s="1" style="left:492px;top:108px;width:420px;height:236px;font-size:12.5px;line-height:19px">
-    <div class="cap acc" style="margin-bottom:4px">POST-QUANTUM CERTIFICATES: EARLY 2027</div>
-    <div style="margin-bottom:8px">None are publicly trusted today. An ML-DSA-44 signature is 2,420 bytes. Ed25519: 64. A chain has several.</div>
-    <div style="margin-bottom:8px">The fix: <b>Merkle Tree Certificates</b>. One signature covers many certificates.</div>
-    <div class="li">· Google Trust Services: test endpoint Jan 2027</div>
-    <div class="li">· Let's Encrypt: aiming for early Feb 2027</div>
-  </div>
-  <div class="box thin f" data-s="2" style="left:48px;top:364px;width:864px;padding:10px 18px">A certificate protects a live connection. There is nothing to harvest, so this one can wait for the CAs. <span class="dim">Do check your chain for P-256 before March.</span></div>
-</section>
-
-<!-- 20 thoughtworks -->
-<section class="slide" data-title="20 what Thoughtworks says" hidden>
+<!-- 15 thoughtworks -->
+<section class="slide" data-title="15 what Thoughtworks says" hidden>
   <h2 class="h">What Thoughtworks says</h2>
   <div class="ring" style="left:48px">HOLD</div><div class="ring" style="left:264px">ASSESS</div><div class="ring" style="left:480px">TRIAL</div><div class="ring" style="left:696px;border-color:var(--t)">ADOPT</div>
   <div class="mk" style="left:793px;top:161px;background:var(--acc)"></div>
@@ -472,26 +405,27 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     <span class="dim" style="font-size:11px;line-height:16px">Thoughtworks Technology Radar, Vol. 35</span>
   </div>
   <div class="box" style="left:492px;top:232px;width:420px;font-size:13px;line-height:20px">
-    <div class="li" style="margin-bottom:4px">· Key exchange first: traffic captured today can be decrypted later.</div>
-    <div class="li" style="margin-bottom:4px">· Speed up the plans for legacy systems.</div>
-    <div class="li">· Support is often there, but you have to upgrade or change config to get it.</div>
+    <div class="li" style="margin-bottom:4px">· Start with key exchange. Traffic recorded today can be decrypted later.</div>
+    <div class="li" style="margin-bottom:4px">· Speed up the plans for older systems.</div>
+    <div class="li">· The support is often there already. You have to upgrade or change the config.</div>
   </div>
 </section>
 
-<!-- 21 in closing -->
-<section class="slide" data-title="21 in closing" hidden>
+<!-- 16 in closing -->
+<section class="slide" data-title="16 in closing" hidden>
   <h2 class="h">In closing</h2>
-  <div class="ring" style="left:48px">HOLD</div><div class="ring" style="left:264px">ASSESS</div><div class="ring" style="left:480px">TRIAL</div><div class="ring" id="ringAdopt" style="left:696px">ADOPT</div>
-  <div class="mk" style="left:793px;top:161px;background:var(--dim)"></div>
-  <div style="position:absolute;left:700px;top:180px;width:200px;text-align:center;font-size:12px;font-weight:600;color:var(--dim)">Thoughtworks: Adopt</div>
-  <div class="f acc" data-s="1" style="position:absolute;left:48px;top:180px;font-size:12px;font-weight:600">Me: ___</div>
-  <div class="box a f" data-s="1" style="left:48px;top:248px;width:420px;font-size:13px;line-height:20px">
-    <b>Now:</b> post-quantum key exchange. Upgrade OpenSSH, base images and runtimes. Pick the PQ policy on your load balancers.
+  <div class="ring" style="left:48px">HOLD</div><div class="ring" style="left:264px">ASSESS</div><div class="ring" style="left:480px">TRIAL</div><div class="ring" style="left:696px;border-color:var(--acc)">ADOPT</div>
+  <div class="mk" style="left:775px;top:161px;background:var(--acc)"></div>
+  <div class="mk" style="left:811px;top:161px;background:var(--dim)"></div>
+  <div style="position:absolute;left:696px;top:180px;width:208px;text-align:center;font-size:12px;line-height:18px;font-weight:600"><span class="acc">Me: Adopt</span><br><span class="dim">Thoughtworks: Adopt</span></div>
+  <div class="box a f" data-s="1" style="left:48px;top:240px;width:420px;font-size:13px;line-height:20px">
+    <div class="cap acc" style="margin-bottom:4px">NOW</div>
+    Upgrade load balancers, base images, runtimes and OpenSSH. Check for <code>X25519MLKEM768</code> and <code>mlkem768x25519</code>.
   </div>
-  <div class="box f" data-s="2" style="left:492px;top:248px;width:420px;font-size:13px;line-height:20px">
-    <b>Next:</b> identities. ML-DSA keys on your own servers. P-256 out of your certificate chains by March.
+  <div class="box f" data-s="2" style="left:492px;top:240px;width:420px;font-size:13px;line-height:20px">
+    <div class="cap" style="margin-bottom:4px">NEXT</div>
+    Make ML-DSA SSH keys for your own servers. Post-quantum TLS certificates come in 2027.
   </div>
-  <div class="f" data-s="3" style="position:absolute;left:48px;top:390px;width:864px;font-size:18px;line-height:28px;font-weight:600">Upgrade the libraries. Check the handshake. Replace the identities.</div>
   <div style="position:absolute;left:48px;top:456px;font-size:14px;line-height:20px">dbirks.github.io/techradar/2026/post-quantum-cryptography/</div>
 </section>
 
@@ -517,20 +451,12 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     n.scr = Object.assign({}, n.lap, { w: 0.12, h: 1.25, y: 0.16, m: 'blue', label: null });
     n.dsp = Object.assign({}, n.scr, { x: n.lap.x + 0.12, z: n.lap.z + 0.14, w: 0.03, d: 1.22, h: 0.97, y: 0.3, m: 'white' });
   }
-  const titleScene = (() => {
-    const n = {};
-    laptop(n, -3.6, 0, 'you');
-    n.srv = node(3.4, 0, 1.6, 2.2, 2.4, 'body', { label: 'server', panel: true });
-    return { nodes: n, flows: [
-      { a: 'lap', b: 'srv', every: 0.5, y: 0.5, rail: 'blue', m: 'accent', size: 0.3, back: { m: 'accent', size: 0.3 } }
-    ] };
-  })();
   const harvestScene = (() => {
     const n = {};
     laptop(n, -4.4, -0.6, 'you');
     n.srv = node(4.2, -0.6, 1.6, 2.2, 2.4, 'body', { label: 'server', panel: true });
     n.tap = node(-0.2, -0.6, 0.5, 0.5, 0.9, 'yellow');
-    n.arc = node(-0.2, 3.6, 2.2, 2.2, 1.0, 'deep', { label: 'archive', ly: 2.1 });
+    n.arc = node(-0.2, 3.6, 2.2, 2.2, 1.0, 'deep', { label: 'attacker\u2019s storage', ly: 2.1 });
     n.arc2 = Object.assign({}, n.arc, { y: 1.0, h: 0.8, m: 'blue', label: null });
     n.arc3 = Object.assign({}, n.arc, { y: 1.8, h: 0.6, m: 'deep', label: null });
     return { nodes: n, flows: [
@@ -540,84 +466,53 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     ] };
   })();
   const OPTS = [];
-  OPTS[0] = { key: 'pqc-01', scene: 'graph', style: 'hatch', thick: 1.5, zoom: 7, center: [0.74, 0.52], target: [0, 0.6, 0], graph: titleScene, floor: 9 };
-  OPTS[5] = { key: 'pqc-06', scene: 'graph', style: 'hatch', thick: 1.5, zoom: 9.6, center: [0.71, 0.5], target: [0.6, 0.6, 1.6], graph: harvestScene, floor: 10 };
+  OPTS[0] = { key: 'pqc-lock', scene: 'lock', style: 'hatch', thick: 1.5, zoom: 3.4, center: [0.73, 0.47], target: [0, 1.9, 0], floor: 7 };
+  OPTS[3] = { key: 'pqc-harvest', scene: 'graph', style: 'hatch', thick: 1.5, zoom: 9.6, center: [0.71, 0.5], target: [0.6, 0.6, 1.6], graph: harvestScene, floor: 10 };
 
-  const ICONS = { right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>' };
+  const ICONS = { right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>' };
   document.querySelectorAll('i[data-ic]').forEach((el) => {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic ' + (el.className || '')); s.setAttribute('aria-hidden', 'true');
     s.innerHTML = ICONS[el.dataset.ic]; el.replaceWith(s);
   });
 
-  // 11: a skewed 2D lattice with a target point
+  // 05: the curve y^2 = x^3 - x + 1, with P and Q
   (() => {
-    const svg = document.getElementById('lat'); let h = '';
-    const b1 = [26, 7], b2 = [11, 24];
-    for (let i = -3; i <= 8; i++) for (let j = -3; j <= 6; j++) {
-      const x = 6 + i * b1[0] + j * b2[0], y = 100 - (i * b1[1] + j * b2[1]);
-      if (x > 2 && x < 170 && y > 2 && y < 102) h += `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/>`;
-    }
-    h += '<path d="M96 40 l8 8 M104 40 l-8 8" stroke="var(--tx)" stroke-width="2.2"/>';
-    svg.innerHTML = h;
-  })();
-
-  // 11: the curve y^2 = x^3 - x + 1, with P and Q = k·P
-  (() => {
-    const svg = document.getElementById('ec'), X = (x) => 30 + (x + 1.4) * 40, Y = (y) => 52 - y * 17;
+    const svg = document.getElementById('ec'), X = (x) => 24 + (x + 1.4) * 54, Y = (y) => 56 - y * 18;
     let up = '', dn = '';
     for (let i = 0; i <= 120; i++) { const x = -1.3247 + i * (3.3247 / 120), y = Math.sqrt(Math.max(0, x * x * x - x + 1)); up += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); dn += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(-y).toFixed(1); }
     const yq = Math.sqrt(1.6 ** 3 - 1.6 + 1);
     svg.innerHTML = `<path d="${up}" fill="none" stroke="var(--y)" stroke-width="2"/><path d="${dn}" fill="none" stroke="var(--y)" stroke-width="2"/>`
-      + `<circle cx="${X(0)}" cy="${Y(1)}" r="4" fill="var(--tx)"/><text x="${X(0) - 6}" y="${Y(1) - 8}" font-size="11" fill="var(--tx)" font-family="IBM Plex Mono">P</text>`
-      + `<circle cx="${X(1.6)}" cy="${Y(-yq)}" r="4" fill="var(--tx)"/><text x="${X(1.6) - 62}" y="${Y(-yq) + 4}" font-size="11" fill="var(--tx)" font-family="IBM Plex Mono">Q = k·P</text>`;
+      + `<circle cx="${X(0)}" cy="${Y(1)}" r="4" fill="var(--tx)"/><text x="${X(0) - 4}" y="${Y(1) - 9}" font-size="11" fill="var(--tx)" font-family="IBM Plex Mono">P</text>`
+      + `<circle cx="${X(1.6)}" cy="${Y(-yq)}" r="4" fill="var(--tx)"/><text x="${X(1.6) - 16}" y="${Y(-yq) + 17}" font-size="11" fill="var(--tx)" font-family="IBM Plex Mono">Q</text>`;
+  })();
+  // 05: a skewed 2D lattice, a target point off the grid
+  (() => {
+    const svg = document.getElementById('lat'); let h = '';
+    const b1 = [24, 7], b2 = [10, 23];
+    for (let i = -4; i <= 7; i++) for (let j = -3; j <= 6; j++) {
+      const x = 4 + i * b1[0] + j * b2[0], y = 108 - (i * b1[1] + j * b2[1]);
+      if (x > 2 && x < 118 && y > 2 && y < 110) h += `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/>`;
+    }
+    h += '<path d="M66 44 l8 8 M74 44 l-8 8" stroke="var(--tx)" stroke-width="2.2"/>';
+    svg.innerHTML = h;
   })();
 
-  // 07: amplitude bars for 3 qubits. Values are amplitudes (signed). One row per step.
-  const QLAB = ['000', '001', '010', '011', '100', '101', '110', '111'];
-  const QA = [
-    null,
-    [.35, .35, .35, .35, .35, .35, .35, .35],
-    [0, 0, 0, 1, 0, 0, 0, 0],
-    [.12, -.13, .1, -.12, .13, .93, -.11, .12],
-    [0, 0, 0, 0, 0, 1, 0, 0],
-    [0, 0, 0, 0, 0, 1, 0, 0]
-  ];
-  const QCAP = ['', '3 qubits: 8 amplitudes', 'Measure now: you get one answer, at random', 'Interference: wrong answers cancel, the right one adds up', 'Measure: 101, almost every time', 'Measure: 101, almost every time'];
-  const qbars = document.getElementById('qbars'), qcap = document.getElementById('qcap');
-  const qEls = QLAB.map((l, i) => {
-    const b = document.createElement('div'); b.className = 'qb'; b.style.left = (24 + i * 66) + 'px'; b.style.bottom = 'auto';
-    const lab = document.createElement('div'); lab.className = 'sm dim'; lab.textContent = l;
-    lab.style.cssText = `position:absolute;left:${24 + i * 66}px;width:36px;text-align:center;top:${246}px`;
-    qbars.appendChild(b); qbars.appendChild(lab); return b;
-  });
-  function qset(step) {
-    const a = QA[step];
-    qEls.forEach((b, i) => {
-      const v = a ? a[i] : 0, hpx = Math.abs(v) * 110;
-      b.style.height = hpx + 'px'; b.style.top = (v >= 0 ? 120 - hpx : 120) + 'px';
-      b.style.background = v > 0 ? 'var(--acc)' : '';
-      b.style.border = a && Math.abs(v) > 0.001 ? '2px solid ' + (v >= 0 ? 'var(--acc)' : 'var(--y)') : 'none';
-      b.className = 'qb' + (v < 0 ? ' xhatch' : ''); b.style.color = v < 0 ? 'var(--y)' : 'var(--acc)';
-    });
-    qcap.textContent = QCAP[step] || '';
-  }
-
-  // 09: term cloud. Each name: [text, row (0 kex, 1 sig, 2 data), side (c classical, q post-quantum, s same)]
+  // 06: word cloud. [text, row (0 key exchange, 1 signatures, 2 data), side (c today, q post-quantum, s same)]
   const ZOO = [
-    ['RSA', 1, 'c'], ['ML-KEM', 0, 'q'], ['AES-GCM', 2, 's'], ['Ed25519', 1, 'c'], ['X25519', 0, 'c'], ['ML-DSA', 1, 'q'],
-    ['ECDH P-256', 0, 'c'], ['SLH-DSA', 1, 'q'], ['ChaCha20-Poly1305', 2, 's'], ['ECDSA', 1, 'c'], ['sntrup761', 0, 'q'],
-    ['DH', 0, 'c'], ['FN-DSA', 1, 'q'], ['HQC', 0, 'q'], ['SHA-256', 2, 's']
+    ['RSA', 1, 'c'], ['ML-KEM', 0, 'q'], ['AES-256', 2, 's'], ['Ed25519', 1, 'c'], ['X25519', 0, 'c'], ['ML-DSA', 1, 'q'],
+    ['ECDH P-256', 0, 'c'], ['ChaCha20', 2, 's'], ['ECDSA', 1, 'c'], ['sntrup761', 0, 'q'],
+    ['DH', 0, 'c'], ['FN-DSA', 1, 'q'], ['HQC', 0, 'q']
   ];
   const zoo = document.getElementById('zoo');
   const zEls = ZOO.map(([t]) => { const d = document.createElement('div'); d.className = 'z'; d.textContent = t; zoo.appendChild(d); return d; });
-  const zSeed = ZOO.map((_, i) => ({ a: i * 2.39996, r: 60 + ((i * 53) % 190), w: 0.22 + ((i * 7) % 5) * 0.05, h: 0 }));
+  const zSeed = ZOO.map((_, i) => ({ a: i * 2.39996, r: 60 + ((i * 53) % 190), w: 0.22 + ((i * 7) % 5) * 0.05 }));
   let zRaf = 0, zT0 = 0, zStep = -1;
   function zSpin(t) {
     const tt = (t - zT0) / 1000;
     zEls.forEach((el, i) => {
-      const s = zSeed[i], a = s.a + tt * s.w, ww = el.offsetWidth, hh = el.offsetHeight;
-      const x = 480 + Math.cos(a) * s.r * 1.6 - ww / 2, y = 290 + Math.sin(a) * s.r * 0.62 - hh / 2;
+      const s = zSeed[i], a = s.a + tt * s.w;
+      const x = 480 + Math.cos(a) * s.r * 1.6 - el.offsetWidth / 2, y = 290 + Math.sin(a) * s.r * 0.62 - el.offsetHeight / 2;
       el.style.transform = `translate(${x}px, ${y}px)`;
     });
     zRaf = requestAnimationFrame(zSpin);
@@ -626,7 +521,7 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     const pos = [], rows = [158, 258, 358], cursor = {};
     ZOO.forEach(([, row, side], i) => {
       const k = step >= 2 ? row + side : String(row);
-      const x0 = step >= 2 ? (side === 'q' ? 600 : 240) : 240;
+      const x0 = step >= 2 && side === 'q' ? 600 : 240;
       if (cursor[k] == null) cursor[k] = x0;
       pos[i] = [cursor[k], rows[row]]; cursor[k] += zEls[i].offsetWidth + 10;
     });
@@ -653,9 +548,8 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
   const slides = [...document.querySelectorAll('.slide')];
   const stage = document.getElementById('stage');
   let cur = -1, st = 0, handle = null, scale = 1;
-  const MAXEXTRA = { '07 qubits': 5 };
   const maxStep = (sl) => {
-    let m = MAXEXTRA[sl.dataset.title] || 0;
+    let m = 0;
     sl.querySelectorAll('[data-s],[data-on]').forEach((e) => {
       if (e.dataset.s != null) m = Math.max(m, +e.dataset.s);
       if (e.dataset.on != null) e.dataset.on.split(' ').forEach((v) => { m = Math.max(m, +v); });
@@ -681,10 +575,7 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     const sl = slides[cur];
     sl.querySelectorAll('[data-s]').forEach((e) => e.classList.toggle('in', st >= +e.dataset.s));
     sl.querySelectorAll('[data-on]').forEach((e) => e.classList.toggle('on', e.dataset.on.split(' ').includes(String(st))));
-    if (sl.dataset.title === '07 qubits') qset(st);
-    zset(st, sl.dataset.title === '09 the names');
-    const key = sl.querySelector('#key'); if (key) { key.style.color = st === 3 ? 'var(--y)' : 'var(--acc)'; key.textContent = st === 3 ? 'AES key: known' : 'AES key'; }
-    const ra = sl.querySelector('#ringAdopt'); if (ra) ra.style.borderColor = st >= 1 ? 'var(--acc)' : '';
+    zset(st, sl.dataset.title === '06 algorithms');
     sl.querySelectorAll('.dots span').forEach((d, i) => d.classList.toggle('on', i <= st));
   }
   function show(i, step) {
@@ -705,8 +596,6 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     try { localStorage.setItem('pqc:pal', i); } catch (e) {}
     if (cur >= 0) mount();
   }
-  const SUBS = ['Your SSH key is not your session key', 'Record now, decrypt later', 'Upgrade the handshake, then the identities', 'The math moved in December', 'Change how we establish trust'];
-  let si = 0;
   addEventListener('keydown', (e) => {
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
@@ -722,7 +611,6 @@ ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server</pre>
     if (!tap) return;
     const moved = Math.hypot(e.clientX - tap.x, e.clientY - tap.y), quick = performance.now() - tap.t < 400; tap = null;
     if (moved > 10 || !quick || e.button > 0) return;
-    const sub = e.target.closest('#subtitle'); if (sub) { si = (si + 1) % SUBS.length; sub.textContent = SUBS[si]; return; }
     if (e.clientX < innerWidth * 0.25) prev(); else next();
   }, true);
   addEventListener('resize', fit);

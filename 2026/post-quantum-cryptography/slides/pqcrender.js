@@ -64,7 +64,7 @@
       };
       return m;
     }
-    var M = { body: mat(PAL.body), accent: mat(PAL.accent), white: mat(0xffffff), deep: mat(PAL.deep), blue: mat(PAL.blue), yellow: mat(PAL.yellow || '#F2D03B') };
+    var M = { body: mat(PAL.body), accent: mat(PAL.accent), white: mat(0xffffff), deep: mat(PAL.deep), blue: mat(PAL.blue), yellow: mat(PAL.yellow || '#F2D03B'), ink: mat(PAL.ink || '#000000') };
 
     // fading 3D dot floor (layer 1: excluded from the normal/edge pass, no depth writes)
     var R = opts.floor || 17, pts = [];
@@ -225,6 +225,23 @@
       return function (dt, t) { pods.forEach(function (c, i) { c.position.y = 3.15 + Math.max(0, Math.sin(t * 2 + i * 1.3)) * 0.08; }); };
     },
 
+    lock: function (api) {
+      // a padlock: hatched body, round shackle that lifts now and then
+      var T = api.T, M = api.M, g = new T.Group(); api.root.add(g);
+      var body = boxMesh(api, 3.0, 2.4, 1.3, M.accent); body.position.set(0, 1.2, 0); g.add(body);
+      var kh1 = new T.Mesh(new T.CylinderGeometry(0.26, 0.26, 0.14, 24), M.ink); kh1.rotation.x = Math.PI / 2; kh1.position.set(0, 1.5, 0.66); g.add(kh1);
+      var kh2 = boxMesh(api, 0.2, 0.62, 0.14, M.ink); kh2.position.set(0, 1.12, 0.66); g.add(kh2);
+      var sh = new T.Group(); g.add(sh);
+      var R = 1.0, r = 0.24;
+      var arch = new T.Mesh(new T.TorusGeometry(R, r, 16, 48, Math.PI), M.body); arch.position.set(0, 3.3, 0); sh.add(arch);
+      var leg = new T.CylinderGeometry(r, r, 1.5, 16);
+      var l1 = new T.Mesh(leg, M.body); l1.position.set(-R, 2.55, 0); sh.add(l1);
+      var l2 = new T.Mesh(leg, M.body); l2.position.set(R, 2.55, 0); sh.add(l2);
+      return function (dt, t) {
+        g.rotation.y = 0.42 + Math.sin(t * 0.45) * 0.22;
+        var o = Math.max(0, Math.sin(t * 0.7 - 1.2)); sh.position.y = 0.55 * Math.pow(o, 8);
+      };
+    },
     title: function (api) { return stacker(api, -2, -1, { pw: 4, pd: 3 }); },
     cardinality: function (api) {
       var T = api.T, PX = 10, PZ = 10, PY = 4, N = PX * PZ * PY, g = 0.62, s = 0.46;
