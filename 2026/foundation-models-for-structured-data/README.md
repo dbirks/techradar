@@ -15,9 +15,11 @@ Foundation models for structured data apply transformer models to tables, event 
 
 ## Presentation
 
-Five-minute lightning talk. Storyboard in progress; slides not built.
+Slides: https://dbirks.github.io/techradar/2026/foundation-models-for-structured-data/ (source: [slides/](slides/index.html)). Use the arrow keys or a clicker; press F for full screen; drag a 3D scene to rotate it.
+
+**My take:** Assess, the same as Thoughtworks. Try a tabular foundation model in a bake-off against your current tree model; check the licence before you use one at work.
 
 ## Working material
 
 - [NOTES.md](NOTES.md): research notes (three families of models, evidence vs gradient-boosted trees, licences, draft talk outline).
-- [STORYBOARD.md](STORYBOARD.md): slide list and slide text, v1 draft.
+- [STORYBOARD.md](STORYBOARD.md): slide list and slide text (v4; the deck follows it).

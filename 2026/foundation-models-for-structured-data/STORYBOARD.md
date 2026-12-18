@@ -12,6 +12,9 @@ Writing style: loosely ASD-STE100, first person where the story is personal. Sho
 - The code slide is framed for scikit-learn users. Install commands use `uv`, not `pip`.
 - "What Thoughtworks says" merges into the verdict slide. Presenter verdict: Assess, the same as Thoughtworks.
 - Title slide: no subtitle, no "5 min".
+- Radar rings: Thoughtworks renamed **Hold** to **Caution** in Vol. 34 (April 2026). The verdict bar reads CAUTION / ASSESS / TRIAL / ADOPT.
+
+**Deck:** built in [slides/](slides/index.html). Look: the VictoriaMetrics deck's layout and isometric 3D, in a sage palette. Act 1 and the code slides are dark sage; Act 2 opens in light sage, so the turn on slide 5 reads as "lights on".
 
 ## Running example (Act 2)
 
@@ -201,7 +204,7 @@ Fe = iron (wear), Cu = copper, Si = silicon (dirt). Prediction on slide 8: S-104
 
 ### 13 Verdict
 
-- Bar: HOLD / ASSESS / TRIAL / ADOPT. Thoughtworks: Assess. Me: Assess.
+- Bar: CAUTION / ASSESS / TRIAL / ADOPT. Thoughtworks: Assess. Me: Assess.
 - Box: Then (2025): small tables, classification only. Now: 1M rows with open weights, 10M through an API.
 - Recap:
   - LLMs write words.

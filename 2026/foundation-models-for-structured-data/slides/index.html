@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundation models for structured data · Winter 2026 Tech Radar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #17211A; overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#stage { position: fixed; left: 50%; top: 50%; width: 960px; height: 540px; transform-origin: 0 0; }
+.slide[hidden] { display: none; }
+
+/* Two themes. Light sage for most slides, dark sage for code and for Act 1. */
+.light { --bg: #E5EEE1; --fg: #1E2B22; --mut: #5A7060; --line: #3F5D47; --soft: #D3E0CD; --soft2: #B9CEB2; --hi: #B85A2B; --tile1: #CFDEC8; --tile2: #A9C2A1; --tile3: #7E9C80; --tile4: #4F6E56; }
+.dark  { --bg: #17211A; --fg: #E4EDE0; --mut: #8FA593; --line: #A8C3A0; --soft: #213027; --soft2: #2D3F32; --hi: #E5895A; --tile1: #223127; --tile2: #31463A; --tile3: #5D7C62; --tile4: #A8C3A0; }
+
+.s { position: relative; width: 960px; height: 540px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.s canvas.cv { position: absolute; left: 0; top: 0; width: 960px; height: 540px; }
+.a { position: absolute; }
+.kick { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); }
+.h { position: absolute; left: 48px; top: 48px; font-size: 32px; line-height: 40px; font-weight: 600; }
+.lead { font-size: 17px; line-height: 26px; }
+.small { font-size: 11px; line-height: 16px; color: var(--mut); }
+.mut { color: var(--mut); }
+.hi { color: var(--hi); }
+.ln { color: var(--line); }
+b { font-weight: 600; }
+
+.box { position: absolute; box-sizing: border-box; background: var(--bg); border: 3px solid var(--line); padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 20px; }
+.box .hd { margin: -17px -21px 4px; background: var(--line); color: var(--bg); text-align: center; font-size: 13px; line-height: 35px; padding-top: 3px; font-weight: 600; letter-spacing: 0.08em; }
+.box.warn { border-color: var(--hi); }
+.box.warn .hd { background: var(--hi); }
+.box.soft { background: var(--soft); }
+
+.chip { position: absolute; box-sizing: border-box; height: 32px; border: 2px solid var(--line); padding: 0 10px; font-size: 12px; line-height: 28px; white-space: nowrap; background: var(--bg); }
+.chip.solid { background: var(--line); color: var(--bg); font-weight: 600; }
+.chip.acc { border-color: var(--hi); color: var(--hi); }
+.arrow { position: absolute; width: 20px; height: 20px; }
+
+pre.code { margin: 0; font: 12px/18px 'IBM Plex Mono', ui-monospace, monospace; white-space: pre; color: var(--fg); }
+pre.code .c { color: var(--mut); }
+pre.code .k { color: var(--line); font-weight: 600; }
+pre.code .mark { background: var(--hi); color: var(--bg); padding: 1px 0; }
+
+table.t { border-collapse: collapse; font-size: 12px; line-height: 16px; }
+table.t th { background: var(--line); color: var(--bg); font-weight: 600; text-align: left; padding: 7px 10px; letter-spacing: 0.04em; }
+table.t td { padding: 6px 10px; border-bottom: 1px solid var(--soft2); }
+table.t tr:nth-child(even) td { background: var(--soft); }
+table.t td.q { color: var(--hi); font-weight: 600; outline: 2px dashed var(--hi); outline-offset: -4px; text-align: center; }
+table.t td.n { text-align: right; }
+
+.lic { display: inline-block; padding: 0 6px; border: 2px solid var(--line); font-size: 11px; line-height: 16px; }
+.lic.open { background: var(--line); color: var(--bg); font-weight: 600; }
+.lic.nc { border-color: var(--hi); color: var(--hi); }
+
+.mosaic { position: absolute; display: grid; gap: 3px; pointer-events: none; }
+.mosaic i { display: block; width: 14px; height: 14px; }
+
+.ring { position: absolute; top: 128px; width: 208px; height: 40px; box-sizing: border-box; border: 2px solid var(--soft2); display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0.08em; color: var(--mut); }
+.ring.on { border: 3px solid var(--line); color: var(--fg); font-weight: 600; }
+.dot { position: absolute; width: 14px; height: 14px; border-radius: 9px; border: 2px solid var(--fg); }
+</style>
+<script src="three.min.js"></script>
+<script src="fmrender.js"></script>
+</head>
+<body>
+<div id="stage">
+
+<!-- 01 -->
+<section class="slide" data-title="01 title" hidden>
+<div class="s light">
+  <canvas class="cv" width="960" height="540"></canvas>
+  <div class="a kick" style="left: 48px; top: 48px">Winter 2026 · Tech Radar</div>
+  <div class="a" style="left: 48px; top: 176px; width: 470px; font-size: 52px; line-height: 60px; font-weight: 600">Foundation models for structured data</div>
+  <div class="chip solid" style="left: 48px; top: 384px">Thoughtworks Radar: Assess</div>
+</div>
+</section>
+
+<!-- 02 -->
+<section class="slide" data-title="02 what I first thought" hidden>
+<div class="s dark">
+  <div class="mosaic" data-cols="10" data-rows="3" data-fade="tr" style="right: 24px; top: 24px"></div>
+  <div class="h">What I first thought</div>
+  <div class="box" style="left: 48px; top: 112px; width: 420px">
+    <span class="lead">I had only heard “foundation model” used for big frontier models: GPT, Claude, Gemini.</span>
+    <span class="lead">So I thought this blip was about <b class="hi">structured output</b>.</span>
+  </div>
+  <div class="box" style="left: 48px; top: 296px; width: 420px">
+    <span>You give the model a type that matches the data you want.</span>
+    <span>It returns JSON, not prose. Your code turns the JSON into that type.</span>
+  </div>
+  <div class="chip" style="left: 492px; top: 112px">invoice.pdf</div>
+  <svg class="arrow" style="left: 602px; top: 118px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div class="chip solid" style="left: 630px; top: 112px">frontier LLM</div>
+  <svg class="arrow" style="left: 754px; top: 118px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div class="chip acc" style="left: 782px; top: 112px">Invoice{…}</div>
+  <div class="box" style="left: 492px; top: 160px; width: 420px">
+    <div class="hd">THE TYPE YOU WANT OUT</div>
+<pre class="code"><span class="k">class</span> LineItem(BaseModel):
+    part: str
+    qty: int
+    price: Decimal
+
+<span class="k">class</span> Invoice(BaseModel):
+    number: str
+    issued: date
+    items: list[LineItem]
+
+inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
+  </div>
+  <div class="box soft" style="left: 48px; top: 438px; width: 864px">
+    <span>Same idea in TypeScript (<b>Zod</b>) and Java (<b>Spring AI</b>: <span class="ln">.entity(Invoice.class)</span>). Recent client work: data out of PDFs.</span>
+  </div>
+</div>
+</section>
+
+<!-- 03 -->
+<section class="slide" data-title="03 what I was going to say" hidden>
+<div class="s dark">
+  <div class="h">What I was going to say</div>
+  <div class="a lead" style="left: 48px; top: 112px; width: 864px">Don’t use a big, slow frontier model for that. Use a <b class="hi">small model made for the job</b>.</div>
+  <div class="box" style="left: 48px; top: 168px; width: 272px; height: 248px">
+    <div class="hd">FRONTIER LLM</div>
+    <div class="small" style="height: 92px; overflow: hidden">The invoice number is INV-31207. It was issued on 3 November 2026. The line items are: two brackets at $40.00 each, one pump at…</div>
+    <span>It reasons, then writes. Many tokens for one answer.</span>
+  </div>
+  <div class="box" style="left: 344px; top: 168px; width: 272px; height: 248px">
+    <div class="hd">POST-TRAINED SMALL MODEL</div>
+    <div style="height: 92px; display: flex; align-items: center; gap: 14px">
+      <div style="width: 64px; height: 64px; border: 3px solid var(--hi); color: var(--hi); font-size: 40px; line-height: 64px; text-align: center; font-weight: 600">B</div>
+      <span class="small">one character<br>= one class</span>
+    </div>
+    <span>A talk I heard: a team post-trained a small model so hard that it answers with one character. Now it is a classifier.</span>
+  </div>
+  <div class="box" style="left: 640px; top: 168px; width: 272px; height: 248px">
+    <div class="hd">DECISION MODEL</div>
+    <div style="height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11px; line-height: 16px">
+      <div style="display: grid; grid-template-columns: 64px 1fr 36px; gap: 8px; align-items: center"><span>approve</span><div style="height: 10px; width: 91%; background: var(--hi)"></div><span>0.91</span></div>
+      <div style="display: grid; grid-template-columns: 64px 1fr 36px; gap: 8px; align-items: center"><span class="mut">review</span><div style="height: 10px; width: 7%; background: var(--line)"></div><span class="mut">0.07</span></div>
+      <div style="display: grid; grid-template-columns: 64px 1fr 36px; gap: 8px; align-items: center"><span class="mut">reject</span><div style="height: 10px; width: 2%; background: var(--line)"></div><span class="mut">0.02</span></div>
+    </div>
+    <span>Out of the box: TypeSafe Jev, Cloudflare Clef. You list the options. It picks one, with a probability.</span>
+  </div>
+  <div class="box soft" style="left: 48px; top: 440px; width: 864px">
+    <span><b>“System One”</b> models: fast, precise, one pass, no text generation. An LLM is <b>“System Two”</b>: it reasons and writes.</span>
+  </div>
+</div>
+</section>
+
+<!-- 04 -->
+<section class="slide" data-title="04 extraction models" hidden>
+<div class="s dark">
+  <div class="mosaic" data-cols="10" data-rows="3" data-fade="tr" style="right: 24px; top: 24px"></div>
+  <div class="h">New this month: extraction models</div>
+  <div class="chip" style="left: 48px; top: 112px">invoice.pdf</div>
+  <svg class="arrow" style="left: 158px; top: 118px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <div class="chip solid" style="left: 186px; top: 112px">Clairic · Cloudflare</div>
+  <div class="box" style="left: 48px; top: 160px; width: 420px">
+    <div class="hd">FIELDS, EACH WITH A CONFIDENCE</div>
+    <div style="display: grid; grid-template-columns: 68px 112px 1fr 40px; gap: 8px 10px; align-items: center; font-size: 12px; line-height: 18px">
+      <span class="mut">number</span><span>INV-31207</span><div style="height: 8px; width: 99%; background: var(--line)"></div><span>0.99</span>
+      <span class="mut">issued</span><span>2026-11-03</span><div style="height: 8px; width: 99%; background: var(--line)"></div><span>0.99</span>
+      <span class="mut">total</span><span>412.50</span><div style="height: 8px; width: 98%; background: var(--line)"></div><span>0.98</span>
+      <span class="mut">discount</span><span class="mut">null</span><div style="height: 8px; width: 0%"></div><span class="mut">—</span>
+    </div>
+  </div>
+  <div class="box" style="left: 492px; top: 112px; width: 420px">
+    <span>Like a decision model, but it returns <b>values</b>, not a choice: text, numbers, dates, lists, estimates.</span>
+  </div>
+  <div class="box" style="left: 492px; top: 224px; width: 420px">
+    <span class="small">Cloudflare’s test, extract step</span>
+    <div style="display: grid; grid-template-columns: 72px 1fr 56px; gap: 8px 10px; align-items: center; font-size: 12px; line-height: 18px">
+      <span>Clairic</span><div style="height: 12px; width: 3%; min-width: 4px; background: var(--hi)"></div><span>0.46 s</span>
+      <span class="mut">an LLM</span><div style="height: 12px; width: 100%; background: var(--line)"></div><span class="mut">16.1 s</span>
+    </div>
+    <span>Open weights: 27B and 9B.</span>
+  </div>
+  <div class="box warn" style="left: 48px; top: 372px; width: 864px">
+    <span><b class="hi">Check first:</b> fields are flat, not big nested types. Up to 4 pages or images per request.</span>
+    <span>Independent test: at 0.9 confidence, Clairic answered 73% of questions at 98% accuracy. Send the rest to an LLM.</span>
+  </div>
+</div>
+</section>
+
+<!-- 05 -->
+<section class="slide" data-title="05 then I read the blip" hidden>
+<div class="s light">
+  <div class="mosaic" data-cols="12" data-rows="4" data-fade="br" style="right: 24px; bottom: 24px"></div>
+  <div class="h">Then I read the blip</div>
+  <!-- Placeholder for a zoomed screenshot of the blip page -->
+  <div class="a" style="left: 48px; top: 112px; width: 432px; height: 312px; box-sizing: border-box; border: 3px solid var(--line); background: #F6F9F4">
+    <div style="height: 28px; background: var(--soft); display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 10px; color: var(--mut)">
+      <i style="width: 9px; height: 9px; border-radius: 5px; background: var(--soft2); display: block"></i><i style="width: 9px; height: 9px; border-radius: 5px; background: var(--soft2); display: block"></i><i style="width: 9px; height: 9px; border-radius: 5px; background: var(--soft2); display: block"></i>
+      <span style="margin-left: 8px">thoughtworks.com/radar/techniques/foundation-models-…</span>
+    </div>
+    <div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px">
+      <span class="small" style="letter-spacing: 0.08em">TECHNIQUES · ASSESS · VOL. 35</span>
+      <span style="font-size: 20px; line-height: 26px; font-weight: 600">Foundation models for structured data</span>
+      <div style="height: 8px; width: 92%; background: var(--soft2)"></div>
+      <div style="height: 8px; width: 80%; background: var(--soft2)"></div>
+      <div style="font-size: 13px; line-height: 20px"><span style="background: #F1C9A9; padding: 2px 4px">…adapt transformers to structured data…</span></div>
+      <div style="height: 8px; width: 88%; background: var(--soft2)"></div>
+      <div style="height: 8px; width: 70%; background: var(--soft2)"></div>
+      <div style="height: 8px; width: 84%; background: var(--soft2)"></div>
+    </div>
+  </div>
+  <div class="box" style="left: 504px; top: 112px; width: 408px">
+    <span style="font-size: 22px; line-height: 30px; font-weight: 600">Closer. Much closer.</span>
+    <span>Not text in, JSON out. <b class="hi">Tables in, predictions out.</b></span>
+  </div>
+  <div class="box" style="left: 504px; top: 248px; width: 408px; padding: 0; gap: 0">
+    <table class="t" style="width: 100%; white-space: nowrap">
+      <tr><th>input</th><th>model</th><th>output</th></tr>
+      <tr><td>text</td><td>LLM</td><td>text</td></tr>
+      <tr><td>a document</td><td>extraction model</td><td>fields</td></tr>
+      <tr><td><b class="hi">a table</b></td><td><b class="hi">tabular foundation model</b></td><td><b class="hi">predictions</b></td></tr>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- 06 -->
+<section class="slide" data-title="06 tabular foundation models" hidden>
+<div class="s light">
+  <div class="h">Tabular foundation models</div>
+  <div class="chip" style="right: 48px; top: 54px">new to me a few weeks ago</div>
+  <div class="box" style="left: 48px; top: 112px; width: 864px; padding: 0; gap: 0">
+    <table class="t" style="width: 100%">
+      <tr><th>sample</th><th>Fe ppm</th><th>Cu ppm</th><th>Si ppm</th><th>water %</th><th>glycol</th><th>visc. cSt</th><th>diagnosis code</th></tr>
+      <tr><td>S-101</td><td class="n">12</td><td class="n">4</td><td class="n">8</td><td class="n">0.02</td><td>no</td><td class="n">98</td><td>NORMAL</td></tr>
+      <tr><td>S-102</td><td class="n">85</td><td class="n">6</td><td class="n">41</td><td class="n">0.03</td><td>no</td><td class="n">101</td><td>DIRT</td></tr>
+      <tr><td>S-103</td><td class="n">30</td><td class="n">52</td><td class="n">9</td><td class="n">0.40</td><td>yes</td><td class="n">87</td><td>COOLANT</td></tr>
+      <tr><td>S-104</td><td class="n">78</td><td class="n">5</td><td class="n">37</td><td class="n">0.02</td><td>no</td><td class="n">99</td><td class="q">?</td></tr>
+      <tr><td>S-105</td><td class="n">15</td><td class="n">3</td><td class="n">7</td><td class="n">0.01</td><td>no</td><td class="n">97</td><td class="q">?</td></tr>
+    </table>
+  </div>
+  <div class="a small" style="left: 48px; top: 304px">Fe iron (wear) · Cu copper · Si silicon (dirt) · fictional values</div>
+  <div class="box" style="left: 48px; top: 336px; width: 420px; height: 156px">
+    <div class="hd">A PAST CLIENT</div>
+    <span>Analysts read lab results from oil samples and chose a diagnosis code.</span>
+    <span>Years of coded samples: rows with answers. A new sample: a row with a blank code.</span>
+  </div>
+  <div class="box" style="left: 492px; top: 336px; width: 420px; height: 156px">
+    <div class="hd">WHAT THEY USED</div>
+    <span><b>XGBoost</b>: hundreds of small decision trees. Each tree fixes the errors of the ones before it.</span>
+    <span>Fast and accurate. One model per question.</span>
+  </div>
+</div>
+</section>
+
+<!-- 07 -->
+<section class="slide" data-title="07 scikit-learn" hidden>
+<div class="s dark">
+  <div class="h">If you use <span style="background: var(--line); color: var(--bg); padding: 0 8px">scikit-learn</span></div>
+  <div class="box" style="left: 48px; top: 120px; width: 420px">
+    <div class="hd">TODAY</div>
+<pre class="code" style="font-size: 14px; line-height: 22px"><span class="k">from</span> xgboost <span class="k">import</span> XGBClassifier
+
+clf = XGBClassifier()
+clf.fit(X_train, y_train)
+clf.predict_proba(X_test)</pre>
+  </div>
+  <div class="box" style="left: 492px; top: 120px; width: 420px; border-color: var(--hi)">
+    <div class="hd" style="background: var(--hi)">TRY THIS</div>
+<pre class="code" style="font-size: 14px; line-height: 22px"><span class="mark"><span class="k" style="color: inherit">from</span> tabpfn <span class="k" style="color: inherit">import</span> TabPFNClassifier</span>
+
+clf = TabPFNClassifier()
+clf.fit(X_train, y_train)
+clf.predict_proba(X_test)</pre>
+  </div>
+  <div class="a" style="left: 48px; top: 316px; font-size: 24px; line-height: 32px; font-weight: 600">Only the import line changes.</div>
+  <div class="a mut" style="left: 48px; top: 356px; font-size: 13px; line-height: 20px; width: 864px">The class name changes with it. Pipelines, cross-validation and metrics stay the same.</div>
+  <div class="box soft" style="left: 48px; top: 420px; width: 864px">
+    <span><span class="ln">uv add tabpfn</span> · also <b>TabICLClassifier</b> (Inria) · <b>TabFMClassifier</b> (Google)</span>
+  </div>
+</div>
+</section>
+
+<!-- 08 -->
+<section class="slide" data-title="08 same code different inside" hidden>
+<div class="s light">
+  <canvas class="cv" width="960" height="540"></canvas>
+  <div class="h">Same code, different inside</div>
+  <div class="box" style="left: 48px; top: 112px; width: 456px">
+    <div style="display: grid; grid-template-columns: 84px 1fr 1fr; gap: 10px 12px; font-size: 12px; line-height: 17px">
+      <span></span><span class="small" style="letter-spacing: 0.08em">XGBOOST</span><span class="small hi" style="letter-spacing: 0.08em">TABPFN</span>
+      <span class="mut">start</span><span>Empty</span><span>Trained on millions of synthetic tables</span>
+      <span class="mut">fit()</span><span><b>Trains</b>: builds trees from your rows</span><span><b>Stores</b> your rows. No weights change</span>
+      <span class="mut">predict()</span><span>Runs the trees. CPU, very fast</span><span>Reads your rows + new rows in one pass, like a prompt. GPU helps</span>
+      <span class="mut">next table</span><span>Train a new model</span><span>Same model, new rows</span>
+    </div>
+  </div>
+  <div class="box warn" style="left: 48px; top: 388px; width: 456px">
+    <span><b>Do you post-train it?</b> No. Your rows are the prompt.</span>
+    <span class="mut">Fine-tuning is optional, for data far from the synthetic tables.</span>
+  </div>
+  <div class="box" style="left: 600px; top: 432px; width: 312px">
+    <span style="font-size: 12px; line-height: 18px">S-104 → <b class="hi">DIRT 0.83</b><br>S-105 → <b class="hi">NORMAL 0.91</b></span>
+  </div>
+</div>
+</section>
+
+<!-- 09 -->
+<section class="slide" data-title="09 not billions" hidden>
+<div class="s dark">
+  <div class="mosaic" data-cols="10" data-rows="3" data-fade="tr" style="right: 24px; top: 24px"></div>
+  <div class="h">Not billions</div>
+  <div class="a small" style="left: 48px; top: 92px">Parameters, log scale. Each step on the axis is ×1,000.</div>
+  <div id="sizebars" class="a" style="left: 48px; top: 120px; width: 864px"></div>
+  <div class="box" style="left: 48px; top: 404px; width: 420px">
+    <span><b>“Foundation”</b> means trained once, then used on any table. It does not mean huge.</span>
+  </div>
+  <div class="box" style="left: 492px; top: 404px; width: 420px">
+    <span>XGBoost learns every number from your rows. These learned theirs first, mostly from <b>synthetic tables</b>.</span>
+  </div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="10 who makes them" hidden>
+<div class="s light">
+  <div class="h">Who makes them. Read the licence.</div>
+  <div class="box" style="left: 48px; top: 112px; width: 864px; padding: 0; gap: 0">
+    <table class="t" style="width: 100%; font-size: 12px">
+      <tr><th>model</th><th>from</th><th>first</th><th>size</th><th>learned from</th><th>weights</th></tr>
+      <tr><td><b>TabPFN</b></td><td>Univ. Freiburg → Prior Labs</td><td>2022</td><td>7M–53M</td><td>synthetic tables</td><td><span class="lic">v2 open</span> <span class="lic nc">v2.5+ non-commercial</span></td></tr>
+      <tr><td><b>TabICL</b></td><td>Inria</td><td>2025</td><td>28M</td><td>synthetic tables</td><td><span class="lic open">BSD-3</span></td></tr>
+      <tr><td><b>Mitra</b></td><td>Amazon</td><td>2025</td><td>72M</td><td>synthetic tables</td><td><span class="lic open">Apache 2.0</span></td></tr>
+      <tr><td><b>LimiX</b></td><td>Stable AI + Tsinghua</td><td>2025</td><td>16M–400M</td><td>synthetic tables</td><td><span class="lic">v1 Apache 2.0</span> <span class="lic nc">v2 non-commercial</span></td></tr>
+      <tr><td><b>SAP-RPT</b></td><td>SAP</td><td>2025</td><td>not stated</td><td>real tables</td><td><span class="lic">OSS v1 Apache 2.0</span></td></tr>
+      <tr><td><b>TabFM</b></td><td>Google</td><td>2026</td><td>~1.6B</td><td>synthetic tables</td><td><span class="lic nc">non-commercial</span> <span class="lic">BigQuery</span></td></tr>
+    </table>
+  </div>
+  <div class="box" style="left: 48px; top: 368px; width: 420px">
+    <span>All are transformers, built from scratch for tables. The LLM route (TabuLa-8B, a tuned Llama 3) reads ~32 example rows. These read up to millions.</span>
+  </div>
+  <div class="box warn" style="left: 492px; top: 368px; width: 420px">
+    <span><b class="hi">Free to test, not free to ship.</b> For work: TabICL, Mitra, or a paid licence or API.</span>
+  </div>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="11 do they beat XGBoost" hidden>
+<div class="s light">
+  <div class="h">Do they beat XGBoost?</div>
+  <div class="a small" style="left: 48px; top: 92px">From other people’s tests, not mine. TabArena leaderboard, July 2026 snapshot.</div>
+  <div class="box" style="left: 48px; top: 128px; width: 420px">
+    <div class="hd">ELO, 51 REAL DATASETS</div>
+    <div style="display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 12px; line-height: 18px">
+      <span>TabICLv2 (foundation model, default)</span>
+      <div style="display: flex; align-items: center; gap: 10px"><div style="height: 22px; width: 300px; background: var(--hi)"></div><b>~1590</b></div>
+      <span style="margin-top: 8px">LightGBM, tuned + ensembled</span>
+      <div style="display: flex; align-items: center; gap: 10px"><div style="height: 22px; width: 182px; background: var(--line)"></div><b>1432</b></div>
+    </div>
+    <span class="small">Bars start at Elo 1200.</span>
+  </div>
+  <div class="box soft" style="left: 48px; top: 368px; width: 420px">
+    <span><b style="font-size: 28px; line-height: 36px" class="hi">40 of 51</b></span>
+    <span>datasets: TabICLv2 beat the best tuned trees. Every model above the best trees is a foundation model.</span>
+  </div>
+  <div class="box warn" style="left: 492px; top: 128px; width: 420px">
+    <div class="hd">TREE MODELS STILL WIN</div>
+    <span><b>More than 100 features</b>: the foundation model won 1 of 6.</span>
+    <span><b>Large tables</b>: its win rate fell from 89% (under 3k rows) to 64% (over 20k rows).</span>
+    <span><b>Cost</b>: trees are the cheapest to run on a CPU.</span>
+  </div>
+  <div class="box" style="left: 492px; top: 368px; width: 420px">
+    <span>The top spot changes every few months: TabFM, LimiX-2, TabPFN-4. Pick by licence and fit, not by rank.</span>
+  </div>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="12 try it" hidden>
+<div class="s dark">
+  <div class="mosaic" data-cols="10" data-rows="3" data-fade="tr" style="right: 24px; top: 24px"></div>
+  <div class="h">Try it</div>
+  <div class="box" style="left: 48px; top: 112px; width: 420px">
+    <div class="hd">PYTHON</div>
+<pre class="code" style="font-size: 13px; line-height: 20px"><span class="c">$</span> uv add tabicl   <span class="c"># BSD-3</span>
+<span class="c">$</span> uv add tabpfn   <span class="c"># check the licence</span></pre>
+  </div>
+  <div class="box" style="left: 48px; top: 232px; width: 420px">
+    <div class="hd">ON GOOGLE CLOUD</div>
+    <span>TabFM powers <b>AI.PREDICT</b> in BigQuery (preview). One SQL statement. No training step.</span>
+<pre class="code"><span class="k">SELECT</span> * <span class="k">FROM</span> AI.PREDICT(
+  <span class="k">TABLE</span> samples_coded,
+  <span class="k">TABLE</span> samples_new,
+  label_col => 'code')</pre>
+  </div>
+  <div class="box warn" style="left: 492px; top: 112px; width: 420px">
+    <span><b class="hi">Run a bake-off.</b> Same rows, same holdout. Your current model vs a foundation model.</span>
+  </div>
+  <div class="box" style="left: 492px; top: 224px; width: 420px">
+    <div class="hd">GOOD FIT</div>
+    <span>Under ~100k rows and ~100 features · many small models · a fast baseline before you build features</span>
+  </div>
+  <div class="box" style="left: 492px; top: 360px; width: 420px">
+    <div class="hd">MAYBE NOT</div>
+    <span>Wide tables · low-latency scoring on CPU · models a regulator must understand</span>
+  </div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="13 verdict" hidden>
+<div class="s light">
+  <div class="mosaic" data-cols="12" data-rows="4" data-fade="br" style="right: 24px; bottom: 24px"></div>
+  <div class="h">Verdict</div>
+  <div class="ring" style="left: 48px">CAUTION</div>
+  <div class="ring on" style="left: 264px">ASSESS</div>
+  <div class="ring" style="left: 480px">TRIAL</div>
+  <div class="ring" style="left: 696px">ADOPT</div>
+  <div class="dot" style="left: 354px; top: 161px; background: var(--hi)"></div>
+  <div class="a" style="left: 218px; top: 182px; width: 300px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 600">Thoughtworks: Assess · Me: Assess</div>
+  <div class="box" style="left: 48px; top: 232px; width: 420px">
+    <span><b>Then</b> (TabPFN, Apr 2025): small tables, classification only.</span>
+    <span><b>Now</b>: 1M rows with open weights, 10M through an API. Regression too.</span>
+  </div>
+  <div class="box soft" style="left: 492px; top: 232px; width: 420px">
+    <span style="font-size: 16px; line-height: 26px">LLMs <b>write words</b>.</span>
+    <span style="font-size: 16px; line-height: 26px">Extraction models <b>read documents</b>.</span>
+    <span style="font-size: 16px; line-height: 26px">Tabular foundation models <b class="hi">read tables</b>.</span>
+  </div>
+  <div class="a small" style="left: 48px; top: 468px">dbirks.github.io/techradar/2026/foundation-models-for-structured-data/</div>
+</div>
+</section>
+
+</div>
+<script>
+// Size bars (slide 9): log scale from 10^2 to 10^12.
+(function () {
+  var rows = [
+    ['XGBoost, demo table', 700, '~700 numbers', 'line'],
+    ['TabPFN v2', 7e6, '7M', 'line'],
+    ['TabICLv2', 2.8e7, '28M', 'line'],
+    ['TabPFN-3', 5.3e7, '53M', 'line'],
+    ['LimiX-2', 4e8, '400M', 'line'],
+    ['TabFM', 1.6e9, '~1.6B', 'line'],
+    ['Llama 3.1 (an LLM)', 4.05e11, '405B', 'hi']
+  ];
+  var el = document.getElementById('sizebars'), track = 540, html = '';
+  rows.forEach(function (r) {
+    var w = Math.max(4, (Math.log10(r[1]) - 2) / 10 * track);
+    html += '<div style="display: grid; grid-template-columns: 196px ' + track + 'px 1fr; align-items: center; height: 34px; font-size: 12px">' +
+      '<span' + (r[3] === 'hi' ? ' class="mut"' : '') + '>' + r[0] + '</span>' +
+      '<div style="height: 18px; width: ' + w.toFixed(0) + 'px; background: var(--' + r[3] + ')"></div>' +
+      '<span style="padding-left: 12px"><b>' + r[2] + '</b></span></div>';
+  });
+  var ticks = [['1K', 3], ['1M', 6], ['1B', 9], ['1T', 12]];
+  html += '<div style="position: relative; height: 24px; margin-left: 196px; width: ' + track + 'px; border-top: 1px solid var(--mut)">';
+  ticks.forEach(function (t) { html += '<span class="small" style="position: absolute; top: 4px; left: ' + ((t[1] - 2) / 10 * track - 8).toFixed(0) + 'px">' + t[0] + '</span>'; });
+  el.innerHTML = html + '</div>';
+})();
+
+// Sage mosaics: light and dark tiles mixed, fading toward one corner.
+document.querySelectorAll('.mosaic').forEach(function (m, mi) {
+  var cols = +m.dataset.cols, rows = +m.dataset.rows, fade = m.dataset.fade || 'tr', html = '';
+  m.style.gridTemplateColumns = 'repeat(' + cols + ', 14px)';
+  for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+    var h = Math.sin((r * 31 + c * 17 + mi * 7) * 12.9898) * 43758.5453; h -= Math.floor(h);
+    var dx = c / (cols - 1), dy = fade === 'tr' ? r / Math.max(1, rows - 1) : 1 - r / Math.max(1, rows - 1);
+    var keep = (dx * 0.8 + (1 - dy) * 0.5);
+    var shade = 1 + Math.floor(h * 4);
+    var op = h < keep - 0.15 ? 1 : 0;
+    html += '<i style="background: var(--tile' + shade + '); opacity: ' + op + '"></i>';
+  }
+  m.innerHTML = html;
+});
+
+// Arrow keys, Space, PageUp/PageDown (clickers), Home/End. F toggles full screen.
+// Tap or click advances; the left quarter goes back. Drag a 3D scene to rotate it. The URL hash keeps the slide number (#3).
+const OPTS = [
+  { key: 'fm-01-title', scene: 'table', theme: 'light', thick: 1.5, zoom: 7.8, center: [0.77, 0.5], target: [0, 0.3, 0] },
+  null, null, null, null, null, null,
+  { key: 'fm-08-prompt', scene: 'graph', theme: 'light', thick: 1.5, zoom: 9.6, center: [0.8, 0.58], target: [0, 0.6, 0], graph: {
+    nodes: {
+      ctx: { x: -7.0, z: 2.4, w: 2.0, d: 1.6, h: 1.5, m: 'body', stack: 3, label: 'rows with codes' },
+      nw:  { x: -3.1, z: 6.3, w: 2.0, d: 1.6, h: 0.9, m: 'white', stack: 2, label: 'new rows', ly: -1.9 },
+      mdl: { x: -1.4, z: -1.4, w: 2.8, d: 2.8, h: 2.4, m: 'dark', label: 'TabPFN · weights frozen' },
+      out: { x: 3.15, z: -4.45, w: 1.3, d: 1.3, h: 0.7, m: 'accent', label: 'codes', lc: '#B85A2B' }
+    },
+    flows: [
+      { a: 'ctx', b: 'mdl', every: 0.45, m: 'body', y: 0.5, size: 0.42 },
+      { a: 'nw', b: 'mdl', every: 0.8, m: 'white', y: 0.5, size: 0.42 },
+      { a: 'mdl', b: 'out', every: 0.8, m: 'accent', y: 0.5, size: 0.42 }
+    ] } },
+  null, null, null, null, null
+];
+const slides = [...document.querySelectorAll('.slide')];
+const stage = document.getElementById('stage');
+let cur = -1, handle = null, scale = 1;
+function fit() {
+  scale = Math.min(innerWidth / 960, innerHeight / 540);
+  stage.style.transform = `scale(${scale}) translate(-50%, -50%)`;
+  if (handle) handle.set({ renderScale: scale });
+}
+function show(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  if (i === cur) return;
+  if (handle) { handle.dispose(); handle = null; }
+  if (cur >= 0) slides[cur].hidden = true;
+  cur = i; const s = slides[i]; s.hidden = false;
+  document.body.style.background = getComputedStyle(s.querySelector('.s')).getPropertyValue('--bg');
+  const o = OPTS[i], cv = s.querySelector('canvas.cv');
+  if (o && cv && window.FMRender) {
+    const fresh = cv.cloneNode(false); cv.replaceWith(fresh);
+    const extra = { renderScale: scale };
+    if (window.__still != null) extra.still = window.__still;
+    handle = window.FMRender.mount(fresh, Object.assign({}, o, extra));
+  }
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+});
+
+// Tap to advance (tap the left quarter to go back). A drag on a 3D figure rotates it instead.
+let tap = null;
+stage.addEventListener('pointerdown', (e) => { tap = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+stage.addEventListener('pointerup', (e) => {
+  if (!tap) return;
+  const moved = Math.hypot(e.clientX - tap.x, e.clientY - tap.y), quick = performance.now() - tap.t < 400; tap = null;
+  if (moved > 10 || !quick || e.button > 0) return;
+  if (e.clientX < innerWidth * 0.25) show(cur - 1); else show(cur + 1);
+}, true);
+addEventListener('resize', fit);
+fit();
+show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
