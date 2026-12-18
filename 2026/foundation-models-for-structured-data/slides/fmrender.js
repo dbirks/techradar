@@ -158,13 +158,13 @@
     // a label column where the front rows are blank until predictions drop in. Loops.
     table: function (api) {
       var T = api.T, root = api.root, o = api.opts.table || {};
-      var COLS = o.cols || ['Fe', 'Cu', 'Si', 'H2O', 'glycol', 'visc', 'code'];
+      var COLS = o.cols || ['iron', 'copper', 'silicon', 'water', 'glycol', 'viscosity', 'code'];
       var ROWS = o.rows || 7, BLANK = o.blank || 3, S = 0.86, GAP = 1.0, NC = COLS.length;
       function X(c) { return (c - (NC - 1) / 2) * GAP; }
       function Z(r) { return (r - (ROWS - 1) / 2) * GAP; }
       COLS.forEach(function (name, c) {
         var hd = boxMesh(api, S, 0.24, S, api.M.dark); hd.position.set(X(c), 0.12, Z(-1.15)); root.add(hd);
-        api.label(name, X(c), 0.5, Z(-1.15), { size: 12, weight: 500 });
+        if (c === NC - 1) api.label(o.labelText || 'code', X(c), 0.5, Z(-1.15), { size: 12, weight: 600 });
       });
       for (var r = 0; r < ROWS; r++) for (var c = 0; c < NC - 1; c++) {
         var h = 0.12 + 0.6 * hash(r * 13 + c * 7);

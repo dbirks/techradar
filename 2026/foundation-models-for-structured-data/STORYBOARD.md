@@ -4,6 +4,16 @@ Slide list and slide text. Not built yet. The format follows the Talos and Victo
 
 Writing style: loosely ASD-STE100, first person where the story is personal. Short sentences, plain verbs, technical terms where they help. All data is fictional unless a source is named. Numbers come from [NOTES.md](NOTES.md); check each one before the slide is final.
 
+**Changes after the first build (v4.1)**
+
+- Slide 2: header "The type I want out"; bottom line names Pydantic and Zod only.
+- Slide 3: gentler lead ("Try not to use…"); the one-character story is now general, not a talk.
+- Slide 5: "Closer. Much closer." removed. Still needs a real screenshot of the blip (the workspace cannot reach thoughtworks.com; drop `slides/blip.png` in and the slide will use it).
+- Slide 6: column names spelled out (iron ppm, copper ppm, silicon ppm, viscosity); no client named; "What you'd normally reach for".
+- Slide 7: one line introduces TabPFN before the code.
+- Slide 9: the 405B bar is labelled "for scale" and says no tabular model uses Llama.
+- Slide 10: title "Who makes them"; SAP size 16M (shared weights); SAP open checkpoints are research only.
+
 **Changes in v4**
 
 - Wording now follows David's own telling of the story.

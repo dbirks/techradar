@@ -95,7 +95,7 @@ table.t td.n { text-align: right; }
   <svg class="arrow" style="left: 754px; top: 118px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
   <div class="chip acc" style="left: 782px; top: 112px">Invoice{…}</div>
   <div class="box" style="left: 492px; top: 160px; width: 420px">
-    <div class="hd">THE TYPE YOU WANT OUT</div>
+    <div class="hd">THE TYPE I WANT OUT</div>
 <pre class="code"><span class="k">class</span> LineItem(BaseModel):
     part: str
     qty: int
@@ -109,7 +109,7 @@ table.t td.n { text-align: right; }
 inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
   </div>
   <div class="box soft" style="left: 48px; top: 438px; width: 864px">
-    <span>Same idea in TypeScript (<b>Zod</b>) and Java (<b>Spring AI</b>: <span class="ln">.entity(Invoice.class)</span>). Recent client work: data out of PDFs.</span>
+    <span>Python: <b>Pydantic</b>. TypeScript: <b>Zod</b>. Recent client work: pull data out of PDFs into types like this one.</span>
   </div>
 </div>
 </section>
@@ -118,21 +118,21 @@ inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
 <section class="slide" data-title="03 what I was going to say" hidden>
 <div class="s dark">
   <div class="h">What I was going to say</div>
-  <div class="a lead" style="left: 48px; top: 112px; width: 864px">Don’t use a big, slow frontier model for that. Use a <b class="hi">small model made for the job</b>.</div>
-  <div class="box" style="left: 48px; top: 168px; width: 272px; height: 248px">
+  <div class="a lead" style="left: 48px; top: 112px; width: 864px">Try not to use a big, slow frontier model for that. Use a <b class="hi">small model, post-trained for the job</b>.</div>
+  <div class="box" style="left: 48px; top: 180px; width: 272px; height: 240px">
     <div class="hd">FRONTIER LLM</div>
     <div class="small" style="height: 92px; overflow: hidden">The invoice number is INV-31207. It was issued on 3 November 2026. The line items are: two brackets at $40.00 each, one pump at…</div>
     <span>It reasons, then writes. Many tokens for one answer.</span>
   </div>
-  <div class="box" style="left: 344px; top: 168px; width: 272px; height: 248px">
+  <div class="box" style="left: 344px; top: 180px; width: 272px; height: 240px">
     <div class="hd">POST-TRAINED SMALL MODEL</div>
     <div style="height: 92px; display: flex; align-items: center; gap: 14px">
       <div style="width: 64px; height: 64px; border: 3px solid var(--hi); color: var(--hi); font-size: 40px; line-height: 64px; text-align: center; font-weight: 600">B</div>
       <span class="small">one character<br>= one class</span>
     </div>
-    <span>A talk I heard: a team post-trained a small model so hard that it answers with one character. Now it is a classifier.</span>
+    <span>You can post-train a small model so hard that it answers with one character. Then it works as a classifier.</span>
   </div>
-  <div class="box" style="left: 640px; top: 168px; width: 272px; height: 248px">
+  <div class="box" style="left: 640px; top: 180px; width: 272px; height: 240px">
     <div class="hd">DECISION MODEL</div>
     <div style="height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11px; line-height: 16px">
       <div style="display: grid; grid-template-columns: 64px 1fr 36px; gap: 8px; align-items: center"><span>approve</span><div style="height: 10px; width: 91%; background: var(--hi)"></div><span>0.91</span></div>
@@ -204,9 +204,11 @@ inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
       <div style="height: 8px; width: 84%; background: var(--soft2)"></div>
     </div>
   </div>
+  <!-- A real screenshot goes here: save it as slides/blip.png and it covers the mock frame above. -->
+  <img src="blip.png" alt="The Thoughtworks Radar blip for foundation models for structured data" class="a" style="left: 48px; top: 112px; width: 432px; height: 312px; object-fit: contain; object-position: top left; box-sizing: border-box; border: 3px solid var(--line); background: #FFFFFF" onerror="this.remove()">
   <div class="box" style="left: 504px; top: 112px; width: 408px">
-    <span style="font-size: 22px; line-height: 30px; font-weight: 600">Closer. Much closer.</span>
-    <span>Not text in, JSON out. <b class="hi">Tables in, predictions out.</b></span>
+    <span class="lead">It is not about text in, JSON out.</span>
+    <span class="lead">It is about <b class="hi">tables in, predictions out</b>.</span>
   </div>
   <div class="box" style="left: 504px; top: 248px; width: 408px; padding: 0; gap: 0">
     <table class="t" style="width: 100%; white-space: nowrap">
@@ -226,7 +228,7 @@ inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
   <div class="chip" style="right: 48px; top: 54px">new to me a few weeks ago</div>
   <div class="box" style="left: 48px; top: 112px; width: 864px; padding: 0; gap: 0">
     <table class="t" style="width: 100%">
-      <tr><th>sample</th><th>Fe ppm</th><th>Cu ppm</th><th>Si ppm</th><th>water %</th><th>glycol</th><th>visc. cSt</th><th>diagnosis code</th></tr>
+      <tr><th>sample</th><th>iron ppm</th><th>copper ppm</th><th>silicon ppm</th><th>water %</th><th>glycol</th><th>viscosity</th><th>diagnosis code</th></tr>
       <tr><td>S-101</td><td class="n">12</td><td class="n">4</td><td class="n">8</td><td class="n">0.02</td><td>no</td><td class="n">98</td><td>NORMAL</td></tr>
       <tr><td>S-102</td><td class="n">85</td><td class="n">6</td><td class="n">41</td><td class="n">0.03</td><td>no</td><td class="n">101</td><td>DIRT</td></tr>
       <tr><td>S-103</td><td class="n">30</td><td class="n">52</td><td class="n">9</td><td class="n">0.40</td><td>yes</td><td class="n">87</td><td>COOLANT</td></tr>
@@ -234,14 +236,14 @@ inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
       <tr><td>S-105</td><td class="n">15</td><td class="n">3</td><td class="n">7</td><td class="n">0.01</td><td>no</td><td class="n">97</td><td class="q">?</td></tr>
     </table>
   </div>
-  <div class="a small" style="left: 48px; top: 304px">Fe iron (wear) · Cu copper · Si silicon (dirt) · fictional values</div>
+  <div class="a small" style="left: 48px; top: 304px">Example with fictional values.</div>
   <div class="box" style="left: 48px; top: 336px; width: 420px; height: 156px">
-    <div class="hd">A PAST CLIENT</div>
-    <span>Analysts read lab results from oil samples and chose a diagnosis code.</span>
-    <span>Years of coded samples: rows with answers. A new sample: a row with a blank code.</span>
+    <div class="hd">EXAMPLE</div>
+    <span>Analysts read lab results from oil samples and choose a diagnosis code.</span>
+    <span>Coded samples are rows with answers. A new sample is a row with a blank code.</span>
   </div>
   <div class="box" style="left: 492px; top: 336px; width: 420px; height: 156px">
-    <div class="hd">WHAT THEY USED</div>
+    <div class="hd">WHAT YOU’D NORMALLY REACH FOR</div>
     <span><b>XGBoost</b>: hundreds of small decision trees. Each tree fixes the errors of the ones before it.</span>
     <span>Fast and accurate. One model per question.</span>
   </div>
@@ -252,7 +254,8 @@ inv = llm.parse(pdf, Invoice)  <span class="c"># JSON → Invoice</span></pre>
 <section class="slide" data-title="07 scikit-learn" hidden>
 <div class="s dark">
   <div class="h">If you use <span style="background: var(--line); color: var(--bg); padding: 0 8px">scikit-learn</span></div>
-  <div class="box" style="left: 48px; top: 120px; width: 420px">
+  <div class="a mut" style="left: 48px; top: 92px; font-size: 13px; line-height: 20px">TabPFN (Prior Labs) is the best-known tabular foundation model. It has a scikit-learn API.</div>
+  <div class="box" style="left: 48px; top: 128px; width: 420px">
     <div class="hd">TODAY</div>
 <pre class="code" style="font-size: 14px; line-height: 22px"><span class="k">from</span> xgboost <span class="k">import</span> XGBClassifier
 
@@ -260,7 +263,7 @@ clf = XGBClassifier()
 clf.fit(X_train, y_train)
 clf.predict_proba(X_test)</pre>
   </div>
-  <div class="box" style="left: 492px; top: 120px; width: 420px; border-color: var(--hi)">
+  <div class="box" style="left: 492px; top: 128px; width: 420px; border-color: var(--hi)">
     <div class="hd" style="background: var(--hi)">TRY THIS</div>
 <pre class="code" style="font-size: 14px; line-height: 22px"><span class="mark"><span class="k" style="color: inherit">from</span> tabpfn <span class="k" style="color: inherit">import</span> TabPFNClassifier</span>
 
@@ -305,7 +308,7 @@ clf.predict_proba(X_test)</pre>
 <div class="s dark">
   <div class="mosaic" data-cols="10" data-rows="3" data-fade="tr" style="right: 24px; top: 24px"></div>
   <div class="h">Not billions</div>
-  <div class="a small" style="left: 48px; top: 92px">Parameters, log scale. Each step on the axis is ×1,000.</div>
+  <div class="a small" style="left: 48px; top: 92px">Parameters, log scale. Each step on the axis is ×1,000. No tabular model uses Llama; it is here only for scale.</div>
   <div id="sizebars" class="a" style="left: 48px; top: 120px; width: 864px"></div>
   <div class="box" style="left: 48px; top: 404px; width: 420px">
     <span><b>“Foundation”</b> means trained once, then used on any table. It does not mean huge.</span>
@@ -319,16 +322,16 @@ clf.predict_proba(X_test)</pre>
 <!-- 10 -->
 <section class="slide" data-title="10 who makes them" hidden>
 <div class="s light">
-  <div class="h">Who makes them. Read the licence.</div>
+  <div class="h">Who makes them</div>
   <div class="box" style="left: 48px; top: 112px; width: 864px; padding: 0; gap: 0">
-    <table class="t" style="width: 100%; font-size: 12px">
-      <tr><th>model</th><th>from</th><th>first</th><th>size</th><th>learned from</th><th>weights</th></tr>
-      <tr><td><b>TabPFN</b></td><td>Univ. Freiburg → Prior Labs</td><td>2022</td><td>7M–53M</td><td>synthetic tables</td><td><span class="lic">v2 open</span> <span class="lic nc">v2.5+ non-commercial</span></td></tr>
-      <tr><td><b>TabICL</b></td><td>Inria</td><td>2025</td><td>28M</td><td>synthetic tables</td><td><span class="lic open">BSD-3</span></td></tr>
-      <tr><td><b>Mitra</b></td><td>Amazon</td><td>2025</td><td>72M</td><td>synthetic tables</td><td><span class="lic open">Apache 2.0</span></td></tr>
-      <tr><td><b>LimiX</b></td><td>Stable AI + Tsinghua</td><td>2025</td><td>16M–400M</td><td>synthetic tables</td><td><span class="lic">v1 Apache 2.0</span> <span class="lic nc">v2 non-commercial</span></td></tr>
-      <tr><td><b>SAP-RPT</b></td><td>SAP</td><td>2025</td><td>not stated</td><td>real tables</td><td><span class="lic">OSS v1 Apache 2.0</span></td></tr>
-      <tr><td><b>TabFM</b></td><td>Google</td><td>2026</td><td>~1.6B</td><td>synthetic tables</td><td><span class="lic nc">non-commercial</span> <span class="lic">BigQuery</span></td></tr>
+    <table class="t" style="width: 100%; font-size: 12px; white-space: nowrap">
+      <tr><th>model</th><th>from</th><th>first</th><th>size</th><th>trained on</th><th>weights</th></tr>
+      <tr><td><b>TabPFN</b></td><td>Univ. Freiburg → Prior Labs</td><td>2022</td><td>7M–53M</td><td>synthetic</td><td><span class="lic">v2 open</span> <span class="lic nc">v2.5+ non-comm.</span></td></tr>
+      <tr><td><b>TabICL</b></td><td>Inria</td><td>2025</td><td>28M</td><td>synthetic</td><td><span class="lic open">BSD-3</span></td></tr>
+      <tr><td><b>Mitra</b></td><td>Amazon</td><td>2025</td><td>72M</td><td>synthetic</td><td><span class="lic open">Apache 2.0</span></td></tr>
+      <tr><td><b>LimiX</b></td><td>Stable AI + Tsinghua</td><td>2025</td><td>16M–400M</td><td>synthetic</td><td><span class="lic">v1 Apache 2.0</span> <span class="lic nc">v2 non-comm.</span></td></tr>
+      <tr><td><b>SAP-RPT</b></td><td>SAP</td><td>2025</td><td>16M</td><td>real tables</td><td><span class="lic nc">OSS research only</span> <span class="lic">paid API</span></td></tr>
+      <tr><td><b>TabFM</b></td><td>Google</td><td>2026</td><td>~1.6B</td><td>synthetic</td><td><span class="lic nc">non-commercial</span> <span class="lic">BigQuery</span></td></tr>
     </table>
   </div>
   <div class="box" style="left: 48px; top: 368px; width: 420px">
@@ -438,7 +441,7 @@ clf.predict_proba(X_test)</pre>
     ['TabPFN-3', 5.3e7, '53M', 'line'],
     ['LimiX-2', 4e8, '400M', 'line'],
     ['TabFM', 1.6e9, '~1.6B', 'line'],
-    ['Llama 3.1 (an LLM)', 4.05e11, '405B', 'hi']
+    ['For scale: a big open LLM', 4.05e11, '405B (Llama 3.1)', 'hi']
   ];
   var el = document.getElementById('sizebars'), track = 540, html = '';
   rows.forEach(function (r) {

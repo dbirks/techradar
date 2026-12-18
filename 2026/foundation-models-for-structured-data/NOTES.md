@@ -85,7 +85,7 @@ Observation: the blip text describes organization-specific pretraining on event 
 | TabICL | Inria (SODA team) | Feb 2025 | TabICLv2 (Feb 2026) | v2: 27.6M clf / 28.5M reg | pip `tabicl` | BSD-3, no gating |
 | Mitra | Amazon (AutoGluon team) | 2025 (paper arXiv Oct 2025, NeurIPS 2025; verify first release month) | Mitra-v2 (Sep 2026) | v1 72M · v2 75.7M | AutoGluon; HF | Apache 2.0 |
 | LimiX | Stable AI + Tsinghua (Cui Peng) | 2025-08-29 (LimiX-16M) | LimiX-2 (2026-09-16) | 16M · 2M (Nov 2025) · LimiX-2 400M | HF | v1: Apache 2.0. LimiX-2: non-commercial |
-| ConTextTab → SAP-RPT | SAP | Jun 2025 (arXiv; NeurIPS 2025) | RPT-1.5 GA, 1.6 | not stated | SAP AI Core; `sap-rpt-1-oss` on HF | OSS: Apache 2.0; RPT commercial |
+| ConTextTab → SAP-RPT | SAP | Jun 2025 (arXiv; NeurIPS 2025) | RPT-1.5 GA, 1.6 | 16M trainable (base: 12 layers, d=768, weights shared across blocks; 172M if unshared) plus the all-MiniLM-L6-v2 text embedder; model card gives no count | SAP AI Core; `sap-rpt-1-oss` on HF | OSS: code Apache 2.0, checkpoints research / non-commercial only (trained on T4); RPT-1.5 / 1.6 commercial |
 | TabDPT | Layer 6 (TD Bank) | Oct 2024 | v3 paper Jan 2026 | not stated in sources read | GitHub / HF | open weights (check licence) |
 | TabFM | Google Research | 2026-06-30 | 1.0 | ~1.6B per model (classifier and regressor are separate) | HF + GitHub; BigQuery `AI.PREDICT` (preview) | TabFM Non-Commercial License v1.0 (code Apache 2.0) |
 | NEXUS | Fundamental | Feb 2026 | — | not disclosed | AWS Marketplace / SageMaker JumpStart | commercial |
@@ -107,6 +107,7 @@ Measured here (scikit-learn breast-cancer set, 569 rows × 30 features, 50/50 sp
 |---|---|---|
 | XGBoost (demo above) | ~700 numbers | all learned from your rows |
 | LimiX-2M | 2M | |
+| ConTextTab / sap-rpt-1-oss | 16M trainable | shared weights; 172M if unshared |
 | TabPFN v2 | 7M | |
 | TabICLv2 | 28M | |
 | TabPFN-3 | 53M | |
