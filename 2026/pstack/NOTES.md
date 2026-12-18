@@ -170,3 +170,24 @@ Against:
 - Maven workshop: https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers
 - pstack-claude port: https://github.com/michael-denyer/pstack-claude
 - Radar dataset used for the blip check: https://github.com/setchy/thoughtworks-tech-radar-volumes
+
+## Lauren Tan background and the overnight story (added 2026-12-17)
+
+- pstack README: worked with millions of lines of code at Meta, Netflix and Cursor; on the React core team, helps build and maintain React Compiler.
+- Interview archive (poteto.fyi/en/interviews): left Meta, took a month off for burnout; at Cursor worked on agent window performance; now on the Grok Bot engineering team at SpaceXAI. Grok Bot went from first line of code to launch in seven weeks (launched 2026-08-13).
+- SpaceX completed the Cursor acquisition on 2026-08-14 ($60B, all stock). xAI was renamed SpaceXAI in July 2026. Talk listings write "SpaceXSI" or "SpaceX SI"; the company name in press is SpaceXAI.
+- Origin: she spent much of the day watching one agent, so she wrote down how she would do the work as skills (Matt Pocock Q&A, 2026-10-03).
+- Trust curve (her framing): watch one agent and correct it → write the fix into a skill → verification skills so agents run the app → squad of bots → agents merge their own PRs. "There is no shortcut, because this curve is really your own personal trust in agents."
+- Overnight: one morning she woke to about 20 PRs already merged and reviewed them on main. Now she reads the commit history in the morning instead of reviewing every line. Morning audit: revert anything wrong, add a lint rule.
+- Before overnight merges (tenten summary of her Oct 2 interview): a verification skill for every app, lint rules for recurring mistakes, a verifier swarm that must return clean on the exact patch, CI green on a head rebased onto trunk. She says installing pstack alone does not get you there; the checks took months.
+- Numbers, all self-reported: about 1,000 PRs in one month, then about 2,500 in August 2026 (The Neuron counted 2,462). Much of it is "gardening": restructuring and deleting patterns.
+- One outside side-by-side (Rob O'Shaughnessy): about 30 minutes without pstack, about an hour with it; the pstack run caught three hallucinated claims.
+
+## Core features worth a slide
+
+- **Verification skill + feature map.** `/create-verification-skill` interviews the repo and writes `.cursor/skills/verify-<app>/` with Launch, Doctor, Drive, Evidence, Cleanup sections, plus `features/` (README index + one file per feature with four H2s: Sub-features, How to get to it, Driving it, Proof). It proves itself end to end once. `/maintain-verification-skill` keeps the map current (daily, ideally scheduled). Worked example in `skills/create-verification-skill/references/feature-map-example/` (a Notes app driven by a `control-notes` CLI).
+- **Control CLI.** Guide advice: when agents keep writing throwaway scripts to click through the app, build a small CLI the skill calls. Traits: few composable commands, `--dry-run`, progressive subcommands, errors that say what to do, rich `--help`, JSON output.
+- **Blinded skill evals.** Eval playbook: preregister checks, control arm, no "eval/test/judge/benchmark" in anything the candidate sees, k ≥ 2 trials, deterministic grading first, one judge from another vendor, read every output. She loops skill changes until 10/10.
+- **Scripts in skills.** `poteto-mode/scripts` (`watch-pr`, `worktree-audit.sh`), `show-me-your-work/scripts/log.sh`, a full `statechart` toolchain (TLA+/Lean to Mermaid).
+
+Sources: https://poteto.fyi/en/interviews/ · https://developer.tenten.co/pstack-verification-agent-merge · https://xiaohu.ai/en/article/cursor-agent-team-24x7/ · https://cursor.com/en-US/blog/joining-spacex
