@@ -1,37 +1,30 @@
-# pstack — storyboard v3 (wording draft)
+# pstack — storyboard v4 (wording draft)
 
 Words and layout only. No visual design yet. Five-minute lightning talk, dense slides, no speaker notes.
 
-Style taken from the Talos and VictoriaMetrics decks:
+v4 follows David's own story order: skills in one slide → why this write-in → who made it and the overnight story → how you use it → the core features → demo → who it's for → verdict.
 
-- Build up from basics for a mixed audience before the product appears (Talos starts at "one API runs containers"; VictoriaMetrics at "three things you can watch").
-- Titles are short claims, questions, or plain labels: "Why not SSH and Docker Compose?", "Cardinality", "Who it's for".
-- One fictional, concrete example carried through (acme/shop, `checkout`).
-- Small caps labels on boxes: WHAT IF YOU NEED, WHAT IS LEFT, GOOD FIT, MAYBE NOT.
-- A one-line banner at the bottom that lands the point: "You can still debug. You do it through the API."
-- Definitions with a colon: "Cardinality: the number of unique series."
-- Verdict slide: ring bar, Thoughtworks vs Me, a two-line closing, the URL.
-
-pstack is a **write-in**: not a Thoughtworks Radar blip.
+Style from the Talos and VictoriaMetrics decks: short claim or question titles, CAPS box labels, one fictional example carried through, a one-line banner at the bottom, verdict with ring bar and a two-line closing.
 
 ## Table of contents
 
 | # | Slide | Time | Job |
 |---|---|---|---|
 | 1 | Title | 10 s | Name, pitch, write-in |
-| 2 | A skill is a Markdown file *(optional)* | 20 s | Basics: skills and plugins |
-| 3 | Why not just prompt it? | 25 s | The problem, in the Talos "Why not SSH" pattern |
-| 4 | One command. The rest is a library. | 20 s | Structure |
-| 5 | Step 1: pick your models | 15 s | `/setup-pstack` |
-| 6 | Step 2: give it a goal and a check | 30 s | `/poteto-mode`, what you write and what it does |
-| 7 | Step 3: steer it | 20 s | Follow-ups, principle names, `/goal` |
-| 8 | Skills you type yourself *(optional)* | 15 s | The side doors |
-| 9 | Demo | 75 s | OpenCode + Cerebras, live |
-| 10 | Who it's for | 20 s | Good fit / maybe not, incl. costs |
-| 11 | Its neighbors on the Radar | 20 s | Write-in context |
-| 12 | Verdict | 15 s | Ring, closing line, URL |
+| 2 | Skills in one slide | 20 s | File structure, example, plugins, progressive disclosure |
+| 3 | Why this one? | 25 s | Write-in next to mattpocock/skills; agents know the rules but skip them; tokens for trust |
+| 4 | Who made it | 20 s | Lauren Tan, career, the overnight story |
+| 5 | The trust curve | 15 s | Her five stages, from watching one agent to auto-merge |
+| 6 | What is in pstack | 15 s | 1 entry point, 22 playbooks, 36 skills, 24 principles |
+| 7 | How you use it | 30 s | `/setup-pstack`, then `/poteto-mode` and the cascade |
+| 8 | Core feature: the agent runs your app | 20 s | Verification skill, feature map, control CLI |
+| 9 | Core feature: skills get unit tests | 15 s | Blinded evals |
+| 10 | Core feature: mistakes become code | 15 s | `/correct`, lint rules, the morning audit |
+| 11 | Demo | 60 s | OpenCode + Cerebras, live |
+| 12 | Who it's for | 15 s | Good fit / maybe not |
+| 13 | Verdict | 15 s | Ring, closing line, URL |
 
-Without 2 and 8: 270 s. Keep at most one of them. Slide 2 can go if the audience saw the agent skills talk.
+Total: 275 s. First cuts if it runs long: slide 5 (fold one line into slide 4), slide 9 (fold into slide 8's banner).
 
 ## Slides
 
@@ -39,13 +32,23 @@ Without 2 and 8: 270 s. Keep at most one of them. Slide 2 can go if the audience
 
 - Kicker: WINTER 2026 · TECH RADAR
 - **pstack**
-- Subtitle: *Make the agent prove it* (see options)
-- Line: Thoughtworks Radar: not on it (write-in) · 5 min
+- Subtitle: *Agent skills that make the agent prove it*
+- Line: Thoughtworks Radar: write-in · 5 min
 
-### 02 A skill is a Markdown file *(optional)*
+### 02 Skills in one slide
 
-- Title: A skill is a Markdown file the agent reads when it needs it
-- Left, a file box: `release-notes/SKILL.md`
+- Title: A skill is a folder with a Markdown file
+- Left, file tree:
+
+  ```text
+  release-notes/
+  ├── SKILL.md       name, description, steps
+  ├── scripts/       optional: code the agent runs
+  ├── references/    optional: docs it reads when needed
+  └── assets/        optional: templates
+  ```
+
+- Middle, the example `SKILL.md`:
 
   ```markdown
   ---
@@ -53,152 +56,178 @@ Without 2 and 8: 270 s. Keep at most one of them. Slide 2 can go if the audience
   description: Write release notes from merged PRs.
     Use when asked for release notes or a changelog.
   ---
-  1. List the PRs merged since the last tag.
+  1. Run scripts/merged-prs.sh to list PRs since the last tag.
   2. Group them: features, fixes, chores.
   3. Write one line per PR, with a link.
   ```
 
-- Right, three boxes:
-  - **SKILL**: a folder with a `SKILL.md`. The agent sees only the name and description until it needs the rest.
-  - **PLUGIN**: a bundle of skills (and agents, hooks) you install with one command.
-  - **SAME FORMAT**: Claude Code, Cursor, Codex, OpenCode and others read it.
-- Banner: pstack is a plugin of 60 skills.
+- Right, LOADED A LITTLE AT A TIME (three steps, top to bottom):
+  1. At start: only the name and description.
+  2. When a task matches: the rest of `SKILL.md`.
+  3. When a step needs it: a script or a reference file.
+- Bottom box, SKILL LIBRARIES: Anthropic made the format for Claude (October 2025), then opened it (agentskills.io). Cursor, Codex, Copilot, OpenCode and others read it now. A library is a set of skills from one person or a team, usually installed as a plugin. Some skills are only docs. Some ship scripts.
+- Banner: Many small skills, not one big prompt. The agent loads only what the task needs.
 
-### 03 Why not just prompt it?
+### 03 Why this one?
 
-- Title: Why not just prompt it?
-- Top, a short exchange:
-  - `you:` fix the duplicate notification bug
-  - `agent:` Fixed! I added a check in `sendNotification`.
-- Box, WHAT IF YOU NEED:
-  - proof the bug happened before the fix?
-  - the real cause, not the first plausible one?
-  - a test that fails first, then passes?
-  - a 10-line diff, not 400 lines?
-  - a second model to try to break it?
-  - to leave it running overnight, and trust the result?
-- Banner: You can write all of that in every prompt. Or you can install it once.
+- Title: Why this one?
+- Left box, ON THE RADAR: mattpocock/skills, Trial (November 2026). Small skills you adapt and compose.
+- Right box, THE WRITE-IN: pstack. Another skill library I kept hearing about.
+- Middle, the problem, as a short exchange:
+  - An agent copies the same `toTitleCase` helper into 20 files.
+  - `you:` DRY this up.
+  - `agent:` Done. One shared helper, 20 imports.
+  - Caption: It knows how. It doesn't do it unless you tell it.
+- Box, WHAT PSTACK DOES: tells the agent, every time. Principles, checks and second opinions, built into each task.
+- Box, THE TRADE:
+  - you pay: a lot of tokens
+  - you get: robustness you can build on, and a reason to trust the agent with more
+- Banner: pstack kicks the agent in the pants, on every task, so you don't have to.
 
-### 04 One command. The rest is a library.
+### 04 Who made it
 
-- Title: pstack: one command, the rest is a library
+- Title: p is for poteto
+- Left, a timeline:
+  - Netflix
+  - Meta: React core team, React Compiler
+  - Cursor: agent performance
+  - August 2026: Cursor joins SpaceXAI
+  - Now: the Grok Bot team at SpaceXAI
+- Name line: **Lauren Tan** (poteto). pstack = poteto stack. Open-sourced May 2026, MIT.
+- Right box, THE OVERNIGHT STORY:
+  - At first, she watched one agent all day.
+  - So she wrote down how she works, as skills.
+  - Then months of verification skills and lint rules, one guardrail at a time.
+  - One morning: about 20 PRs, already merged.
+  - Now: agents merge while she sleeps. In the morning, she reads the commit history.
+- Footnote: About 2,500 PRs in August 2026, her own count. Much of it is cleanup and refactoring.
+- Banner: She says installing pstack alone does not get you there. The checks take months.
+
+### 05 The trust curve
+
+- Title: Trust is earned in steps
+- Five steps, left to right, each one a little higher:
+  1. Watch one agent. Correct it on the spot.
+  2. Write each correction into a skill.
+  3. Give the agent a way to run the app and prove its work.
+  4. Run a squad of agents.
+  5. Let them merge their own PRs.
+- Banner: The curve is your own trust. There is no shortcut.
+
+### 06 What is in pstack
+
+- Title: One command. The rest is a library.
 - Four stacked boxes:
   - **1 ENTRY POINT** · `/poteto-mode`. You type this.
   - **22 PLAYBOOKS** · a step list for each kind of task: bug fix, perf, feature, refactor, prototype, open a PR, run overnight, ...
   - **36 SKILLS** · tools the playbooks call: `/how`, `/why`, `/architect`, `/interrogate`, `/tdd`, `/unslop`, ...
   - **24 PRINCIPLES** · one rule each: "Prove it works." "Subtract before you add." "Fix root causes."
-- Side box, WHO MADE IT: Lauren Tan (poteto). Engineer at Cursor. React core team. Her daily workflow, open-sourced in May 2026. MIT.
 - Banner: pstack skills run only when you type them or a playbook calls them.
 
-### 05 Step 1: pick your models
+### 07 How you use it
 
-- Title: Step 1: `/setup-pstack`
-- Three boxes, left to right:
-  - **PICK A BUDGET** · large: xhigh reasoning · medium: high · small: medium
-  - **IT FINDS YOUR MODELS** · and gives each role one. Writes code: Claude Opus 5.5. Review panel: Claude Fable 5.2 · Claude Opus 5.5 · Gemini 4 Neon.
-  - **IT WRITES ONE RULE FILE** · Every pstack skill reads it. Run it again when your models change.
-- Footnote: In Claude Code, the commands start with `/pstack:`, and a non-Claude model is replaced by your session model.
-
-### 06 Step 2: give it a goal and a check
-
-- Title: Step 2: give it a goal and a check
-- Prompt across the top:
+- Title: You type one command. It picks the rest.
+- Top-left, ONCE: `/setup-pstack`. Pick a budget. It gives each role a model: Claude Opus 5.5 writes code; Fable 5.2, Opus 5.5 and Gemini 4 Neon review.
+- Prompt across the middle:
   `/poteto-mode users get two notifications after a retry. repro first, then fix and verify.`
-- Left box, YOU WRITE (one sentence each):
-  - the goal
-  - a check that can pass or fail
-  - the proof you want to see
-  - what you already know
-  - your limits: "repro first", "don't change code yet"
-- Right box, IT DOES (lit step by step):
-  1. matches a playbook: **Bug fix**
+- Left box, YOU WRITE: the goal · a check that can pass or fail · the proof you want · what you know · your limits
+- Right box, THE CASCADE (lit step by step):
+  1. picks a playbook: **Bug fix**
   2. copies its steps into the todo list
-  3. reproduces the bug
-  4. finds the cause with evidence, not guesses
+  3. loads the skills each step needs: `/why` for history, `/architect` for the fix
+  4. reproduces the bug
   5. hands the fix to a subagent, then reviews the diff
   6. runs the same repro. It must pass.
   7. opens a small PR
+- Bottom strip, THEN: `continue` · `new task.` · say a principle: `prove it works` · leave it running: `/goal <finish line>` (Claude Code) or `/loop` (Cursor)
 - Banner: Don't list skills. The playbook puts them in order.
 
-### 07 Step 3: steer it
+### 08 Core feature: the agent runs your app
 
-- Title: Step 3: steer it, don't rewrite it
-- Three boxes:
-  - **SHORT FOLLOW-UPS** · `continue` · `keep going until done` · `new task.` picks a new playbook
-  - **SAY A PRINCIPLE** · each name is a full rule the agent already read
-    - `prove it works` → run the real flow, show the records
-    - `subtract before you add` → delete the old code first
-    - `fix root causes` → find where it first went wrong
-  - **LEAVE IT RUNNING** · give a finish line, not a time
-    - Claude Code: `/goal all parser fixtures pass and zero old callers remain`
-    - Cursor: `/loop`
-- Banner: It goes ahead on anything you can undo. It stops before force-push, deploys and deletes.
+- Title: Without this, you are the verifier
+- Left, what `/create-verification-skill` writes for a fictional Notes app:
 
-### 08 Skills you type yourself *(optional)*
+  ```text
+  .cursor/skills/verify-notes/
+  ├── SKILL.md        Launch · Doctor · Drive · Evidence · Cleanup
+  └── features/       the feature map
+      ├── README.md       index of every feature
+      ├── create-note.md
+      └── search.md
+  ```
 
-- Title: Skills you type yourself
-- Table (same shape as "talosctl instead of SSH"):
+- Middle, one feature file, `create-note.md`, four sections:
+  - **Sub-features**: open, save, cancel, create from the CLI
+  - **How to get to it**: the "New note" button · press `n` · `notes create --title ...`
+  - **Driving it**: `control-notes browser click --role button --name "New note"`
+  - **Proof**: a screenshot, plus a second read of the saved note
+- Right box, THE CONTROL CLI: when agents keep writing throwaway scripts to click through the app, build one small CLI they all use. Fewer tokens, the same steps every run. JSON output, `--dry-run`, clear `--help`.
+- Banner: It interviews your repo, not you. Then it proves itself once, end to end.
 
-  | WHEN | TYPE |
-  |---|---|
-  | before you start | `/in-your-own-words` · `/sharpen` · `/reframe` |
-  | a question, no code change | `/how` · `/why` · `/teach` |
-  | someone's PR | `/interrogate` |
-  | after a long run | `/ketchup` · `/show-me-your-work` |
-  | every few weeks | `/reflect` · `/correct` · `/automate-me` |
+### 09 Core feature: skills get unit tests
 
-- Banner: Not sure which one? `/poteto-help`.
+- Title: Change a skill, run an eval
+- Steps:
+  1. Write the checks and the rubric before the run.
+  2. Run the changed skill next to an unchanged control, on the same tasks.
+  3. Hide the test: no "eval", "test" or "judge" in any name the agent sees.
+  4. Run each case at least twice.
+  5. Grade with code first. Then one judge from a different model vendor.
+  6. Read every output yourself.
+- Box: She loops a skill change until it scores 10 out of 10.
+- Banner: An agent that knows it is being tested acts differently.
 
-### 09 Demo
+### 10 Core feature: mistakes become code
+
+- Title: Fix it in code, not in AGENTS.md
+- Left, a pyramid, cheapest catch at the base:
+  - types, lint rules, tests
+  - runtime checks
+  - prose: skills, AGENTS.md
+  - last: a human reviewer
+- Right box, THE SKILLS:
+  - `/correct`: finds mistakes agents repeat in your commits and reviews, then adds a lint rule, type or test. It proves the new check fails on a real past mistake.
+  - `/no-prose`: turns rules in AGENTS.md into checks, and deletes text that changes nothing.
+- Box, THE MORNING AUDIT: read the commit history. Revert what looks wrong. Add a lint rule so it can't happen again.
+- Banner: Same mistake twice? It becomes a check.
+
+### 11 Demo
 
 - Title: Same skills, a faster engine
 - Three boxes:
   - **AGENT** · OpenCode (Thoughtworks Radar: Adopt)
   - **MODEL** · Qwen 3.8 27B on Cerebras, about 1,800 tokens/s
   - **SKILLS** · pstack, through the community OpenCode port
-- Setup commands:
+- Setup:
 
   ```bash
   opencode auth login              # pick Cerebras, paste the key
   npx open-pstack --only opencode
   ```
 
-- Then switch to the terminal. Prompt: `/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.`
+- Then the terminal: `/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.`
 - Watch for: the playbook steps · the repro fails · the same repro passes.
 
-### 10 Who it's for
+### 12 Who it's for
 
 - Title: Who it's for
 - Box, GOOD FIT:
   - bugs that don't reproduce on the first try
   - migrations and refactors across many files
-  - work you hand off overnight, with a clear finish line
-  - teams that want agents to show proof, not claims
+  - teams ready to build verification skills and lint rules
+  - work you want to hand off overnight, later
 - Box, MAYBE NOT:
   - one-line fixes and quick questions. The ceremony costs more than the fix.
   - tight token budgets. Top models on most roles, review panels of three.
+  - installing 60 skills you won't read. Radar Caution: agent skill cognitive surrender.
   - Cursor-only parts in Claude Code: Automations, Bugbot, cloud agents.
-  - stable defaults. They change often. Code model in October: Grok 4.7. In December: Claude Opus 5.5.
 - Banner: Even if you never install it, read the 24 principles.
 
-### 11 Its neighbors on the Radar
-
-- Title: Not on the Radar. Its neighbors are.
-- Table:
-
-  | BLIP | RING | WHAT IT SAYS ABOUT PSTACK |
-  |---|---|---|
-  | Superpowers | Assess, Apr 2026 | same idea: a workflow plugin made of skills |
-  | mattpocock/skills | Trial, Nov 2026 | the small, composable version |
-  | Unattended overnight agentic builds | Trial, Nov 2026 | pstack has playbooks for this |
-  | Agent skill cognitive surrender | Caution, Nov 2026 | don't install 60 skills you haven't read |
-  | Blanket frontier model usage | Caution, Nov 2026 | its defaults use top models for most roles |
-
-### 12 Verdict
+### 13 Verdict
 
 - Title: Verdict
 - Ring bar: HOLD · ASSESS · TRIAL · ADOPT
-- Thoughtworks: not on the Radar · Me: ___
+- Thoughtworks: write-in, not on the Radar · Me: ___
 - Closing, two lines:
   - A prompt says what you want.
   - pstack makes the agent prove it.
@@ -206,14 +235,15 @@ Without 2 and 8: 270 s. Keep at most one of them. Slide 2 can go if the audience
 
 ## Open decisions
 
-- Your ring (slide 12).
-- Keep slide 2 or slide 8, not both.
-- Demo model: Qwen 3.8 27B (shared tier, 150K tokens/minute cap) or Inkling 2 Small (preview ends 2027-01-13).
+- Your ring (slide 13).
+- Slide 5: keep, or fold one line into slide 4.
+- Demo model: Qwen 3.8 27B (150K tokens/minute cap) or Inkling 2 Small (preview ends 2027-01-13).
+- Slide 3: the `toTitleCase` example is invented. Swap in a real one from your own agent work if you have it.
 
 ## Options to choose from
 
-- **Subtitle:** Make the agent prove it · Go deep first · Agent skills that show their work · One command, twenty-two playbooks · A senior engineer's habits, as skills
-- **Slide 3 banner:** You can write all of that in every prompt. Or you can install it once. · Or you can type one command. · pstack writes that part for you. · That's a lot to type every time.
-- **Slide 4 title:** pstack: one command, the rest is a library · Learn one command · One door, many rooms · A router, not a toolbox
-- **Slide 7 title:** Step 3: steer it, don't rewrite it · Step 3: steer with a word · Step 3: say less
-- **Closing line:** A prompt says what you want. pstack makes the agent prove it. · Trust one agent. Then run ten. · Go deep first. Then go wide. · Steal the principles, even if you skip the plugin.
+- **Subtitle:** Agent skills that make the agent prove it · Make the agent prove it · Go deep first · A kick in the pants, every task · Skills for agents you can leave alone
+- **Slide 3 banner:** pstack kicks the agent in the pants, on every task, so you don't have to. · It knows the rules. pstack makes it follow them. · You pay in tokens. You get back trust. · The agent can do it. pstack makes sure it does.
+- **Slide 4 title:** p is for poteto · Who made it · The engineer who sleeps while agents merge · From watching one agent to 2,500 PRs
+- **Slide 8 title:** Without this, you are the verifier · The agent runs your app · A map of every feature · Proof, not "it compiles"
+- **Closing line:** A prompt says what you want. pstack makes the agent prove it. · Trust one agent. Then run ten. · Go deep first. Then go wide. · Install it in a minute. Earn the trust in months.
