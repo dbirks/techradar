@@ -79,14 +79,42 @@ Observation: the blip text describes organization-specific pretraining on event 
 
 ### Models
 
-| Model | Org | Latest (date) | Weights / access | Licence | Stated limits |
-|---|---|---|---|---|---|
-| TabPFN | Prior Labs (SAP acquiring, May 2026) | TabPFN-4 (API, 2026-12-01); TabPFN-3 / 3.5 open weights (May 2026) | v4 API only, open weights planned 2027; v3 on Hugging Face | v2 weights: Apache 2.0 + attribution. v2.5, 2.6, 3: non-commercial (research and internal evaluation only) | v3: up to 1M rows, ≤2000 features. v4: up to 10M rows context |
-| TabICL / TabICLv2 | Inria (SODA team) | TabICLv2 (Feb 2026) | `pip install tabicl` | BSD-3, no gating | Pretrained on ~300–48k rows; degrades above ~100 features |
-| TabFM | Google Research | 1.0 (2026-06-30) | Hugging Face + GitHub; BigQuery `AI.PREDICT` (preview, Sep 2026) | Not stated in Google's post; one independent write-up says non-commercial — verify | Not stated; benchmarked on 700–150k rows |
-| LimiX | Stable AI | LimiX-2, 400M params (2026-09-16) | Hugging Face | Check | Also does imputation and causal-structure tasks |
-| SAP-RPT | SAP | RPT-1.5 GA, 1.6 in AI Core; `sap-rpt-1-oss` (formerly ConTextTab) | AI Core / Generative AI Hub; OSS checkpoint on HF | OSS: Apache 2.0 | Commercial versions in small and large sizes |
-| NEXUS | Fundamental (out of stealth Feb 2026, $255M Series A) | — | AWS Marketplace / SageMaker JumpStart (8× H200 endpoint) | Commercial | Claims deterministic output, not transformer-based (per TechCrunch) |
+| Model | Publisher | First release | Latest (date) | Parameters | Weights / access | Licence |
+|---|---|---|---|---|---|---|
+| TabPFN | Univ. Freiburg (Hutter lab) → Prior Labs (SAP acquiring, May 2026) | Jul 2022 (arXiv; ICLR 2023) | TabPFN-4 (API, 2026-12-01); 3.5 (2026-09-15) | v1 26M · v2 7M clf / 11M reg · 2.5 11M / 10M · 3 53M / 58M · 3.5 220M (Fast 84M) · 4 not disclosed | pip `tabpfn`; HF; API; SageMaker / Azure | v2: Apache 2.0 + attribution. 2.5, 2.6, 3: non-commercial (research and internal evaluation). 4: API only, open weights planned 2027 |
+| TabICL | Inria (SODA team) | Feb 2025 | TabICLv2 (Feb 2026) | v2: 27.6M clf / 28.5M reg | pip `tabicl` | BSD-3, no gating |
+| Mitra | Amazon (AutoGluon team) | 2025 (paper arXiv Oct 2025, NeurIPS 2025; verify first release month) | Mitra-v2 (Sep 2026) | v1 72M · v2 75.7M | AutoGluon; HF | Apache 2.0 |
+| LimiX | Stable AI + Tsinghua (Cui Peng) | 2025-08-29 (LimiX-16M) | LimiX-2 (2026-09-16) | 16M · 2M (Nov 2025) · LimiX-2 400M | HF | v1: Apache 2.0. LimiX-2: non-commercial |
+| ConTextTab → SAP-RPT | SAP | Jun 2025 (arXiv; NeurIPS 2025) | RPT-1.5 GA, 1.6 | not stated | SAP AI Core; `sap-rpt-1-oss` on HF | OSS: Apache 2.0; RPT commercial |
+| TabDPT | Layer 6 (TD Bank) | Oct 2024 | v3 paper Jan 2026 | not stated in sources read | GitHub / HF | open weights (check licence) |
+| TabFM | Google Research | 2026-06-30 | 1.0 | ~1.6B per model (classifier and regressor are separate) | HF + GitHub; BigQuery `AI.PREDICT` (preview) | TabFM Non-Commercial License v1.0 (code Apache 2.0) |
+| NEXUS | Fundamental | Feb 2026 | — | not disclosed | AWS Marketplace / SageMaker JumpStart | commercial |
+
+### Architecture and lineage
+
+- **All table-native models above are transformers trained from scratch for tables.** None starts from an LLM. TabPFN-3's report says it was pretrained exclusively on synthetic data. NEXUS is the exception on architecture: TechCrunch reports it is not transformer-based.
+- **Pretraining data.** Most use only synthetic tables from structural causal models (TabPFN v2: ~130M synthetic datasets; TabFM: hundreds of millions). Two use real data: ConTextTab/SAP-RPT (~2.18M real tables from the T4 corpus, plus text embeddings for column names and values) and TabDPT (real data, self-supervised). Mitra's contribution is a better *mix* of synthetic priors.
+- **Family tree.** TabPFN (2022) started the line. TabICL added row compression (attention over one vector per row). TabFM says it combines both ideas: alternating row/column attention like TabPFN, then ICL over compressed rows like TabICL. TabPFN-3 also moved to row compression.
+- **The LLM route, for contrast.** TabuLa-8B (Jun 2024, Univ. of Washington / mlfoundations) fine-tuned Llama 3 8B on ~4M real tables serialized as text. It can use world knowledge from column names, but its context fits only about 32 example rows. This is why the field moved to table-native models.
+- **Do you train them on your data?** Not by default. `fit()` stores the rows; the weights do not change. Optional fine-tuning exists: TabPFN's `FinetunedTabPFNClassifier` / `Regressor` updates weights with gradient descent; Prior Labs suggests it when data is far from the pretraining prior (molecules, special sensor data). Mitra-v2's recipe fine-tunes and bags eight copies. Real-TabPFN-2.5 is a vendor-side fine-tune on real data.
+- **Distillation.** TabPFN-2.5 offers a proprietary engine that turns the model into a small MLP or tree ensemble for fast production serving.
+
+### Size comparison for the "what's inside" slide
+
+Measured here (scikit-learn breast-cancer set, 569 rows × 30 features, 50/50 split, `XGBClassifier()` defaults, xgboost on a 2-core cloud VM): 100 trees, 516 nodes (208 splits, 308 leaves), about 700 learned numbers, fit 0.04 s, predict 0.001 s, accuracy 0.968, saved model 66 KB. An XGBoost model grows with data and settings: 1,000 trees of depth 6 can hold up to ~127,000 nodes.
+
+| Model | Parameters | Note |
+|---|---|---|
+| XGBoost (demo above) | ~700 numbers | all learned from your rows |
+| LimiX-2M | 2M | |
+| TabPFN v2 | 7M | |
+| TabICLv2 | 28M | |
+| TabPFN-3 | 53M | |
+| Mitra-v2 | 76M | |
+| LimiX-2 | 400M | |
+| TabFM | ~1.6B | |
+| TabuLa-8B (LLM route) | 8B | Llama 3 8B fine-tune |
+| Llama 3.1 405B (open LLM, for scale) | 405B | |
 
 Notes:
 
@@ -225,7 +253,7 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 
 ## Risks and caveats
 
-- **Licences.** TabPFN 2.5 / 2.6 / 3 weights are non-commercial: no production, no client deliverables, no internal commercial decisions without an enterprise licence. TabFM's weight licence needs checking. TabICLv2 (BSD-3) and `sap-rpt-1-oss` (Apache 2.0) are permissive.
+- **Licences.** TabPFN 2.5 / 2.6 / 3 weights are non-commercial: no production, no client deliverables, no internal commercial decisions without an enterprise licence. TabFM weights are non-commercial (TabFM Non-Commercial License v1.0), as are LimiX-2's. TabICLv2 (BSD-3) and `sap-rpt-1-oss` (Apache 2.0) are permissive.
 - **Data leaves the building.** TabPFN-4 is API-only for now; SageMaker / Azure / SAP AI Core listed as coming soon. BigQuery keeps data in your warehouse.
 - **Inference cost moves.** No training cost, but every prediction re-reads the context. Batch scoring of millions of rows needs GPUs or a managed service.
 - **Context limits.** Even 1M–10M rows can be less than a full history; sampling the context is a modelling decision.
@@ -250,7 +278,7 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 | Apr 2026 | KumoRFM-2; Revolut PRAGMA |
 | May 2026 | TabPFN-3; SAP agrees to acquire Prior Labs (€1B+ over four years) |
 | Jun 2026 | Google TabFM |
-| Sep 2026 | TabFM in BigQuery (preview); LimiX-2 open weights; TypeSafe Jev (first "System One" model) |
+| Sep 2026 | TabFM in BigQuery (preview); LimiX-2 open weights; TabPFN-3.5; Mitra-v2; TypeSafe Jev (first "System One" model) |
 | Oct 2026 | Cloudflare Clef (decision) and Clairic preview (extraction) |
 | Nov 2026 | Thoughtworks: foundation models for structured data, Techniques, Assess; Clairic and Clairic-flash open weights |
 | Dec 2026 | TabPFN-4 (API) |
@@ -258,7 +286,6 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 ## Open questions and follow-up
 
 - Presenter verdict: Assess (agree) or Trial? Depends on whether a bake-off demo shows a clear win on a realistic dataset.
-- Confirm TabFM weight licence on the Hugging Face model card.
 - Pull the current TabArena board the week of the talk; screenshot with date.
 - Pick a demo dataset: public, ~5k–50k rows, <50 features, business flavour (churn, credit default). Captured output as fallback.
 - Decide how much time Family 2 gets. It matches the blip text but is not actionable for most of the audience.
@@ -278,6 +305,17 @@ Suggested bake-off for a client: pick one existing GBDT model, freeze its featur
 - TabPFN GitHub: https://github.com/PriorLabs/TabPFN
 - TabPFN-3 model card: https://huggingface.co/Prior-Labs/tabpfn_3
 - TabPFN-2.5 paper: https://arxiv.org/abs/2511.08667
+- TabPFN-3 technical report: https://arxiv.org/abs/2605.13986
+- TabPFN-3.5 technical report (model sizes across versions): https://arxiv.org/pdf/2609.17895
+- TabPFN v2 parameter count (7.24M): https://arxiv.org/pdf/2605.06510
+- Prior Labs fine-tuning docs: https://docs.priorlabs.ai/capabilities/fine-tuning
+- Prior Labs many-class docs: https://docs.priorlabs.ai/capabilities/many-class
+- Mitra classifier: https://huggingface.co/autogluon/mitra-classifier · Mitra-v2: https://arxiv.org/abs/2609.04540
+- LimiX repo: https://github.com/limix-ldm-ai/LimiX
+- ConTextTab paper: https://arxiv.org/abs/2506.10707
+- TabDPT paper: https://arxiv.org/abs/2410.18164
+- TabuLa-8B paper: https://arxiv.org/abs/2406.12031 · model: https://huggingface.co/mlfoundations/tabula-8b
+- TabFM model card: https://huggingface.co/google/tabfm-1.0.0-pytorch · size (~1.6B) per NVIDIA SDM docs: https://nvidia.github.io/structured-data-models/api/generated/sdm.models.TabFM
 - TabPFN-4 coverage (MarkTechPost): https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/
 - Prior Labs overview: https://priorlabs.ai/llms.txt
 - TabICLv2 paper: https://arxiv.org/abs/2602.11139 · code: https://github.com/soda-inria/tabicl
