@@ -16,12 +16,12 @@ The December 2, 2026 NSA advisory and the December 5 OpenAI/Anthropic joint stat
 
 Working thesis: Adopt hybrid post-quantum key exchange now, and accelerate the migration of authentication and signing. Make cryptography replaceable rather than hardcoding today's algorithms.
 
-Five-minute lightning talk for software and infrastructure engineers. Slides: https://dbirks.github.io/techradar/2026/post-quantum-cryptography/ (source in [slides/](slides/), 21 slides, draft).
+Five-minute lightning talk for software and infrastructure engineers. Slides: https://dbirks.github.io/techradar/2026/post-quantum-cryptography/ (source in [slides/](slides/), 16 slides, draft).
 
 ## Working material
 
 - [Research notes and five-minute lightning talk outline](NOTES.md)
-- [Slide storyboard v2](STORYBOARD.md)
+- [Slide storyboard v3](STORYBOARD.md)
 - [What to do now: clouds, runtimes, SSH, certificates (Dec 17)](2026-12-17-ACTION-RESEARCH.md)
 - [Terminal demos and configuration examples](DEMO.md)
 - [Live field notes from a December 11 ML-DSA/ML-KEM SSH session](2026-12-11-FIELD-NOTES.md)
