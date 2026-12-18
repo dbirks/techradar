@@ -1,6 +1,8 @@
 # Build brief: pstack slides
 
-Hand this file to the agent that builds the deck. It is self-contained.
+Hand this file to the agent that builds or revises the deck. It is self-contained.
+
+Status: first build done 2026-12-17 (`slides/index.html`). Use this brief for revisions.
 
 ## Prompt to paste
 
@@ -70,7 +72,7 @@ Build the copy exactly as STORYBOARD.md v4 has it. These notes add layout and st
 | 01 Title | Click the subtitle to cycle it (Talos `SUBS` pattern) through the five subtitle options in STORYBOARD.md. | Kicker, "pstack" at 56px, box with subtitle and "Thoughtworks Radar: write-in · 5 min". Right half: a stack of small cards (skill files) is a good place for an optional 3D or CSS scene. |
 | 02 Skills | 3 steps: light up "LOADED A LITTLE AT A TIME" 1 → 2 → 3, and highlight the matching part of the file tree and `SKILL.md` each time. | Three columns: file tree, `SKILL.md` code box, loading steps. SKILL LIBRARIES box across the bottom, then the banner. Tight: check the fit first. |
 | 03 Why this one? | 2 steps: (1) the DRY exchange, (2) WHAT PSTACK DOES + THE TRADE. | ON THE RADAR and THE WRITE-IN boxes side by side at the top. The exchange in a terminal-style box. |
-| 04 Who made it | 5 steps through THE OVERNIGHT STORY lines. | Vertical timeline left, story box right. Text only. **No photo of Lauren Tan and no company logos.** |
+| 04 Who made it | 5 steps through THE OVERNIGHT STORY lines. | Vertical timeline left, story box right. Text only. The photo spot loads `slides/poteto.png` if David adds her avatar; agents do not download it. No company logos. |
 | 05 Trust curve | 5 steps, one per stage, rising left to right. | Staircase of five boxes. |
 | 06 What is in pstack | none, or 4 steps top to bottom | Four stacked boxes with the counts large (1 · 22 · 36 · 24). |
 | 07 How you use it | 7 steps through THE CASCADE. | ONCE box top left, prompt bar across, YOU WRITE left, CASCADE right, THEN strip at the bottom. The densest slide: check the fit at 960 × 540 before anything else. Split into two slides only if it cannot fit at 11px minimum, and say so. |

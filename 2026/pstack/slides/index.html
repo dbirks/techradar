@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pstack · Winter 2026 Tech Radar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#081420;--ink:#03080E;--line:#17324B;--mut:#4E6E8A;--dim:#8FAFC9;--soft:#BCD6EA;--tx:#E6F2FB;--acc:#5BB8EA;--deep:#2A8FD0;--hi:#FF9F45;--code:#BCD6EA}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:50%;top:50%;width:960px;height:540px;transform-origin:0 0}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.slide[hidden]{display:none}
+.slide *{box-sizing:border-box}
+.a{position:absolute}
+.kick{position:absolute;left:48px;top:48px;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.h{position:absolute;left:48px;top:44px;width:864px;margin:0;font-size:32px;line-height:40px;font-weight:600}
+.box{position:absolute;background:var(--bg);border:3px solid var(--acc);padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:20px}
+.box.q{border-color:var(--line)}
+.box.t{padding:10px 14px}
+.lab{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dim{color:var(--dim)} .acc{color:var(--acc)} .hi{color:var(--hi)} .soft{color:var(--soft)}
+.sm{font-size:11px;line-height:16px} .md{font-size:12px;line-height:18px}
+b{font-weight:600}
+pre{margin:0;font-family:inherit;font-size:11.5px;line-height:17px;color:var(--code);white-space:pre}
+code{font-family:inherit;color:var(--acc)}
+.ban{position:absolute;left:48px;top:478px;width:780px;padding-left:12px;border-left:3px solid var(--hi);font-size:14px;line-height:20px;font-weight:500;color:var(--tx)}
+.f{opacity:0;transition:opacity .3s ease} .f.in{opacity:1}
+.ln{transition:color .25s,background .25s,opacity .25s}
+.hl .ln{opacity:.35} .hl .ln.on{opacity:1;color:var(--tx);background:#5BB8EA1f;box-shadow:inset 2px 0 0 var(--acc)}
+.step{display:flex;gap:10px;align-items:flex-start;color:var(--mut);transition:color .25s}
+.step .n{flex:none;width:22px;height:22px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--mut);transition:all .25s}
+.step.on{color:var(--soft)} .step.on .n{border-color:var(--deep);color:var(--dim)}
+.step.cur{color:var(--tx)} .step.cur .n{border-color:var(--acc);background:var(--acc);color:var(--ink)}
+.dots{position:absolute;right:48px;bottom:22px;display:flex;gap:8px}
+.dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--dim);transition:background .2s,border-color .2s}
+.dots span.on{background:var(--acc);border-color:var(--acc)}
+/* slide 1 card stack */
+.card{position:absolute;width:300px;height:54px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;font-size:12px;line-height:16px;color:var(--dim)}
+.card b{display:block;color:var(--soft);font-weight:500}
+.card.top{border:3px solid var(--acc)} .card.top b{color:var(--tx)}
+#subtitle{cursor:pointer}
+/* slide 4 timeline */
+.tl{position:absolute;left:48px;width:320px;padding-left:22px;font-size:12px;line-height:17px;color:var(--soft)}
+.tl::before{content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--deep);background:var(--bg)}
+.tl.now::before{background:var(--acc);border-color:var(--acc)}
+.tl .y{color:var(--dim)}
+.rail{position:absolute;left:56px;width:2px;background:var(--line)}
+.photo{position:absolute;border:2px dashed var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:14px;color:var(--mut)}
+/* slide 5 stairs */
+.stair{position:absolute;width:160px;border:3px solid var(--line);background:var(--bg);padding:10px 12px;font-size:12px;line-height:17px;color:var(--soft);transition:border-color .25s}
+.stair .num{font-size:22px;line-height:26px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+.stair.in{border-color:var(--acc)} .stair.in .num{color:var(--acc)}
+.stair.last.in{border-color:var(--hi)} .stair.last.in .num{color:var(--hi)}
+/* slide 6 rows */
+.row{position:absolute;left:48px;width:864px;height:78px;border:3px solid var(--acc);display:flex;align-items:center;gap:20px;padding:0 18px}
+.row .big{flex:none;width:72px;font-size:40px;line-height:44px;font-weight:600;color:var(--acc);text-align:right}
+.row.first{border-color:var(--hi)} .row.first .big{color:var(--hi)}
+.row .txt{font-size:13px;line-height:19px}
+/* slide 10 pyramid */
+.py{position:absolute;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:17px;border:2px solid var(--deep)}
+.py.base{background:#2A8FD026;border-color:var(--acc);color:var(--tx)}
+.py.mid{background:#2A8FD014;color:var(--soft)}
+.py.prose{color:var(--dim)}
+.py.human{border-style:dashed;border-color:var(--mut);color:var(--dim)}
+/* slide 12 lists */
+.ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:19px}
+.ul li{position:relative;padding-left:16px;margin-bottom:9px}
+.ul li::before{content:"·";position:absolute;left:2px;color:var(--acc);font-weight:600}
+.ul.no li::before{color:var(--hi)}
+/* slide 13 ring bar */
+.ring{position:absolute;top:128px;width:208px;height:40px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.ring.pick{border-color:var(--acc)}
+.mk{position:absolute;width:14px;height:14px;border-radius:7px;border:2px solid var(--ink)}
+.mkl{position:absolute;font-size:12px;line-height:16px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 01 Title -->
+<section class="slide" data-title="01 title" hidden>
+  <div class="kick">Winter 2026 · Tech Radar</div>
+  <div class="a" style="left:48px;top:176px;font-size:56px;line-height:64px;font-weight:600">pstack</div>
+  <div class="box" style="left:48px;top:272px;width:420px">
+    <span id="subtitle" style="font-size:15px;line-height:24px" title="Click to try another subtitle">Agent skills that make the agent prove it</span>
+    <span class="dim" style="font-size:12px;line-height:16px">Thoughtworks Radar: write-in · 5 min</span>
+  </div>
+  <div class="card" style="left:612px;top:118px"><b>principle-prove-it-works/</b>one rule</div>
+  <div class="card" style="left:588px;top:166px"><b>why/SKILL.md</b>history from commits and PRs</div>
+  <div class="card" style="left:564px;top:214px"><b>playbooks/bug-fix.md</b>a step list for one kind of task</div>
+  <div class="card" style="left:540px;top:262px"><b>verify-notes/features/</b>the feature map</div>
+  <div class="card top" style="left:516px;top:310px"><b>/poteto-mode</b>the one command you type</div>
+  <div class="a sm dim" style="left:516px;top:380px;width:300px">poteto stack · by Lauren Tan · MIT</div>
+</section>
+
+<!-- 02 Skills -->
+<section class="slide" data-title="02 skills in one slide" hidden>
+  <h1 class="h">A skill is a folder with a Markdown file</h1>
+  <div class="a" style="left:48px;top:112px;width:250px">
+    <div class="lab" style="margin-bottom:8px">File tree</div>
+    <pre class="hl" id="tree"><span class="ln" data-k="0">release-notes/</span>
+<span class="ln" data-k="1 2">├── SKILL.md      <span class="dim">steps</span></span>
+<span class="ln" data-k="3">├── scripts/      <span class="dim">code it runs</span></span>
+<span class="ln" data-k="3">├── references/   <span class="dim">docs</span></span>
+<span class="ln" data-k="0">└── assets/       <span class="dim">templates</span></span></pre>
+  </div>
+  <div class="box q t" style="left:312px;top:104px;width:330px">
+    <div class="lab">release-notes/SKILL.md</div>
+    <pre class="hl" id="skillmd"><span class="ln" data-k="1">---</span>
+<span class="ln" data-k="1">name: <span class="acc">release-notes</span></span>
+<span class="ln" data-k="1">description: Write release notes</span>
+<span class="ln" data-k="1">  from merged PRs. Use when asked</span>
+<span class="ln" data-k="1">  for release notes or a changelog.</span>
+<span class="ln" data-k="1">---</span>
+<span class="ln" data-k="2 3">1. Run scripts/merged-prs.sh to</span>
+<span class="ln" data-k="2 3">   list PRs since the last tag.</span>
+<span class="ln" data-k="2">2. Group: features, fixes, chores.</span>
+<span class="ln" data-k="2">3. One line per PR, with a link.</span></pre>
+  </div>
+  <div class="a" style="left:664px;top:112px;width:248px">
+    <div class="lab" style="margin-bottom:10px">Loaded a little at a time</div>
+    <div class="step md" data-step="1" style="margin-bottom:10px"><span class="n">1</span><span><b>At start:</b> only the name and description.</span></div>
+    <div class="step md" data-step="2" style="margin-bottom:10px"><span class="n">2</span><span><b>When a task matches:</b> the rest of SKILL.md.</span></div>
+    <div class="step md" data-step="3"><span class="n">3</span><span><b>When a step needs it:</b> a script or a reference file.</span></div>
+  </div>
+  <div class="box" style="left:48px;top:346px;width:864px;gap:4px">
+    <div class="lab">Skill libraries</div>
+    <span class="md">Anthropic made the format for Claude (October 2025), then opened it (agentskills.io). Cursor, Codex, Copilot, OpenCode and others read it now.</span>
+    <span class="md">A library is a set of skills from one person or a team, usually installed as a plugin. Some skills are only docs. Some ship scripts.</span>
+  </div>
+  <div class="ban">Many small skills, not one big prompt. The agent loads only what the task needs.</div>
+</section>
+
+<!-- 03 Why this one -->
+<section class="slide" data-title="03 why this one" hidden>
+  <h1 class="h">Why this one?</h1>
+  <div class="box q" style="left:48px;top:108px;width:420px">
+    <div class="lab">On the Radar</div>
+    <span><b>mattpocock/skills</b> <span class="dim">· Trial, Nov 2026</span></span>
+    <span class="md soft">Small skills you adapt and compose.</span>
+  </div>
+  <div class="box" style="left:492px;top:108px;width:420px">
+    <div class="lab">The write-in</div>
+    <span><b>pstack</b></span>
+    <span class="md soft">Another skill library I kept hearing about.</span>
+  </div>
+  <div class="box q f" data-s="1" style="left:48px;top:236px;width:420px;gap:8px">
+    <span class="md dim">An agent copies the same <code>toTitleCase</code> helper into 20 files.</span>
+    <span class="md"><span class="hi">you:</span> DRY this up.</span>
+    <span class="md"><span class="acc">agent:</span> Done. One shared helper, 20 imports.</span>
+    <span class="md" style="margin-top:4px"><b>It knows how. It doesn't do it unless you tell it.</b></span>
+  </div>
+  <div class="box f" data-s="2" style="left:492px;top:236px;width:420px">
+    <div class="lab">What pstack does</div>
+    <span class="md">Tells the agent, every time. Principles, checks and second opinions, built into each task.</span>
+  </div>
+  <div class="box f" data-s="2" style="left:492px;top:346px;width:420px">
+    <div class="lab">The trade</div>
+    <span class="md"><span class="hi">you pay:</span> a lot of tokens</span>
+    <span class="md"><span class="acc">you get:</span> robustness you can build on, and a reason to trust the agent with more</span>
+  </div>
+  <div class="ban f" data-s="2">pstack kicks the agent in the pants, on every task, so you don't have to.</div>
+</section>
+
+<!-- 04 Who made it -->
+<section class="slide" data-title="04 who made it" hidden>
+  <h1 class="h">p is for poteto</h1>
+  <div class="photo" style="left:48px;top:108px;width:96px;height:96px"><span>add<br>poteto.png</span><img src="poteto.png" alt="poteto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onload="this.parentNode.style.border='none'" onerror="this.remove()"></div>
+  <div class="a" style="left:162px;top:116px;width:228px">
+    <div style="font-size:18px;line-height:24px;font-weight:600">Lauren Tan</div>
+    <div class="md dim">poteto · pstack = poteto stack</div>
+    <div class="md dim">Open-sourced May 2026, MIT</div>
+  </div>
+  <div class="rail" style="top:236px;height:150px"></div>
+  <div class="tl" style="top:228px">Netflix</div>
+  <div class="tl" style="top:262px">Meta: React core team, React Compiler</div>
+  <div class="tl" style="top:304px">Cursor: agent performance</div>
+  <div class="tl" style="top:338px"><span class="y">Aug 2026:</span> Cursor joins SpaceXAI</div>
+  <div class="tl now" style="top:380px">Now: the Grok Bot team at SpaceXAI</div>
+  <div class="box" style="left:400px;top:108px;width:512px;gap:9px">
+    <div class="lab">The overnight story</div>
+    <span class="md">At first, she watched one agent all day.</span>
+    <span class="md f" data-s="1">So she wrote down how she works, as skills.</span>
+    <span class="md f" data-s="2">Then months of verification skills and lint rules, one guardrail at a time.</span>
+    <span class="md f" data-s="3"><b class="acc">One morning: about 20 PRs, already merged.</b></span>
+    <span class="md f" data-s="4">Now agents merge while she sleeps. In the morning, she reads the commit history.</span>
+  </div>
+  <div class="a sm dim f" data-s="4" style="left:400px;top:400px;width:512px">About 2,500 PRs in August 2026, her own count. Much of it is cleanup and refactoring.</div>
+  <div class="ban f" data-s="4">She says installing pstack alone does not get you there. The checks take months.</div>
+</section>
+
+<!-- 05 Trust curve -->
+<section class="slide" data-title="05 trust curve" hidden>
+  <h1 class="h">Trust is earned in steps</h1>
+  <div class="stair f" data-s="1" style="left:48px;top:338px;min-height:100px"><span class="num">1</span>Watch one agent. Correct it on the spot.</div>
+  <div class="stair f" data-s="2" style="left:220px;top:282px;min-height:100px"><span class="num">2</span>Write each correction into a skill.</div>
+  <div class="stair f" data-s="3" style="left:392px;top:212px;min-height:100px"><span class="num">3</span>Give the agent a way to run the app and prove its work.</div>
+  <div class="stair f" data-s="4" style="left:564px;top:170px;min-height:100px"><span class="num">4</span>Run a squad of agents.</div>
+  <div class="stair last f" data-s="5" style="left:736px;top:114px;min-height:100px"><span class="num">5</span>Let them merge their own PRs.</div>
+  <div class="a sm dim" style="left:48px;top:116px;width:300px">you watch every step</div>
+  <div class="a sm dim" style="left:612px;top:432px;width:300px;text-align:right">you read the commit history</div>
+  <div class="ban">The curve is your own trust. There is no shortcut.</div>
+</section>
+
+<!-- 06 What is in pstack -->
+<section class="slide" data-title="06 what is in pstack" hidden>
+  <h1 class="h">One command. The rest is a library.</h1>
+  <div class="row first" style="top:106px"><div class="big">1</div><div class="txt"><div class="lab">Entry point</div><code style="color:var(--hi)">/poteto-mode</code>. You type this.</div></div>
+  <div class="row" style="top:190px"><div class="big">22</div><div class="txt"><div class="lab">Playbooks</div>A step list for each kind of task: bug fix, perf, feature, refactor, prototype, open a PR, run overnight, ...</div></div>
+  <div class="row" style="top:274px"><div class="big">36</div><div class="txt"><div class="lab">Skills</div>Tools the playbooks call: <code>/how</code>, <code>/why</code>, <code>/architect</code>, <code>/interrogate</code>, <code>/tdd</code>, <code>/unslop</code>, ...</div></div>
+  <div class="row" style="top:358px"><div class="big">24</div><div class="txt"><div class="lab">Principles</div>One rule each: "Prove it works." "Subtract before you add." "Fix root causes."</div></div>
+  <div class="ban">pstack skills run only when you type them or a playbook calls them.</div>
+</section>
+
+<!-- 07 How you use it -->
+<section class="slide" data-title="07 how you use it" hidden>
+  <h1 class="h">You type one command. It picks the rest.</h1>
+  <div class="a" style="left:48px;top:100px;width:864px;height:36px;border:2px solid var(--hi);display:flex;align-items:center;padding:0 14px;font-size:12.5px"><span class="hi">/poteto-mode</span>&nbsp;users get two notifications after a retry. repro first, then fix and verify.</div>
+  <div class="box q t" style="left:48px;top:150px;width:300px;gap:4px">
+    <div class="lab">Once</div>
+    <span class="md"><code>/setup-pstack</code>. Pick a budget. Each role gets a model.</span>
+    <span class="sm dim">Opus 5.5 writes code. Fable 5.2, Opus 5.5 and Gemini 4 Neon review.</span>
+  </div>
+  <div class="box q t" style="left:48px;top:282px;width:300px;gap:3px">
+    <div class="lab">You write</div>
+    <span class="md">· the goal</span>
+    <span class="md">· a check that can pass or fail</span>
+    <span class="md">· the proof you want</span>
+    <span class="md">· what you know</span>
+    <span class="md">· your limits: "repro first"</span>
+  </div>
+  <div class="box t" style="left:364px;top:150px;width:548px;gap:4px">
+    <div class="lab">The cascade</div>
+    <div class="step md" data-step="1"><span class="n">1</span><span>picks a playbook: <b>Bug fix</b></span></div>
+    <div class="step md" data-step="2"><span class="n">2</span><span>copies its steps into the todo list</span></div>
+    <div class="step md" data-step="3"><span class="n">3</span><span>loads the skills each step needs: <code>/why</code> for history, <code>/architect</code> for the fix</span></div>
+    <div class="step md" data-step="4"><span class="n">4</span><span>reproduces the bug</span></div>
+    <div class="step md" data-step="5"><span class="n">5</span><span>hands the fix to a subagent, then reviews the diff</span></div>
+    <div class="step md" data-step="6"><span class="n">6</span><span>runs the same repro. It must pass.</span></div>
+    <div class="step md" data-step="7"><span class="n">7</span><span>opens a small PR</span></div>
+  </div>
+  <div class="box q t f" data-s="7" style="left:364px;top:398px;width:548px;gap:2px">
+    <div class="lab">Then</div>
+    <span class="md"><code>continue</code> · <code>new task.</code> · <code>prove it works</code> · <code>/goal &lt;finish line&gt;</code></span>
+  </div>
+  <div class="a sm dim" style="left:48px;top:446px;width:300px">Claude Code: <code>/pstack:poteto-mode</code></div>
+  <div class="ban">Don't list skills. The playbook puts them in order.</div>
+</section>
+
+<!-- 08 Verification skill -->
+<section class="slide" data-title="08 verification skill" hidden>
+  <h1 class="h">Without this, you are the verifier</h1>
+  <div class="a" style="left:48px;top:108px;width:280px">
+    <div class="lab" style="margin-bottom:8px"><span style="text-transform:none;letter-spacing:0" class="acc">/create-verification-skill</span> writes</div>
+    <pre>verify-notes/
+├── SKILL.md
+│   <span class="acc">Launch · Doctor · Drive</span>
+│   <span class="acc">Evidence · Cleanup</span>
+└── features/   <span class="dim">the feature map</span>
+    ├── README.md   <span class="dim">index</span>
+    ├── create-note.md
+    └── search.md</pre>
+    <div class="md soft" style="margin-top:14px">Made for a fictional Notes app. One file for each feature.</div>
+  </div>
+  <div class="box q t f" data-s="1" style="left:340px;top:104px;width:300px;gap:2px">
+    <div class="lab">features/create-note.md</div>
+    <span class="md acc">## Sub-features</span>
+    <span class="sm soft">open · save · cancel · create from the CLI</span>
+    <span class="md acc" style="margin-top:4px">## How to get to it</span>
+    <span class="sm soft">"New note" button · press n · notes create</span>
+    <span class="md acc" style="margin-top:4px">## Driving it</span>
+    <pre style="font-size:10.5px;line-height:15px">control-notes browser click \
+  --role button --name "New note"</pre>
+    <span class="md acc" style="margin-top:4px">## Proof</span>
+    <span class="sm soft">a screenshot, plus a second read of the saved note</span>
+  </div>
+  <div class="box f" data-s="2" style="left:656px;top:104px;width:256px">
+    <div class="lab">The control CLI</div>
+    <span class="md">When agents keep writing throwaway scripts, build one small CLI they all use.</span>
+    <span class="md soft">Fewer tokens. The same steps every run.</span>
+    <span class="sm dim">JSON output · --dry-run · clear --help</span>
+  </div>
+  <div class="ban">It interviews your repo, not you. Then it proves itself once, end to end.</div>
+</section>
+
+<!-- 09 Evals -->
+<section class="slide" data-title="09 evals" hidden>
+  <h1 class="h">Change a skill, run an eval</h1>
+  <div class="a" style="left:48px;top:116px;width:560px">
+    <div class="step" data-step="1" style="margin-bottom:16px;font-size:13px;line-height:20px"><span class="n">1</span><span>Write the checks and the rubric before the run.</span></div>
+    <div class="step" data-step="2" style="margin-bottom:16px;font-size:13px;line-height:20px"><span class="n">2</span><span>Run the changed skill next to an unchanged control, on the same tasks.</span></div>
+    <div class="step" data-step="3" style="margin-bottom:16px;font-size:13px;line-height:20px"><span class="n">3</span><span>Hide the test: no "eval", "test" or "judge" in any name the agent sees.</span></div>
+    <div class="step" data-step="4" style="margin-bottom:16px;font-size:13px;line-height:20px"><span class="n">4</span><span>Run each case at least twice.</span></div>
+    <div class="step" data-step="5" style="margin-bottom:16px;font-size:13px;line-height:20px"><span class="n">5</span><span>Grade with code first. Then one judge from a different model vendor.</span></div>
+    <div class="step" data-step="6" style="font-size:13px;line-height:20px"><span class="n">6</span><span>Read every output yourself.</span></div>
+  </div>
+  <div class="box" style="left:648px;top:116px;width:264px;align-items:flex-start">
+    <div class="lab">Her loop</div>
+    <span style="font-size:44px;line-height:52px;font-weight:600" class="acc">10/10</span>
+    <span class="md">She loops a skill change until it scores 10 out of 10.</span>
+  </div>
+  <div class="ban">An agent that knows it is being tested acts differently.</div>
+</section>
+
+<!-- 10 Mistakes become code -->
+<section class="slide" data-title="10 mistakes become code" hidden>
+  <h1 class="h">Fix it in code, not in AGENTS.md</h1>
+  <div class="py human" style="left:153px;top:112px;width:190px">last: a human reviewer</div>
+  <div class="py prose" style="left:118px;top:182px;width:260px">prose: skills, AGENTS.md</div>
+  <div class="py mid" style="left:83px;top:252px;width:330px">runtime checks</div>
+  <div class="py base" style="left:48px;top:322px;width:400px"><b>types · lint rules · tests</b><span class="sm dim">cheapest catch</span></div>
+  <div class="box" style="left:480px;top:108px;width:432px;gap:4px">
+    <span><code>/correct</code></span>
+    <span class="md soft">Finds mistakes agents repeat in your commits and reviews. Adds a lint rule, type or test, and proves it fails on a real past mistake.</span>
+  </div>
+  <div class="box" style="left:480px;top:228px;width:432px;gap:4px">
+    <span><code>/no-prose</code></span>
+    <span class="md soft">Turns rules in AGENTS.md into checks. Deletes text that changes nothing.</span>
+  </div>
+  <div class="box f" data-s="1" style="left:480px;top:326px;width:432px;gap:4px;border-color:var(--hi)">
+    <div class="lab">The morning audit</div>
+    <span class="md">Read the commit history. Revert what looks wrong. Add a lint rule so it can't happen again.</span>
+  </div>
+  <div class="ban">Same mistake twice? It becomes a check.</div>
+</section>
+
+<!-- 11 Demo -->
+<section class="slide" data-title="11 demo" hidden>
+  <h1 class="h">Same skills, a faster engine</h1>
+  <div class="box q" style="left:48px;top:108px;width:272px"><div class="lab">Agent</div><b>OpenCode</b><span class="sm dim">Thoughtworks Radar: Adopt</span></div>
+  <div class="box" style="left:344px;top:108px;width:272px"><div class="lab">Model</div><b>Qwen 3.8 27B on Cerebras</b><span class="sm dim">about 1,800 tokens/s</span></div>
+  <div class="box q" style="left:640px;top:108px;width:272px"><div class="lab">Skills</div><b>pstack</b><span class="sm dim">community OpenCode port</span></div>
+  <div class="box q t" style="left:48px;top:236px;width:864px;gap:8px">
+    <div class="lab">Setup</div>
+    <pre style="font-size:12.5px;line-height:19px">opencode auth login              <span class="dim"># pick Cerebras, paste the key</span>
+npx open-pstack --only opencode</pre>
+    <div class="lab" style="margin-top:6px">Then</div>
+    <pre style="font-size:12.5px;line-height:19px;white-space:pre-wrap"><span class="hi">/poteto-mode</span> the export writes duplicate rows when a retry lands mid-run.
+repro first, then fix and verify.</pre>
+  </div>
+  <div class="lab a" style="left:48px;top:418px">Watch for</div>
+  <div class="a md" style="left:48px;top:440px;display:flex;gap:12px">
+    <span style="border:2px solid var(--line);padding:4px 10px">1 · the playbook steps</span>
+    <span style="border:2px solid var(--hi);padding:4px 10px">2 · the repro fails</span>
+    <span style="border:2px solid var(--acc);padding:4px 10px">3 · the same repro passes</span>
+  </div>
+</section>
+
+<!-- 12 Who it's for -->
+<section class="slide" data-title="12 who it's for" hidden>
+  <h1 class="h">Who it's for</h1>
+  <div class="box" style="left:48px;top:108px;width:420px;gap:10px">
+    <div class="lab">Good fit</div>
+    <ul class="ul">
+      <li>bugs that don't reproduce on the first try</li>
+      <li>migrations and refactors across many files</li>
+      <li>teams ready to build verification skills and lint rules</li>
+      <li>work you want to hand off overnight, later</li>
+    </ul>
+  </div>
+  <div class="box q" style="left:492px;top:108px;width:420px;gap:10px">
+    <div class="lab">Maybe not</div>
+    <ul class="ul no">
+      <li>one-line fixes and quick questions. The ceremony costs more than the fix.</li>
+      <li>tight token budgets. Top models on most roles, review panels of three.</li>
+      <li>installing 60 skills you won't read. Radar Caution: agent skill cognitive surrender.</li>
+      <li>Cursor-only parts in Claude Code: Automations, Bugbot, cloud agents.</li>
+    </ul>
+  </div>
+  <div class="ban">Even if you never install it, read the 24 principles.</div>
+</section>
+
+<!-- 13 Verdict -->
+<section class="slide" data-title="13 verdict" hidden>
+  <h1 class="h">Verdict</h1>
+  <div class="ring" data-ring="hold" style="left:48px">HOLD</div>
+  <div class="ring" data-ring="assess" style="left:264px">ASSESS</div>
+  <div class="ring" data-ring="trial" style="left:480px">TRIAL</div>
+  <div class="ring" data-ring="adopt" style="left:696px">ADOPT</div>
+  <div class="f" data-s="1" id="me"></div>
+  <div class="a f" data-s="1" style="left:48px;top:210px;display:flex;align-items:center;gap:8px">
+    <span class="mk" style="position:static;background:var(--dim)"></span>
+    <span class="md dim" style="font-weight:600">Thoughtworks: write-in, not on the Radar</span>
+  </div>
+  <div class="box" style="left:48px;top:262px;width:560px;gap:2px">
+    <span style="font-size:20px;line-height:30px;font-weight:500">A prompt says what you want.</span>
+    <span style="font-size:20px;line-height:30px;font-weight:500" class="acc">pstack makes the agent prove it.</span>
+  </div>
+  <div class="a md dim" style="left:48px;top:380px">dbirks.github.io/techradar/2026/pstack/</div>
+</section>
+
+</div>
+<script>
+// Keys: Right/Down/Space/Enter/PageDown go forward (steps first), Left/Up/Backspace/PageUp go back,
+// Home/End, F full screen, P cycles the palette. Tap advances; tap the left quarter to go back.
+// Click the subtitle on slide 1 to try other subtitles. The URL hash keeps the slide number (#7).
+{
+  // David's ring: set to 'hold', 'assess', 'trial' or 'adopt'. null shows "Me: ?" off the bar.
+  const ME_RING = null;
+
+  const PALS = [
+    { bg: '#081420', ink: '#03080E', line: '#17324B', mut: '#4E6E8A', dim: '#8FAFC9', soft: '#BCD6EA', tx: '#E6F2FB', acc: '#5BB8EA', deep: '#2A8FD0', hi: '#FF9F45', code: '#BCD6EA' },
+    { bg: '#0A1A24', ink: '#040B10', line: '#1C3A4D', mut: '#55788F', dim: '#95B8CE', soft: '#C2DCEC', tx: '#EAF5FC', acc: '#7CCBF2', deep: '#3BA3DB', hi: '#FFB062', code: '#C2DCEC' },
+    { bg: '#060D1A', ink: '#02050B', line: '#152A48', mut: '#4A6488', dim: '#8EA7CC', soft: '#B9CDEA', tx: '#E5EEFB', acc: '#3D9BE0', deep: '#1F6FB8', hi: '#FF9F45', code: '#B9CDEA' }
+  ];
+  const SUBS = ['Agent skills that make the agent prove it', 'Make the agent prove it', 'Go deep first', 'A kick in the pants, every task', 'Skills for agents you can leave alone'];
+
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  let cur = -1, st = 0, pi = 0, si = 0;
+  try { pi = +(localStorage.getItem('pstack:pal') || 0) % PALS.length; } catch (e) {}
+
+  const maxStep = (sl) => { let m = 0; sl.querySelectorAll('[data-s],[data-step],[data-k]').forEach((e) => { if (e.dataset.s) m = Math.max(m, +e.dataset.s); if (e.dataset.step) m = Math.max(m, +e.dataset.step); if (e.dataset.k) e.dataset.k.split(' ').forEach((k) => { m = Math.max(m, +k); }); }); return m; };
+  slides.forEach((sl) => { const n = maxStep(sl); if (!n) return; const d = document.createElement('div'); d.className = 'dots'; d.innerHTML = '<span></span>'.repeat(n + 1); sl.appendChild(d); });
+
+  // Verdict marker
+  (function () {
+    const me = document.getElementById('me');
+    const ring = ME_RING && document.querySelector('.ring[data-ring="' + ME_RING + '"]');
+    if (ring) {
+      ring.classList.add('pick');
+      const x = parseInt(ring.style.left, 10) + 97;
+      me.innerHTML = '<span class="mk" style="left:' + x + 'px;top:161px;background:var(--hi)"></span><span class="mkl hi" style="left:' + (x - 93) + 'px;top:180px;width:200px;text-align:center">Me: ' + ME_RING.charAt(0).toUpperCase() + ME_RING.slice(1) + '</span>';
+    } else {
+      me.innerHTML = '<span class="mk" style="left:48px;top:183px;background:var(--hi)"></span><span class="mkl hi" style="left:70px;top:182px">Me: ?</span>';
+    }
+  })();
+
+  function fit() {
+    const scale = Math.min(innerWidth / 960, innerHeight / 540);
+    stage.style.transform = `scale(${scale}) translate(-50%, -50%)`;
+  }
+  function apply() {
+    const sl = slides[cur];
+    sl.querySelectorAll('[data-s]').forEach((e) => e.classList.toggle('in', st >= +e.dataset.s));
+    sl.querySelectorAll('[data-step]').forEach((e) => { const n = +e.dataset.step; e.classList.toggle('on', st >= n); e.classList.toggle('cur', st === n); });
+    sl.querySelectorAll('pre[id] .ln').forEach((e) => e.classList.toggle('on', st > 0 && e.dataset.k.split(' ').includes(String(st))));
+    sl.querySelectorAll('.dots span').forEach((d, i) => d.classList.toggle('on', i <= st));
+    // Before step 1, code blocks show at full strength.
+    sl.querySelectorAll('pre[id]').forEach((p) => p.classList.toggle('hl', st > 0));
+  }
+  function show(i, step) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i !== cur) {
+      if (cur >= 0) slides[cur].hidden = true;
+      cur = i; slides[i].hidden = false;
+      history.replaceState(null, '', '#' + (i + 1));
+    }
+    st = step === 'end' ? maxStep(slides[cur]) : (step || 0);
+    apply();
+  }
+  const next = () => { if (st < maxStep(slides[cur])) { st++; apply(); } else show(cur + 1); };
+  const prev = () => { if (st > 0) { st--; apply(); } else if (cur > 0) show(cur - 1, 'end'); };
+  function setPal(i) {
+    pi = i; const c = PALS[i];
+    for (const k in c) document.documentElement.style.setProperty('--' + k, c[k]);
+    document.documentElement.style.background = c.bg;
+    try { localStorage.setItem('pstack:pal', i); } catch (e) {}
+  }
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'p' || e.key === 'P') setPal((pi + 1) % PALS.length);
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  let tap = null;
+  stage.addEventListener('pointerdown', (e) => { tap = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+  stage.addEventListener('pointerup', (e) => {
+    if (!tap) return;
+    const moved = Math.hypot(e.clientX - tap.x, e.clientY - tap.y), quick = performance.now() - tap.t < 400; tap = null;
+    if (moved > 10 || !quick || e.button > 0) return;
+    const sub = e.target.closest('#subtitle');
+    if (sub) { si = (si + 1) % SUBS.length; sub.textContent = SUBS[si]; return; }
+    if (e.clientX < innerWidth * 0.25) prev(); else next();
+  }, true);
+  addEventListener('resize', fit);
+  setPal(pi); fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+}
+</script>
+</body>
+</html>

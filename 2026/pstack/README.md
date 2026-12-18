@@ -1,5 +1,7 @@
 # pstack
 
+Slides: https://dbirks.github.io/techradar/2026/pstack/ (deploy not yet verified)
+
 Homepage: https://github.com/cursor/plugins/tree/main/pstack
 
 GitHub: https://github.com/cursor/plugins (the `pstack/` folder)
